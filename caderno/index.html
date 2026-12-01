@@ -199,6 +199,16 @@ mark{background:var(--hl);color:inherit;padding:1px 3px;border-radius:3px}
 .calor{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
 .calor i{border-radius:3px;background:var(--panel3)}
 
+/* apostilas em grade */
+.grade-ap{min-width:840px}
+.grade-ap td{padding:10px}
+.grade-ap th{padding:8px 10px}
+.grade-ap td:nth-child(2){min-width:200px}
+.grade-ap td:last-child{padding-right:12px}
+.grade-ap tr.breve td{padding:8px 12px;color:var(--tx3);background:none}
+.grade-ap tr.breve{cursor:default}
+.grade-ap tr.breve:hover td{background:none}
+.grade-ap td.n{color:var(--tx2);width:56px}
 /* apostilas */
 .aps{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
 .ap-aulas{list-style:none;margin:0;padding:0}
@@ -250,6 +260,13 @@ mark{background:var(--hl);color:inherit;padding:1px 3px;border-radius:3px}
 .exp{margin-top:12px;color:var(--tx2);font-size:var(--t3);line-height:1.6}
 .qs-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:36px}
 .qs-cab h3{margin:0;font-size:var(--t3);font-weight:600}
+.resumo-box{padding:0}
+.resumo-box summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:14px 20px;cursor:pointer;list-style:none;border-radius:12px}
+.resumo-box summary::-webkit-details-marker{display:none}
+.resumo-box summary:hover{background:var(--panel2)}
+.resumo-box summary .tit{color:var(--tx)}
+.resumo-box[open] summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.resumo-corpo{padding:16px 20px 18px}
 .resumo-box .campo{margin-top:4px}
 .painel-aula{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 96px);overflow-y:auto}
 .secs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -1196,19 +1213,46 @@ function errosCard(){
   return '<section class="card c4" aria-labelledby="h-pad"><div class="card-h"><h2 id="h-pad">Erros que se repetem</h2><div class="dir"><a class="btn btn-g sm" href="#erros">Ver todos</a></div></div><div class="card-b">'+corpo+'</div></section>';
 }
 
+/* Apostilas em grade: uma linha por aula, com o que ajuda a decidir o que estudar (pedido de 01/12). */
+function infoAula(id){
+  const ks=qsDaAula(id), h=hoje(); let r=0,c=0,sal=0,dev=0,err=0,ult=0;
+  ks.forEach(k=>{ const x=resp(k); if(x){ r++; if(x.ok) c++; else err++; } const it=REV()[k]; if(it&&it.s){ sal++; if(it.prox<=h) dev++; } });
+  const set=new Set(ks); LOG().forEach(e=>{ if(e.k&&set.has(e.k)&&e.t>ult) ult=e.t; });
+  return {total:ks.length,resp:r,certas:c,sal,dev,err,ult};
+}
+const quandoFoi=t=>{ if(!t) return '—'; const d=diaDe(t), h=hoje(); return d===h?'hoje':d===somaDias(h,-1)?'ontem':fdata(d); };
+let apFiltro='', apBreve=null;
 TELAS.apostilas={t:'Apostilas',r(){
-  let html='<div class="cab"><div><h1>Apostilas</h1><p>Todas as matérias. Cada aula mostra quantas questões você já respondeu.</p></div></div>';
-  D.materias.forEach(m=>{ const aps=D.apostilas.filter(a=>a.m===m.k); if(!aps.length) return;
-    html+='<h2 style="margin:8px 0 12px;font-size:var(--t5);font-weight:600;display:flex;align-items:center;gap:10px"><i class="dot" style="background:'+m.cor+'"></i>'+esc(m.n)+'</h2><div class="aps">'+aps.map(apCard).join('')+'</div>'; });
+  if(apBreve===null){ try{ apBreve=localStorage.getItem('caderno2-breve')!=='0'; }catch(e){ apBreve=true; } }
+  const aps=D.apostilas, prontas=aps.flatMap(a=>a.aulas.filter(x=>x.pronta)), todas=aps.flatMap(a=>a.aulas);
+  let tr=0,tt=0,tc=0,ts=0,te=0; prontas.forEach(a=>{ const s=infoAula(a.id); tr+=s.resp; tt+=s.total; tc+=s.certas; ts+=s.sal; te+=s.err; });
+  let html='<div class="cab"><div><h1>Apostilas</h1><p>Todas as matérias, aula por aula. Clique numa linha para abrir a aula.</p></div><div class="acoes">'+
+    '<input class="sel" id="ap-filtro" type="search" placeholder="Filtrar pelo nome" aria-label="Filtrar aulas pelo nome" value="'+esc(apFiltro)+'" style="width:220px">'+
+    '<label class="tx2" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ap-breve"'+(apBreve?' checked':'')+'> Mostrar aulas em breve</label></div></div>';
+  html+='<section class="kpis" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="kpi"><p class="rot">Apostilas</p><div class="v">'+aps.length+'<small>'+D.materias.filter(m=>aps.some(a=>a.m===m.k)).length+(D.materias.length===1?' matéria':' matérias')+'</small></div></div>'+
+    '<div class="kpi"><p class="rot">Aulas prontas</p><div class="v">'+prontas.length+'<small>de '+todas.length+' planejadas</small></div></div>'+
+    '<div class="kpi"><p class="rot">Questões respondidas</p><div class="v">'+fmt(tr)+'<small>de '+fmt(tt)+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+(tt?tr/tt*100:0)+'%"></i></div><span class="num">'+(tt?Math.round(tr/tt*100):0)+'%</span></div></div>'+
+    '<div class="kpi"><p class="rot">Acerto</p><div class="v">'+(tr?Math.round(tc/tr*100)+'%':'—')+'</div></div>'+
+    '<div class="kpi"><p class="rot">Salvas e erradas</p><div class="v">'+ts+'<small>salvas · '+te+(te===1?' errada':' erradas')+'</small></div></div></section>';
+  const f=semAc(apFiltro.trim());
+  D.materias.forEach(m=>{ aps.filter(a=>a.m===m.k).forEach(ap=>{
+    let pr=0,pt=0; ap.aulas.forEach(a=>{ if(!a.pronta) return; const s=infoAula(a.id); pr+=s.resp; pt+=s.total; });
+    const linhas=ap.aulas.filter(a=>(apBreve||a.pronta)&&(!f||semAc(a.t+' '+ap.n).includes(f)));
+    if(!linhas.length) return;
+    html+='<section class="card" style="margin-bottom:16px"><div class="card-h"><h2 style="display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:'+m.cor+'"></i>'+esc(m.n)+' · '+esc(ap.n)+'</h2><span class="sub">'+esc(ap.desc||'')+'</span><div class="dir"><span class="sub num">'+ap.aulas.filter(a=>a.pronta).length+' de '+ap.aulas.length+' aulas prontas · '+pr+' de '+pt+' questões</span></div></div>'+
+      '<div class="tab-wrap"><table class="tab clica grade-ap"><thead><tr><th scope="col">Aula</th><th scope="col">Assunto</th><th scope="col">Questões</th><th scope="col">Progresso</th><th scope="col">Acerto</th><th scope="col">Erradas</th><th scope="col">Salvas</th><th scope="col">Revisão hoje</th><th scope="col">Último estudo</th><th scope="col"><span style="position:absolute;left:-9999px">Ação</span></th></tr></thead><tbody>'+
+      linhas.map(a=>{
+        if(!a.pronta) return '<tr class="breve"><td class="num">'+a.n+'</td><td colspan="8"><span class="tx2">'+esc(a.t)+'</span></td><td><span class="mut">em breve</span></td></tr>';
+        const s=infoAula(a.id), pc=s.total?Math.round(s.resp/s.total*100):0, ac=s.resp?Math.round(s.certas/s.resp*100):null, acao=s.resp===0?'Começar':s.resp===s.total?'Rever':'Continuar';
+        return '<tr tabindex="0" data-href="#aula/'+a.id+'"><td class="n">'+a.n+'</td><td><b style="font-weight:600">'+esc(a.t)+'</b><small class="mut" style="display:block">'+a.secs.length+' seções</small></td>'+
+          '<td class="num">'+s.resp+' / '+s.total+'</td><td style="min-width:150px"><div style="display:flex;align-items:center;gap:8px"><div class="barra" style="flex:1"><i style="width:'+pc+'%;background:'+(pc===100?'var(--ok)':'var(--acc)')+'"></i></div><span class="num mut" style="min-width:34px;text-align:right">'+pc+'%</span></div></td>'+
+          '<td>'+(ac===null?'<span class="mut">—</span>':'<span class="chip '+(ac>=75?'ok':ac>=55?'acc':'warn')+'">'+ac+'%</span>')+'</td>'+
+          '<td class="num'+(s.err?' bad':' mut')+'">'+s.err+'</td><td class="num">'+s.sal+'</td><td class="num'+(s.dev?' warn':' mut')+'">'+s.dev+'</td><td class="mut">'+quandoFoi(s.ult)+'</td>'+
+          '<td style="text-align:right;white-space:nowrap">'+(s.err?'<button class="btn btn-g sm" type="button" data-acao="erradas-aula" data-aula="'+a.id+'">Refazer erradas</button>':'')+'<a class="btn btn-s sm" href="'+(s.resp&&s.resp<s.total?linkSecAula(a):'#aula/'+a.id)+'">'+acao+'</a></td></tr>'; }).join('')+
+      '</tbody></table></div></section>'; }); });
   return html;
 }};
-function apCard(ap){
-  let tr=0,tt=0; ap.aulas.forEach(a=>{ if(!a.pronta) return; const s=statAula(a.id); tr+=s.resp; tt+=s.total; });
-  return '<section class="card"><div class="card-h"><h2>'+esc(ap.n)+'</h2><div class="dir"><span class="sub num">'+(tt?Math.round(tr/tt*100)+'%':'')+'</span></div></div><div class="card-b" style="padding-bottom:12px"><p class="tx2">'+esc(ap.desc||'')+'</p></div><ul class="ap-aulas">'+
-    ap.aulas.map(a=>{ if(!a.pronta) return '<li><span class="off"><span class="nn">'+a.n+'</span><span><b>'+esc(a.t)+'</b><small>em breve</small></span><span></span></span></li>';
-      const s=statAula(a.id), e=s.resp===0?'':s.resp===s.total?'feita':'and';
-      return '<li><a href="#aula/'+a.id+'"><span class="nn '+e+'">'+a.n+'</span><span style="min-width:0"><b>'+esc(a.t)+'</b><small>'+s.resp+' de '+s.total+' questões'+(s.resp?' · '+Math.round(s.certas/s.resp*100)+'% de acerto':'')+'</small></span><span class="mut">'+(e==='feita'?'feita':e==='and'?'continuar':'começar')+'</span></a></li>'; }).join('')+'</ul></section>';
-}
+function linkSecAula(a){ const s=a.secs.find(x=>{ const st=statSec(a.id,x.id); return st.resp<st.total; }); return '#aula/'+a.id+(s?'/'+s.id:''); }
 
 TELAS.aula={t:'Aula',compacto:true,r(partes){
   const info=aulaInfo(partes[0]); if(!info||!info.a.pronta) return '<div class="vazio"><b>Aula não encontrada</b><a href="#apostilas">Voltar às apostilas</a></div>';
@@ -1217,7 +1261,8 @@ TELAS.aula={t:'Aula',compacto:true,r(partes){
   corpo=corpo.replace(/<div class="qs" data-sec="([^"]+)"><\/div>/g,(m,sec)=>{ const ks=qsDaSec(a.id,sec); if(!ks.length) return ''; const st=statSec(a.id,sec);
     return '<div class="qs-cab"><h3>Questões desta seção</h3><span class="mut num" data-cont-sec="'+sec+'">'+st.resp+' de '+st.total+' feitas</span></div>'+ks.map(questaoAula).join(''); });
   corpo=corpo.replace(/<div class="resumo-box" data-sec="([^"]+)"><\/div>/g,(m,sec)=>{ const r=(est.resumos||{})[a.id+'|'+sec];
-    return '<div class="caixa resumo-box" id="resumo-'+sec+'"><p class="tit">Fechando a seção</p><p class="q" style="margin-bottom:10px">Explique com as suas palavras, em duas frases, como se fosse para um amigo.</p><label class="rot" for="rs-'+sec+'" style="display:block;margin-bottom:6px">Seu resumo fica guardado com a aula e aparece no painel ao lado.</label><textarea id="rs-'+sec+'" class="campo" placeholder="Escreva aqui…">'+esc(r?r.h:'')+'</textarea><div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:8px"><span class="mut" data-rs-info="'+sec+'">'+(r?'Guardado em '+fdata(diaDe(r.t)):'')+'</span><button class="btn btn-s sm" type="button" data-acao="guardar-resumo" data-sec="'+sec+'">Guardar resumo</button></div></div>'; });
+    return '<details class="caixa resumo-box" id="resumo-'+sec+'"><summary><span class="tit">Fechando a seção: explique com as suas palavras</span><span class="mut" data-rs-info="'+sec+'">'+(r?'resumo guardado em '+fdata(diaDe(r.t)):'opcional')+'</span></summary>'+
+      '<div class="resumo-corpo"><p class="q" style="margin-bottom:10px">Sem olhar o texto, explique em duas frases o que esta seção ensinou, como se fosse para um amigo. Se travar, volte só ao ponto em que travou.</p><label class="rot" for="rs-'+sec+'" style="display:block;margin-bottom:6px">O resumo fica guardado com a aula e aparece no painel ao lado, em Meus resumos.</label><textarea id="rs-'+sec+'" class="campo" placeholder="Escreva aqui…">'+esc(r?r.h:'')+'</textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn btn-s sm" type="button" data-acao="guardar-resumo" data-sec="'+sec+'">Guardar resumo</button></div></div></details>'; });
   return '<div class="estudo"><div class="capitulo-wrap">'+corpo+
     '<nav class="aula-fim" aria-label="Outras aulas">'+(ant?'<a class="btn btn-s" href="#aula/'+ant.id+'">Aula '+ant.n+': '+esc(ant.t)+'</a>':'<span></span>')+(prox?'<a class="btn btn-p" href="#aula/'+prox.id+'">Aula '+prox.n+': '+esc(prox.t)+'</a>':'<a class="btn btn-s" href="#apostilas">Voltar às apostilas</a>')+'</nav></div>'+
     '<aside class="painel-aula" aria-label="Nesta aula">'+painelAula(ap,a)+'</aside></div>';
@@ -1401,7 +1446,7 @@ function depoisDaAula(partes){
   const irq=sessionStorage.getItem('c2-irq'); sessionStorage.removeItem('c2-irq');
   setTimeout(()=>{
     if(irq){ const el=$('#q-'+CSS.escape(irq)); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('destacada'); setTimeout(()=>el.classList.remove('destacada'),2600); return; } }
-    if(sessionStorage.getItem('c2-resumo')&&sec){ sessionStorage.removeItem('c2-resumo'); const r=$('#resumo-'+CSS.escape(sec)); if(r){ r.scrollIntoView({block:'center'}); $('textarea',r).focus(); return; } }
+    if(sessionStorage.getItem('c2-resumo')&&sec){ sessionStorage.removeItem('c2-resumo'); const r=$('#resumo-'+CSS.escape(sec)); if(r){ r.open=true; r.scrollIntoView({block:'center'}); $('textarea',r).focus(); return; } }
     if(sec){ const el=$('#'+CSS.escape(sec)); if(el){ el.scrollIntoView({block:'start'}); return; } }
     window.scrollTo(0,0);
   },30);
@@ -1410,7 +1455,8 @@ window.addEventListener('hashchange',()=>{ recolhidoManual=null; fecharGaveta();
 
 /* ---------- cliques ---------- */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a,[data-no],tr[data-pad],tr[data-irmapa]'); if(!b) return;
+  const b=e.target.closest('button,a,[data-no],tr[data-pad],tr[data-irmapa],tr[data-href]'); if(!b) return;
+  if(b.dataset.href){ location.hash=b.dataset.href; return; }
   if(b.dataset.irq) sessionStorage.setItem('c2-irq',b.dataset.irq);
   if(b.dataset.resumo) sessionStorage.setItem('c2-resumo','1');
   const ac=b.dataset.acao, k=b.dataset.k;
@@ -1430,7 +1476,7 @@ document.addEventListener('click',e=>{
   if(ac==='anotar'||ac==='historico'){ abrirGaveta(ac,k); return; }
   if(ac==='guardar-nota'){ const t=$('#nota-q').value.trim(); est.notas=est.notas||{}; if(t) est.notas[k]=[{t:Date.now(),h:t}]; else delete est.notas[k]; salvar(); fecharGaveta(); toast('Anotação salva.'); atualizarPainel(); return; }
   if(b.dataset.mot!==undefined){ marcarMotivo(+b.dataset.t,+b.dataset.mot); const q=b.closest('.questao'); if(q) redesenharQ(q.dataset.k); else desenhar(true); return; }
-  if(ac==='guardar-resumo'){ const sec=b.dataset.sec, id=partesHash()[1], t=$('#rs-'+CSS.escape(sec)).value.trim(); est.resumos=est.resumos||{}; if(t) est.resumos[id+'|'+sec]={h:t,t:Date.now()}; else delete est.resumos[id+'|'+sec]; salvar(); const inf=$('[data-rs-info="'+sec+'"]'); if(inf) inf.textContent=t?'Guardado agora':''; atualizarPainel(); toast(t?'Resumo guardado.':'Resumo apagado.'); return; }
+  if(ac==='guardar-resumo'){ const sec=b.dataset.sec, id=partesHash()[1], t=$('#rs-'+CSS.escape(sec)).value.trim(); est.resumos=est.resumos||{}; if(t) est.resumos[id+'|'+sec]={h:t,t:Date.now()}; else delete est.resumos[id+'|'+sec]; salvar(); const inf=$('[data-rs-info="'+sec+'"]'); if(inf) inf.textContent=t?'resumo guardado agora':'opcional'; atualizarPainel(); toast(t?'Resumo guardado.':'Resumo apagado.'); return; }
   if(b.classList.contains('op')){ const d=b.closest('.desafio'); if(!d||d.dataset.feito) return; d.dataset.feito=1;
     $$('.op',d).forEach(o=>{ o.disabled=true; if(o.dataset.ok) o.classList.add('certa'); }); if(!b.dataset.ok) b.classList.add('errada');
     const ex=$('.exp',d); if(ex){ ex.hidden=false; ex.insertAdjacentHTML('afterbegin','<b class="'+(b.dataset.ok?'ok':'bad')+'">'+(b.dataset.ok?'Acertou. ':'Não é essa. ')+'</b>'); } return; }
@@ -1444,6 +1490,7 @@ document.addEventListener('click',e=>{
   if(ac==='aquecer'){ iniciarTreino(aquecimento(),'aquec','Aquecimento','#hoje'); return; }
   if(ac==='refazer-salvas'){ iniciarTreino((est.salvas||[]).filter(k2=>Q(k2)&&ehSalva(k2)).reverse(),'livre','Questões salvas','#salvas'); return; }
   if(ac==='refazer-uma'){ iniciarTreino([k],'livre','Refazer questão',location.hash||'#hoje'); return; }
+  if(ac==='erradas-aula'){ const ks=qsDaAula(b.dataset.aula).filter(k2=>resp(k2)&&!resp(k2).ok); iniciarTreino(ks,'livre','Erradas da Aula '+aulaInfo(b.dataset.aula).a.n,'#apostilas'); return; }
   if(ac==='treinar-erros'){ const ks=Object.entries(R()).filter(([k2,x])=>!x.ok&&Q(k2)).sort((a,c)=>c[1].t-a[1].t).map(([k2])=>k2).slice(0,20); iniciarTreino(ks,'livre','Treino das erradas',location.hash||'#hoje'); return; }
   if(ac==='treinar-top'){ const ap=b.dataset.ap, t=b.dataset.t, ks=Object.keys(D.questoes).filter(k2=>Q(k2).ap===ap&&(Q(k2).top||[]).includes(t));
     const ord=ks.sort((a,c)=>{ const ra=resp(a), rc=resp(c), pa=ra?(ra.ok?2:0):1, pc=rc?(rc.ok?2:0):1; return pa-pc||Math.random()-.5; }).slice(0,10);
@@ -1455,6 +1502,8 @@ document.addEventListener('click',e=>{
 });
 function atualizarPainel(){ const p=partesHash(); if(p[0]!=='aula') return; const inf=aulaInfo(p[1]), el=$('.painel-aula'); if(inf&&el){ const aba=$('.aba[aria-selected="true"]',el), n=aba?aba.dataset.aba:'0'; el.innerHTML=painelAula(inf.ap,inf.a); const nb=$('.aba[data-aba="'+n+'"]',el); if(nb) nb.click(); const sec=$('.capitulo .sec[id]'); } }
 document.addEventListener('contextmenu',e=>{ const b=e.target.closest('button.alt'); if(!b) return; e.preventDefault(); const kk=b.dataset.k, L=b.dataset.alt; const s=risc[kk]=risc[kk]||new Set(); if(s.has(L)) s.delete(L); else s.add(L); b.classList.toggle('riscada',s.has(L)); });
+document.addEventListener('input',e=>{ if(e.target.id!=='ap-filtro') return; apFiltro=e.target.value; desenhar(true); const i=$('#ap-filtro'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } });
+document.addEventListener('change',e=>{ if(e.target.id==='ap-breve'){ apBreve=e.target.checked; try{ localStorage.setItem('caderno2-breve',apBreve?'1':'0'); }catch(x){} desenhar(true); return; } });
 document.addEventListener('change',e=>{ const s=e.target.closest('[data-motsel]'); if(!s) return; est.mot=est.mot||{}; if(s.value==='') delete est.mot[s.dataset.motsel]; else est.mot[s.dataset.motsel]=+s.value; salvar(); });
 $('#busca').addEventListener('click',e=>{ if(e.target.id==='busca') fecharBusca(); });
 $('#busca-in').addEventListener('input',e=>buscar(e.target.value));
@@ -1462,7 +1511,7 @@ document.addEventListener('keydown',e=>{
   const t=e.target&&e.target.nodeType===1?e.target:document.body;
   if((e.ctrlKey||e.metaKey)&&(e.key||'').toLowerCase()==='k'){ e.preventDefault(); abrirBusca(); return; }
   if(e.key==='Escape'){ if(!$('#busca').hidden){ fecharBusca(); return; } if($('#gaveta').classList.contains('aberta')){ fecharGaveta(); return; } if(location.hash==='#treino'&&sessao){ location.hash=sessao.volta; return; } }
-  if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[data-no],tr[data-pad],tr[data-irmapa]')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
+  if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[data-no],tr[data-pad],tr[data-irmapa],tr[data-href]')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
   if(location.hash!=='#treino'||!sessao||t.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey) return;
   const kk=sessao.ks[sessao.i], r=sessao.res[kk], q=Q(kk);
   if(!r&&/^[1-5]$/.test(e.key)){ const L=(q.a[+e.key-1]||[])[0]; if(L){ sel[kk]=Object.assign(sel[kk]||{},{l:L}); desenhar(true); } }
