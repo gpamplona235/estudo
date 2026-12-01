@@ -297,7 +297,7 @@ mark{background:var(--hl);color:inherit;padding:1px 3px;border-radius:3px}
 .enun img,.q-img{display:block;max-width:100%;height:auto;margin:12px 0;border-radius:8px;border:1px solid var(--line);background:#fff}
 .alts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .alt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left;font-size:var(--t3);line-height:1.5;color:var(--tx)}
-button.alt{cursor:pointer}
+button.alt{cursor:pointer;user-select:none;-webkit-user-select:none}
 button.alt:hover{border-color:var(--line2);background:var(--panel2)}
 .alt .l{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:var(--panel3);font-size:var(--t1);font-weight:600;color:var(--tx2);flex:none}
 .alt .c{padding-top:2px;min-width:0}
@@ -1098,7 +1098,7 @@ function questaoAula(k){
     '<button class="ibtn" type="button" data-acao="salvar" data-k="'+k+'" aria-pressed="'+salva+'" aria-label="'+(salva?'Tirar da revisão':'Salvar para revisar')+'" title="'+(salva?'Salva: está na revisão':'Salvar para revisar')+'">'+ic(salva?'estrelaf':'estrela')+'</button>'+
     '<button class="ibtn" type="button" data-acao="anotar" data-k="'+k+'" aria-label="Anotar o raciocínio" title="Anotar o raciocínio">'+ic('lapis')+'</button></span></div>'+
     '<div class="q-corpo"><div class="enun">'+q.e+'</div><div class="alts">'+altsHtml(k,'aula')+'</div>'+
-    (!r?'<div class="q-pe"><button class="btn btn-p" type="button" data-acao="confirmar" data-k="'+k+'"'+(s.l?'':' disabled')+'>Confirmar</button><button class="btn btn-s" type="button" data-acao="chute" data-k="'+k+'" aria-pressed="'+!!s.ch+'">Marcar chute</button><span class="dica">Botão direito do mouse risca uma alternativa.</span></div>'
+    (!r?'<div class="q-pe"><button class="btn btn-p" type="button" data-acao="confirmar" data-k="'+k+'"'+(s.l?'':' disabled')+'>Confirmar</button><button class="btn btn-s" type="button" data-acao="chute" data-k="'+k+'" aria-pressed="'+!!s.ch+'">Marcar chute</button><span class="dica">Dois cliques numa alternativa riscam; dois cliques de novo desfazem.</span></div>'
       :resultadoHtml(k,r)+(q.r?'<div class="res-bloco"><h4>Resolução</h4><div class="txt">'+q.r+'</div></div>':'')+(!r.ok?motivosHtml(k):'')+'<div class="q-pe"><button class="btn btn-g sm" type="button" data-acao="refazer" data-k="'+k+'">Refazer</button></div>')+
     '</div></div>';
 }
@@ -1130,7 +1130,7 @@ function treinoHtml(){
   if(!r) dir+='<div class="q-pe"><button class="btn btn-p" type="button" data-acao="tconf"'+(s.l?'':' disabled')+'>Confirmar</button><button class="btn btn-s" type="button" data-acao="tchute" aria-pressed="'+!!s.ch+'">Marcar chute</button></div>';
   if(r&&!r.ok) dir+=motivosHtml(k);
   if(r) dir+='<div class="prox-linha"><span>'+(sessao.i<n-1?'Faltam '+(n-feitas)+'.':'Última questão.')+'</span><span class="acoes"><a class="btn btn-s" href="#aula/'+q.au+'/'+q.sec+'" data-irq="'+k+'">Ver na aula</a><button class="btn btn-p" type="button" data-acao="tprox">'+(sessao.i<n-1?'Próxima':'Terminar')+'</button></span></div>';
-  dir+='<div class="atalhos"><span><span class="kbd">1–5</span>marcam</span><span><span class="kbd">0</span>chute</span><span><span class="kbd">Enter</span>'+(r?'próxima':'confirma')+'</span><span><span class="kbd">N</span>anota</span><span><span class="kbd">Esc</span>sai</span></div></div></section>';
+  dir+='<div class="atalhos"><span><span class="kbd">1–5</span>marcam</span><span><span class="kbd">0</span>chute</span><span><span class="kbd">2 cliques</span>riscam</span><span><span class="kbd">Enter</span>'+(r?'próxima':'confirma')+'</span><span><span class="kbd">N</span>anota</span><span><span class="kbd">Esc</span>sai</span></div></div></section>';
   return '<div class="rev-topo"><h1>'+esc(sessao.tit)+'</h1><span class="chip num">'+(sessao.i+1)+' de '+n+'</span><div class="prog"><div class="barra"><i style="width:'+(feitas/n*100).toFixed(1)+'%"></i></div></div>'+
     '<span class="mut num"><b class="ok">'+c+'</b> certas · <b class="bad">'+e+'</b> '+(e===1?'errada':'erradas')+' · <b class="warn">'+h+'</b> no chute</span><span style="margin-left:auto"><a class="btn btn-g sm" href="'+sessao.volta+'">Sair</a></span></div><div class="rev-grid">'+esq+dir+'</div>';
 }
@@ -1468,7 +1468,7 @@ document.addEventListener('click',e=>{
   if(b.closest('#busca-res')&&b.tagName==='A'){ fecharBusca(); return; }
   if(ac==='meta'){ const opts=[10,20,30,50,80,100], i=opts.indexOf(est.meta||30); est.meta=opts[(i+1)%opts.length]; salvar(); desenhar(true); toast('Meta do dia: '+est.meta+' questões.'); return; }
   // questão na aula
-  if(b.dataset.alt&&b.closest('.questao')&&!b.closest('.rev-grid')){ const kk=b.dataset.k; sel[kk]=Object.assign(sel[kk]||{},{l:b.dataset.alt}); redesenharQ(kk); return; }
+  if(b.dataset.alt&&b.closest('.questao')&&!b.closest('.rev-grid')){ marcarAlt(b); return; }
   if(ac==='confirmar'){ const s=sel[k]; if(!s||!s.l) return; responder(k,s.l,s.ch,'aula'); delete sel[k]; redesenharQ(k); const q=Q(k), st=statSec(q.au,q.sec), c=$('[data-cont-sec="'+q.sec+'"]'); if(c) c.textContent=st.resp+' de '+st.total+' feitas'; atualizarPainel(); return; }
   if(ac==='chute'&&!b.closest('.rev-grid')){ sel[k]=Object.assign(sel[k]||{},{ch:!(sel[k]&&sel[k].ch)}); b.setAttribute('aria-pressed',String(sel[k].ch)); return; }
   if(ac==='refazer'){ delete est.r[k]; delete sel[k]; delete risc[k]; salvar(); redesenharQ(k); atualizarPainel(); return; }
@@ -1482,7 +1482,7 @@ document.addEventListener('click',e=>{
     const ex=$('.exp',d); if(ex){ ex.hidden=false; ex.insertAdjacentHTML('afterbegin','<b class="'+(b.dataset.ok?'ok':'bad')+'">'+(b.dataset.ok?'Acertou. ':'Não é essa. ')+'</b>'); } return; }
   if(b.classList.contains('aba')&&b.dataset.aba!==undefined){ const box=b.closest('.card'); $$('.aba',box).forEach(a=>a.setAttribute('aria-selected',String(a===b))); $$('[data-painel]',box).forEach(p=>p.hidden=p.dataset.painel!==b.dataset.aba); return; }
   // treino
-  if(b.dataset.alt&&b.closest('.rev-grid')){ const kk=sessao.ks[sessao.i]; if(sessao.res[kk]) return; sel[kk]=Object.assign(sel[kk]||{},{l:b.dataset.alt}); desenhar(true); return; }
+  if(b.dataset.alt&&b.closest('.rev-grid')){ const kk=sessao.ks[sessao.i]; if(sessao.res[kk]) return; marcarAlt(b); return; }
   if(ac==='tconf'){ treinoConfirmar(); return; }
   if(ac==='tchute'){ const kk=sessao.ks[sessao.i]; sel[kk]=Object.assign(sel[kk]||{},{ch:!(sel[kk]&&sel[kk].ch)}); desenhar(true); return; }
   if(ac==='tprox'){ treinoProxima(); return; }
@@ -1501,7 +1501,13 @@ document.addEventListener('click',e=>{
   if(b.dataset.pad!==undefined){ padSel=+b.dataset.pad; desenhar(true); return; }
 });
 function atualizarPainel(){ const p=partesHash(); if(p[0]!=='aula') return; const inf=aulaInfo(p[1]), el=$('.painel-aula'); if(inf&&el){ const aba=$('.aba[aria-selected="true"]',el), n=aba?aba.dataset.aba:'0'; el.innerHTML=painelAula(inf.ap,inf.a); const nb=$('.aba[data-aba="'+n+'"]',el); if(nb) nb.click(); const sec=$('.capitulo .sec[id]'); } }
-document.addEventListener('contextmenu',e=>{ const b=e.target.closest('button.alt'); if(!b) return; e.preventDefault(); const kk=b.dataset.k, L=b.dataset.alt; const s=risc[kk]=risc[kk]||new Set(); if(s.has(L)) s.delete(L); else s.add(L); b.classList.toggle('riscada',s.has(L)); });
+/* marcar no lugar (sem redesenhar), para o segundo clique cair no mesmo botão; dois cliques ou o botão direito riscam */
+function caixaDe(b){ return b.closest('.questao')||b.closest('.card'); }
+function marcarAlt(b){ const kk=b.dataset.k, box=caixaDe(b); if(b.classList.contains('riscada')) return; sel[kk]=Object.assign(sel[kk]||{},{l:b.dataset.alt}); $$('button.alt',box).forEach(x=>x.classList.toggle('marcada',x===b)); const c=$('[data-acao="confirmar"],[data-acao="tconf"]',box); if(c) c.disabled=false; }
+function riscar(b){ const kk=b.dataset.k, L=b.dataset.alt, s=risc[kk]=risc[kk]||new Set(); if(s.has(L)) s.delete(L); else s.add(L); b.classList.toggle('riscada',s.has(L));
+  if(s.has(L)&&sel[kk]&&sel[kk].l===L){ delete sel[kk].l; b.classList.remove('marcada'); const c=$('[data-acao="confirmar"],[data-acao="tconf"]',caixaDe(b)); if(c) c.disabled=true; } }
+document.addEventListener('dblclick',e=>{ const b=e.target.closest('button.alt'); if(!b) return; e.preventDefault(); riscar(b); });
+document.addEventListener('contextmenu',e=>{ const b=e.target.closest('button.alt'); if(!b) return; e.preventDefault(); riscar(b); });
 document.addEventListener('input',e=>{ if(e.target.id!=='ap-filtro') return; apFiltro=e.target.value; desenhar(true); const i=$('#ap-filtro'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } });
 document.addEventListener('change',e=>{ if(e.target.id==='ap-breve'){ apBreve=e.target.checked; try{ localStorage.setItem('caderno2-breve',apBreve?'1':'0'); }catch(x){} desenhar(true); return; } });
 document.addEventListener('change',e=>{ const s=e.target.closest('[data-motsel]'); if(!s) return; est.mot=est.mot||{}; if(s.value==='') delete est.mot[s.dataset.motsel]; else est.mot[s.dataset.motsel]=+s.value; salvar(); });
