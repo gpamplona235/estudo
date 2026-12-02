@@ -1503,7 +1503,7 @@ function planoCard(p,sim,cls){
     if(pr.f>=.999) corpo+='<div class="nota-sis" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Plano de hoje cumprido.</b> Quer seguir?</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-s sm" type="button" data-gacao="mais" data-min="30">Mais 30 min</button><button class="btn btn-s sm" type="button" data-gacao="mais" data-min="60">Mais 1 h</button></span></div>';
     const pq=porqueHoje(p,sim); if(pq) corpo+='<p class="nota-sis"><b>Por que este plano?</b> '+pq+'</p>';
   }
-  if(p.sig!==sigAulas()&&pr.feito>0) corpo='<p class="nota-sis" style="margin:0 0 10px"><b>Há aula nova.</b> <button class="btn btn-g sm" type="button" data-gacao="refazer">Refazer o plano</button></p>'+corpo;
+  if(aulaNova(p)&&pr.feito>0) corpo='<p class="nota-sis" style="margin:0 0 10px"><b>Há aula nova.</b> <button class="btn btn-g sm" type="button" data-gacao="refazer">Refazer o plano</button></p>'+corpo;
   const ped=(sim.ped||[]).filter(x=>x.d<=somaDias(d,2));
   if(ped.length) corpo+='<p class="pede">'+ped.map(x=>'<span><b>Peça ao Claude:</b> “Aula '+x.a.n+' de '+esc(x.ap.n)+'”'+(x.d<=d?' (já faz falta)':' (faz falta '+rotDia(x.d).toLowerCase()+')')+'</span>').join('')+'</p>';
   const dm=menuPl==='dia';
