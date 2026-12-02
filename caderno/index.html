@@ -558,40 +558,48 @@ a.gb:hover{background:var(--panel3)}
 .fig.piscar{animation:piscar-foto 1.8s ease-out}
 @keyframes piscar-foto{0%,30%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
 
-/* simulados (02/12) */
-.tog{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--tx2);font:inherit;font-size:var(--t2);cursor:pointer}
-.tog:hover{border-color:var(--tx3);color:var(--tx)}
+/* simulados (02/12; refeito: barra de filtros com listas e busca, no padrão dos sites de questões) */
+.tog{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--tx2);font:inherit;font-size:var(--t2);cursor:pointer}
 .tog[aria-pressed="true"]{border-color:var(--acc);background:var(--accs);color:var(--tx);font-weight:600}
 .tog .num{font-size:var(--t1);color:var(--tx3);font-weight:500}
-.sim-form{padding-top:4px}
-.sim-passo{padding:16px 0;border-top:1px solid var(--line)}
-.sim-passo:first-child{border-top:0;padding-top:6px}
-.sim-passo>.rot{margin-bottom:10px;font-weight:600;color:var(--tx2)}
 .sim-togs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.sim-sep{width:1px;height:22px;margin:0 6px;background:var(--line2)}
-.sim-linha{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
 .sim-aviso{margin-top:10px;font-size:var(--t2)}
 .sim-aviso.warn{color:var(--warn)}
-.sim-arv{display:grid;gap:14px}
-.sim-ck{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
-.sim-ck input,.sim-chip input{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
-.sim-ck .num{margin-left:auto;font-size:var(--t1)}
-.sim-ap{margin:8px 0 0 26px}
-.sim-aulas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 24px}
-.sim-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line2);border-radius:999px;font-size:var(--t2);cursor:pointer;color:var(--tx2)}
-.sim-chip:has(input:checked){border-color:var(--acc);background:var(--accs);color:var(--tx)}
-.sim-chip .num{font-size:var(--t1);color:var(--tx3)}
-.sim-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sim-modo{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--tx2);font:inherit;text-align:left;cursor:pointer}
-.sim-modo b{color:var(--tx);font-weight:600}
-.sim-modo span{font-size:var(--t2)}
-.sim-modo[aria-pressed="true"]{border-color:var(--acc);background:var(--accs)}
-.sim-fim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:16px;border-top:1px solid var(--line)}
-.sim-atal{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sim-atal button{display:grid;gap:2px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--tx3);font:inherit;font-size:var(--t2);text-align:left;cursor:pointer}
-.sim-atal button:hover{border-color:var(--acc)}
-.sim-atal b{color:var(--tx);font-size:var(--t3);font-weight:600}
-.sim-hist a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;width:100%}
+.sim-atal{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sim-atal .mut{margin-right:4px;font-size:var(--t1)}
+.sim-novo .card-b{padding-top:2px}
+.sim-filtros{display:flex;flex-wrap:wrap;gap:8px}
+.sim-filtro{position:relative}
+.sim-gat{display:inline-flex;align-items:center;gap:8px;height:38px;max-width:280px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--tx);font:inherit;font-size:var(--t2);cursor:pointer}
+.sim-gat .rot{color:var(--tx3);font-weight:400}
+.sim-gat .val{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sim-gat .i{width:16px;height:16px;color:var(--tx3);flex:none}
+.sim-gat:hover,.sim-gat[aria-expanded="true"]{border-color:var(--acc)}
+.sim-gat.ativo{border-color:var(--acc);background:var(--accs)}
+.sim-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:360px;max-width:calc(100vw - 40px);padding:10px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);box-shadow:var(--sombra)}
+.sim-pop-busca{width:100%;height:36px;margin-bottom:6px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--tx);font:inherit;font-size:var(--t2)}
+.sim-pop-lista{max-height:320px;overflow:auto}
+.sim-op{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:var(--t2)}
+.sim-op:hover{background:var(--panel2)}
+.sim-op[hidden]{display:none}
+.sim-op.zero{opacity:.55}
+.sim-op input{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
+.sim-op .t{flex:1;display:grid;min-width:0}
+.sim-op .t b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-op .t small{color:var(--tx3);font-size:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-op .num{color:var(--tx3);font-size:var(--t1)}
+.sim-pop-pe{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.sim-cfs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.sim-cf{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 2px 0 10px;border-radius:999px;background:var(--accs);color:var(--tx);font-size:var(--t1);font-weight:500}
+.sim-cf button{width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--tx3);font-size:16px;line-height:1;cursor:pointer}
+.sim-cf button:hover{background:var(--panel3);color:var(--tx)}
+.sim-barra{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:6px;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel2);border-radius:0 0 12px 12px}
+.sim-total{display:grid;margin-right:auto;line-height:1.2}
+.sim-total b{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.sim-total span{color:var(--tx3);font-size:var(--t1)}
+.sim-campo{display:grid;gap:4px;font-size:var(--t1);color:var(--tx3)}
+.sim-campo .sel{min-width:150px;background:var(--panel)}
+.sim-ir{height:36px}
 .sim-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 .sim-grid .enun{font-size:var(--t4);line-height:1.7}
 .sim-grid .alt{font-size:16px}
@@ -605,15 +613,14 @@ a.gb:hover{background:var(--panel3)}
 .sim-rq{border-top:1px solid var(--line)}
 .sim-rq summary{display:grid;grid-template-columns:32px 92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;cursor:pointer;list-style:none}
 .sim-rq summary::-webkit-details-marker{display:none}
-.sim-rq summary:hover{background:var(--panel2)}
+.sim-rq summary:hover,.sim-rq[open] summary{background:var(--panel2)}
 .sim-rq-n{color:var(--tx3);text-align:right}
 .sim-rq-t{display:grid;min-width:0}
 .sim-rq-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sim-rq-t small{color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sim-rq-l{font-size:var(--t2);white-space:nowrap}
-.sim-rq[open] summary{background:var(--panel2)}
 .sim-rq .q-corpo{padding:16px 18px 20px}
-@media (max-width:980px){ .sim-grid{grid-template-columns:minmax(0,1fr)} .sim-mapa{position:static} .sim-modos{grid-template-columns:minmax(0,1fr)} .sim-rq summary{grid-template-columns:28px 84px minmax(0,1fr)} .sim-rq-l{display:none} }
+@media (max-width:980px){ .sim-grid{grid-template-columns:minmax(0,1fr)} .sim-mapa{position:static} .sim-rq summary{grid-template-columns:28px 84px minmax(0,1fr)} .sim-rq-l{display:none} .sim-total{width:100%} }
 
 </style>
 </head>
@@ -2322,24 +2329,51 @@ desenhar();
    ========================================================= */
 const SIM_K='caderno2-sim', SIM_CFG='caderno2-sim-cfg';
 const SIM_SIT=[['todas','Todas'],['nao','Ainda não respondidas'],['erradas','Que errei'],['chute','Que acertei no chute'],['feitas','Já respondidas'],['salvas','Salvas na revisão']];
-const SIM_QTD=[10,20,30,50,'todas'];
-const SIM_TEMPO=[[0,'Sem limite: o relógio só marca'],[1,'1 min por questão'],[2,'2 min por questão'],[3,'3 min por questão'],[4,'4 min por questão']];
-let simCfg=null, simConfirma=false, simTick=null, simFiltroRes='todas', simMaisBancas=false;
+const SIM_QTD=[10,20,30,50,100,'todas'];
+const SIM_TEMPO=[[0,'Sem limite'],[1,'1 min por questão'],[2,'2 min por questão'],[3,'3 min por questão'],[4,'4 min por questão']];
+let simCfg=null, simConfirma=false, simTick=null, simFiltroRes='todas', simPop=null;
 
 function simLerJ(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function simGravarJ(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function simCfgPadrao(){ return {aulas:null,sit:'todas',bancas:[],qtd:20,ordem:'mix',modo:'prova',tempo:0}; }
-function simCfgAtual(){ if(!simCfg) simCfg=Object.assign(simCfgPadrao(),simLerJ(SIM_CFG)||{}); return simCfg; }
+function simCfgPadrao(){ return {mats:[],aps:[],aulas:[],sit:'todas',bancas:[],anos:[],qtd:20,ordem:'mix',modo:'prova',tempo:0}; }
+function simCfgAtual(){
+  if(!simCfg){ simCfg=Object.assign(simCfgPadrao(),simLerJ(SIM_CFG)||{}); ['mats','aps','aulas','bancas','anos'].forEach(f=>{ if(!Array.isArray(simCfg[f])) simCfg[f]=[]; }); }
+  return simCfg; }
 function simGuardaCfg(){ simGravarJ(SIM_CFG,simCfg); }
 const simAnda=()=>simLerJ(SIM_K);
-const simBanca=k=>String(Q(k).f||'').split(' · ')[0]||'Outra';
 const simProntas=()=>{ const o=[]; D.apostilas.forEach(ap=>ap.aulas.forEach(a=>{ if(a.pronta) o.push(a.id); })); return o; };
-function simAulasSel(cfg){ const p=simProntas(); return cfg.aulas?p.filter(a=>cfg.aulas.includes(a)):p; }
+// cada questão das aulas prontas com o que os filtros olham: matéria, apostila, aula, banca e ano
+const SIM_INFO={}; Object.keys(D.questoes).forEach(k=>{ const q=Q(k), inf=aulaInfo(q.au), f=String(q.f||'');
+  SIM_INFO[k]={m:inf.ap.m,ap:q.ap,au:q.au,b:f.split(' · ')[0]||'Outra',ano:(f.match(/(\d{4})\s*$/)||[])[1]||''}; });
+const SIM_CAMPO={mats:'m',aps:'ap',aulas:'au',bancas:'b',anos:'ano'};
+const SIM_F=[{id:'mats',rot:'Matérias',um:'Matéria',todas:'Todas'},{id:'aps',rot:'Apostilas',um:'Apostila',todas:'Todas'},{id:'aulas',rot:'Aulas',um:'Aula',todas:'Todas'},
+  {id:'sit',rot:'Situação',um:'Situação',unico:true},{id:'bancas',rot:'Bancas',um:'Banca',todas:'Todas'},{id:'anos',rot:'Anos',um:'Ano',todas:'Todos'}];
 function simSit(k,sit){ const r=resp(k);
   return sit==='nao'?!r:sit==='erradas'?!!r&&!r.ok:sit==='chute'?!!r&&r.ok&&r.ch:sit==='feitas'?!!r:sit==='salvas'?ehSalva(k):true; }
-const simPorAula={}; Object.keys(D.questoes).forEach(k=>{ (simPorAula[Q(k).au]=simPorAula[Q(k).au]||[]).push(k); });
-function simCandidatas(cfg,aulas){ const out=[]; (aulas||simAulasSel(cfg)).forEach(a=>(simPorAula[a]||[]).forEach(k=>{
-  if((!cfg.bancas.length||cfg.bancas.includes(simBanca(k)))&&simSit(k,cfg.sit)) out.push(k); })); return out; }
+// a questão passa em todos os filtros (menos o 'sem', para contar as opções de um filtro aberto)
+function simPassa(k,c,sem){ const x=SIM_INFO[k];
+  for(const f of ['mats','aps','aulas','bancas','anos']) if(f!==sem&&c[f].length&&!c[f].includes(x[SIM_CAMPO[f]])) return false;
+  return sem==='sit'||simSit(k,c.sit); }
+function simCandidatas(c){ return Object.keys(SIM_INFO).filter(k=>simPassa(k,c)); }
+// opções de um filtro, cada uma com quantas questões teria junto com as outras escolhas
+function simOpcoes(id,c){
+  if(id==='sit') return SIM_SIT.map(([v,t])=>({v,t,n:Object.keys(SIM_INFO).filter(k=>simPassa(k,c,'sit')&&simSit(k,v)).length}));
+  const campo=SIM_CAMPO[id], cont={}, tem=new Set(Object.values(SIM_INFO).map(x=>x[campo]));
+  Object.keys(SIM_INFO).forEach(k=>{ if(simPassa(k,c,id)){ const v=SIM_INFO[k][campo]; cont[v]=(cont[v]||0)+1; } });
+  if(id==='mats') return D.materias.filter(m=>tem.has(m.k)).map(m=>({v:m.k,t:m.n,cor:m.cor,n:cont[m.k]||0}));
+  if(id==='aps') return D.apostilas.filter(ap=>tem.has(ap.id)&&(!c.mats.length||c.mats.includes(ap.m))).map(ap=>({v:ap.id,t:ap.n,sub:MAT(ap.m).n,cor:MAT(ap.m).cor,n:cont[ap.id]||0}));
+  if(id==='aulas'){ const o=[]; D.apostilas.forEach(ap=>{ if((c.mats.length&&!c.mats.includes(ap.m))||(c.aps.length&&!c.aps.includes(ap.id))) return;
+    ap.aulas.forEach(a=>{ if(a.pronta&&tem.has(a.id)) o.push({v:a.id,t:'Aula '+a.n+': '+a.t,sub:ap.n,cor:MAT(ap.m).cor,n:cont[a.id]||0}); }); }); return o; }
+  return [...tem].map(v=>({v,t:v||'Sem ano',n:cont[v]||0})).sort((a,b)=>id==='anos'?String(b.v).localeCompare(String(a.v)):b.n-a.n||a.t.localeCompare(b.t));
+}
+function simRotulo(id,v){ if(id==='mats') return MAT(v).n; if(id==='aps') return AP(v).n; if(id==='aulas'){ const i=aulaInfo(v); return i.ap.n+' · Aula '+i.a.n; } return v||'Sem ano'; }
+function simValor(f,c){
+  if(f.unico) return SIM_SIT.find(x=>x[0]===c.sit)[1];
+  const sel=c[f.id]; return !sel.length?f.todas:sel.length===1?simRotulo(f.id,sel[0]):sel.length+' '+f.rot.toLowerCase(); }
+// escolher matéria ou apostila tira as escolhas de baixo que ficaram de fora
+function simPodar(c){
+  if(c.mats.length) c.aps=c.aps.filter(a=>c.mats.includes(AP(a).m));
+  c.aulas=c.aulas.filter(a=>{ const i=aulaInfo(a); return i&&(!c.mats.length||c.mats.includes(i.ap.m))&&(!c.aps.length||c.aps.includes(i.ap.id)); }); }
 function simMistura(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 // sorteio equilibrado: reparte entre as aulas escolhidas, em rodízio, para uma aula grande não tomar a prova inteira
 function simSortear(cfg){
@@ -2350,11 +2384,11 @@ function simSortear(cfg){
   if(cfg.ordem!=='aulas') return simMistura(esc);
   const ord=simProntas(); return esc.sort((a,b)=>ord.indexOf(Q(a).au)-ord.indexOf(Q(b).au)||(Q(a).o||0)-(Q(b).o||0));
 }
-function simNome(cfg){
-  const aulas=simAulasSel(cfg), mats=[...new Set(aulas.map(a=>aulaInfo(a).ap.m))], aps=[...new Set(aulas.map(a=>aulaInfo(a).ap.id))];
-  const todas=!cfg.aulas, quem=todas?'Todas as matérias':aps.length===1?AP(aps[0]).n:mats.length===1?MAT(mats[0]).n:mats.map(m=>MAT(m).n).join(' + ');
-  const sit=cfg.sit==='todas'?'':' · '+SIM_SIT.find(x=>x[0]===cfg.sit)[1].toLowerCase();
-  return quem+sit;
+function simNome(c){
+  const quem=c.aulas.length?(c.aulas.length===1?simRotulo('aulas',c.aulas[0]):c.aulas.length+' aulas'):c.aps.length?(c.aps.length===1?AP(c.aps[0]).n:c.aps.length+' apostilas'):
+    c.mats.length?c.mats.map(m=>MAT(m).n).join(' + '):'Todas as matérias';
+  const extra=[c.sit!=='todas'?SIM_SIT.find(x=>x[0]===c.sit)[1].toLowerCase():'',c.bancas.length===1?c.bancas[0]:c.bancas.length?c.bancas.length+' bancas':'',c.anos.length===1?c.anos[0]:c.anos.length?c.anos.length+' anos':''].filter(Boolean);
+  return quem+(extra.length?' · '+extra.join(' · '):'');
 }
 const simHora=t=>{ const d=new Date(t); return quandoFoi(t)+' às '+p2(d.getHours())+'h'+p2(d.getMinutes()); };
 const simRelogio=s=>{ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+p2(m):m)+':'+p2(x); };
@@ -2402,57 +2436,51 @@ TELAS.simulados={t:'Simulados',get compacto(){ return partesHash()[1]==='prova';
 
 function simTog(acao,v,ativo,txt,extra){ return '<button class="tog" type="button" data-sacao="'+acao+'" data-v="'+esc(String(v))+'" aria-pressed="'+!!ativo+'"'+(extra||'')+'>'+txt+'</button>'; }
 function simMontarHtml(){
-  const cfg=simCfgAtual(), anda=simAnda(), sims=(est.sims||[]).slice().reverse(), sel0=new Set(simAulasSel(cfg));
-  const cand=simCandidatas(cfg), nQ=cfg.qtd==='todas'?cand.length:Math.min(+cfg.qtd,cand.length);
+  const c=simCfgAtual(), anda=simAnda(), sims=(est.sims||[]).slice().reverse();
+  const cand=simCandidatas(c), nQ=c.qtd==='todas'?cand.length:Math.min(+c.qtd,cand.length);
   const ult5=sims.slice(0,5).map(simResumo), medio=ult5.length?Math.round(ult5.reduce((s,x)=>s+x.pc,0)/ult5.length):null;
   const melhor=sims.map(x=>({x,r:simResumo(x)})).filter(o=>o.r.n>=10).sort((a,b)=>b.r.pc-a.r.pc)[0];
   const noSim=LOG().filter(e=>e.tipo==='resp'&&e.onde==='sim').length;
-  let h='<div class="cab"><div><h1>Simulados</h1><p>Monte uma prova só com questões das aulas prontas, que têm resolução: escolha o que entra, quantas questões e como corrigir.</p></div><div class="acoes">'+
+  let h='<div class="cab"><div><h1>Simulados</h1><p>Monte uma prova com as questões das aulas prontas, filtrando como num site de questões.</p></div><div class="acoes">'+
     (anda?'<a class="btn btn-p" href="#simulados/prova">Continuar o simulado ('+Object.values(anda.resp).filter(a=>a&&a.l).length+' de '+anda.ks.length+')</a>':'')+'</div></div>';
   h+='<section class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))" aria-label="Seus simulados">'+
     '<div class="kpi"><p class="rot">Simulados feitos</p><div class="v">'+sims.length+'</div><div class="rod"><span>'+(sims.length?'último '+quandoFoi(sims[0].fim):'nenhum ainda')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Acerto médio</p><div class="v">'+(medio==null?'—':medio+'%')+'</div><div class="rod"><span>'+(ult5.length?'nos últimos '+ult5.length:'aparece depois do primeiro')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Melhor resultado</p><div class="v">'+(melhor?melhor.r.pc+'%':'—')+'</div><div class="rod"><span>'+(melhor?melhor.r.n+' questões, '+quandoFoi(melhor.x.fim):'com 10 questões ou mais')+'</span></div></div>'+
-    '<div class="kpi"><p class="rot">Questões disponíveis</p><div class="v">'+fmt(Object.keys(D.questoes).length)+'</div><div class="rod"><span>'+fmt(noSim)+' respondidas em simulados</span></div></div></section>';
-  // 1. o que entra
-  let arv='';
-  D.materias.forEach(m=>{
-    const aps=D.apostilas.filter(ap=>ap.m===m.k&&ap.aulas.some(a=>a.pronta)); if(!aps.length) return;
-    const ids=aps.flatMap(ap=>ap.aulas.filter(a=>a.pronta).map(a=>a.id)), nm=ids.filter(a=>sel0.has(a)).length;
-    arv+='<div class="sim-mat"><label class="sim-ck"><input type="checkbox" data-sck="m:'+m.k+'"'+(nm===ids.length?' checked':'')+(nm&&nm<ids.length?' data-meio="1"':'')+'><i class="dot" style="background:'+m.cor+'"></i><b>'+esc(m.n)+'</b><span class="num mut">'+simCandidatas(cfg,ids).length+'</span></label>';
-    aps.forEach(ap=>{
-      const ai=ap.aulas.filter(a=>a.pronta), na=ai.filter(a=>sel0.has(a.id)).length;
-      arv+='<div class="sim-ap"><label class="sim-ck"><input type="checkbox" data-sck="a:'+ap.id+'"'+(na===ai.length?' checked':'')+(na&&na<ai.length?' data-meio="1"':'')+'><span>'+esc(ap.n)+'</span><span class="num mut">'+simCandidatas(cfg,ai.map(a=>a.id)).length+'</span></label><div class="sim-aulas">'+
-        ai.map(a=>'<label class="sim-chip" title="'+esc(a.t)+'"><input type="checkbox" data-sck="u:'+a.id+'"'+(sel0.has(a.id)?' checked':'')+'>Aula '+a.n+'<span class="num">'+simCandidatas(cfg,[a.id]).length+'</span></label>').join('')+'</div></div>';
-    });
-    arv+='</div>';
+    '<div class="kpi"><p class="rot">Questões disponíveis</p><div class="v">'+fmt(Object.keys(SIM_INFO).length)+'</div><div class="rod"><span>'+fmt(noSim)+' respondidas em simulados</span></div></div></section>';
+  // barra de filtros: cada filtro abre uma lista com busca (escala para centenas de matérias e aulas)
+  const seta='<svg class="i s" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>';
+  let fil='';
+  SIM_F.forEach(f=>{
+    const aberto=simPop===f.id, ativo=f.unico?c.sit!=='todas':c[f.id].length>0;
+    fil+='<div class="sim-filtro"><button class="sim-gat'+(ativo?' ativo':'')+'" type="button" data-sacao="pop" data-v="'+f.id+'" aria-haspopup="true" aria-expanded="'+aberto+'"><span class="rot">'+f.rot+'</span><span class="val">'+esc(simValor(f,c))+'</span>'+seta+'</button>';
+    if(aberto){
+      const ops=simOpcoes(f.id,c), tipo=f.unico?'radio':'checkbox';
+      fil+='<div class="sim-pop" role="dialog" aria-label="'+f.rot+'">'+(ops.length>7?'<input class="sim-pop-busca" type="search" placeholder="Buscar '+f.rot.toLowerCase()+'" data-spbusca aria-label="Buscar '+f.rot.toLowerCase()+'">':'')+
+        '<div class="sim-pop-lista">'+(ops.length?ops.map(o=>'<label class="sim-op'+(o.n?'':' zero')+'" data-txt="'+esc(String(o.t+' '+(o.sub||'')).toLowerCase())+'"><input type="'+tipo+'" name="sp-'+f.id+'" data-spf="'+f.id+'" value="'+esc(String(o.v))+'"'+((f.unico?c.sit===o.v:c[f.id].includes(o.v))?' checked':'')+'>'+
+          (o.cor?'<i class="dot" style="background:'+o.cor+'"></i>':'')+'<span class="t"><b>'+esc(o.t)+'</b>'+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</span><span class="num">'+o.n+'</span></label>').join(''):'<p class="mut" style="padding:8px">Nada para escolher com os outros filtros.</p>')+'</div>'+
+        '<div class="sim-pop-pe">'+(f.unico?'<span></span>':'<button class="btn btn-g sm" type="button" data-sacao="pop-limpar" data-v="'+f.id+'">Limpar</button>')+'<button class="btn btn-s sm" type="button" data-sacao="pop-fechar">Pronto</button></div></div>';
+    }
+    fil+='</div>';
   });
-  // 3. bancas: as que aparecem nas aulas escolhidas, da mais frequente para a menos
-  const contB={}; simAulasSel(cfg).forEach(a=>(simPorAula[a]||[]).forEach(k=>{ const b=simBanca(k); contB[b]=(contB[b]||0)+1; }));
-  const bancas=Object.entries(contB).sort((a,b)=>b[1]-a[1]);
-  const sitCont=v=>simCandidatas(Object.assign({},cfg,{sit:v})).length;
-  h+='<div class="g12"><section class="card c8" aria-labelledby="h-montar"><div class="card-h"><h2 id="h-montar">Montar simulado</h2><span class="sub">'+fmt(cand.length)+(cand.length===1?' questão passa':' questões passam')+' nos filtros</span></div><div class="card-b sim-form">'+
-    '<div class="sim-passo"><p class="rot">1. O que entra</p><div class="sim-arv">'+arv+'</div><div class="sim-linha"><button class="btn btn-g sm" type="button" data-sacao="aulas-todas">Marcar todas</button><button class="btn btn-g sm" type="button" data-sacao="aulas-nenhuma">Desmarcar todas</button></div></div>'+
-    '<div class="sim-passo"><p class="rot">2. Quais questões</p><div class="sim-togs">'+SIM_SIT.map(([v,t])=>simTog('sit',v,cfg.sit===v,t+' <span class="num">'+sitCont(v)+'</span>')).join('')+'</div></div>'+
-    '<div class="sim-passo"><p class="rot">3. Bancas</p><div class="sim-togs">'+simTog('banca','',!cfg.bancas.length,'Todas')+
-      bancas.filter(([b],i)=>simMaisBancas||i<10||cfg.bancas.includes(b)).map(([b,n])=>simTog('banca',b,cfg.bancas.includes(b),esc(b)+' <span class="num">'+n+'</span>')).join('')+
-      (bancas.length>10?'<button class="btn btn-g sm" type="button" data-sacao="mais-bancas">'+(simMaisBancas?'Mostrar só as 10 que mais caem':'Mais '+(bancas.length-10)+' bancas')+'</button>':'')+'</div></div>'+
-    '<div class="sim-passo"><p class="rot">4. Quantas e em que ordem</p><div class="sim-togs">'+SIM_QTD.map(v=>simTog('qtd',v,cfg.qtd===v,v==='todas'?'Todas ('+cand.length+')':v)).join('')+'<span class="sim-sep"></span>'+simTog('ordem','mix',cfg.ordem!=='aulas','Misturadas')+simTog('ordem','aulas',cfg.ordem==='aulas','Na ordem das aulas')+'</div>'+
-      (cfg.qtd!=='todas'&&cand.length<+cfg.qtd?'<p class="mut sim-aviso">Só há '+cand.length+' com esses filtros; o simulado terá '+cand.length+'.</p>':'')+'</div>'+
-    '<div class="sim-passo"><p class="rot">5. Como fazer</p><div class="sim-modos">'+
-      '<button class="sim-modo" type="button" data-sacao="modo" data-v="prova" aria-pressed="'+(cfg.modo!=='treino')+'"><b>Prova</b><span>Responde tudo e corrige no fim, com relógio. Dá para pular, voltar e marcar para revisar.</span></button>'+
-      '<button class="sim-modo" type="button" data-sacao="modo" data-v="treino" aria-pressed="'+(cfg.modo==='treino')+'"><b>Treino</b><span>Corrige uma por uma, com a resolução logo depois de cada resposta.</span></button></div>'+
-      (cfg.modo!=='treino'?'<div class="sim-linha"><label class="mut" for="sim-tempo">Tempo</label><select class="sel sm" id="sim-tempo">'+SIM_TEMPO.map(([v,t])=>'<option value="'+v+'"'+(cfg.tempo===v?' selected':'')+'>'+t+'</option>').join('')+'</select>'+(cfg.tempo&&nQ?'<span class="mut">'+nQ+' questões: '+fmin(cfg.tempo*nQ)+' no total</span>':'')+'</div>':'')+'</div>'+
-    '<div class="sim-fim"><button class="btn btn-p" type="button" data-sacao="comecar"'+(nQ?'':' disabled')+'>'+(nQ?'Começar: '+nQ+(nQ===1?' questão':' questões'):'Nenhuma questão com esses filtros')+'</button><span class="mut">'+esc(simNome(cfg))+'</span></div>'+
-    '</div></section>';
-  // atalhos e histórico
-  const atalhos=[['tudo','Misturado de tudo','20 questões de todas as aulas prontas, corrigidas no fim'],['nao','O que ainda não fiz','20 questões que você nunca respondeu'],['erradas','Refazer o que errei','todas as que você errou, corrigidas na hora'],['crono','Prova cronometrada','30 questões, 3 minutos cada, corrigidas no fim']];
-  h+='<section class="card c4" aria-labelledby="h-atal"><div class="card-h"><h2 id="h-atal">Atalhos</h2><span class="sub">preenchem os filtros</span></div><div class="card-b"><ul class="sim-atal">'+
-    atalhos.map(([v,t,d])=>'<li><button type="button" data-sacao="pre" data-v="'+v+'"><b>'+t+'</b><span>'+d+'</span></button></li>').join('')+'</ul></div>'+
-    '<div class="card-h" style="border-top:1px solid var(--line)"><h2>Seus simulados</h2>'+(sims.length?'<span class="sub">'+sims.length+'</span>':'')+'</div>'+
-    (sims.length?'<ul class="recentes sim-hist">'+sims.slice(0,8).map(x=>{ const r=simResumo(x); return '<li><a href="#simulados/r/'+x.id+'"><span style="min-width:0"><b>'+esc(x.nome)+'</b><small>'+simHora(x.fim)+' · '+r.n+' questões · '+simDur(x.dur)+'</small></span>'+pillAc(r.pc)+'</a></li>'; }).join('')+'</ul>'
-      :'<div class="card-b"><div class="vazio"><b>Nenhum simulado ainda</b>Monte o primeiro ao lado; o resultado fica guardado aqui.</div></div>')+'</section></div>';
-  setTimeout(()=>$$('[data-meio]').forEach(i=>{ i.indeterminate=true; }),0);
+  const chips=[];
+  ['mats','aps','aulas','bancas','anos'].forEach(id=>{ const f=SIM_F.find(x=>x.id===id); c[id].forEach(v=>chips.push('<span class="sim-cf">'+f.um+': '+esc(simRotulo(id,v))+'<button type="button" data-sacao="tira" data-f="'+id+'" data-v="'+esc(String(v))+'" aria-label="Tirar '+esc(simRotulo(id,v))+'">×</button></span>')); });
+  if(c.sit!=='todas') chips.push('<span class="sim-cf">Situação: '+esc(simValor(SIM_F[3],c))+'<button type="button" data-sacao="tira" data-f="sit" aria-label="Tirar a situação">×</button></span>');
+  const atal=[['tudo','Misturado de tudo'],['nao','O que não fiz'],['erradas','O que errei'],['crono','Cronometrado']];
+  const opt=(lista,val)=>lista.map(([v,t])=>'<option value="'+v+'"'+(String(val)===String(v)?' selected':'')+'>'+t+'</option>').join('');
+  h+='<section class="card sim-novo" aria-labelledby="h-novo"><div class="card-h"><h2 id="h-novo">Novo simulado</h2><div class="dir sim-atal"><span class="mut">Atalhos</span>'+atal.map(([v,t])=>'<button class="btn btn-g sm" type="button" data-sacao="pre" data-v="'+v+'">'+t+'</button>').join('')+'</div></div>'+
+    '<div class="card-b"><div class="sim-filtros">'+fil+'</div>'+(chips.length?'<div class="sim-cfs">'+chips.join('')+'<button class="btn btn-g sm" type="button" data-sacao="limpar-filtros">Limpar filtros</button></div>':'')+'</div>'+
+    '<div class="sim-barra"><div class="sim-total"><b class="num">'+fmt(cand.length)+'</b><span>'+(cand.length===1?'questão':'questões')+' com esses filtros</span></div>'+
+    '<label class="sim-campo"><span>Quantidade</span><select class="sel" data-scfg="qtd">'+opt(SIM_QTD.map(v=>[v,v==='todas'?'Todas ('+cand.length+')':v]),c.qtd)+'</select></label>'+
+    '<label class="sim-campo"><span>Ordem</span><select class="sel" data-scfg="ordem">'+opt([['mix','Misturadas'],['aulas','Na ordem das aulas']],c.ordem)+'</select></label>'+
+    '<label class="sim-campo"><span>Correção</span><select class="sel" data-scfg="modo">'+opt([['prova','No fim, como prova'],['treino','Na hora, como treino']],c.modo)+'</select></label>'+
+    (c.modo!=='treino'?'<label class="sim-campo"><span>Tempo'+(c.tempo&&nQ?' · '+fmin(c.tempo*nQ)+' no total':'')+'</span><select class="sel" data-scfg="tempo">'+opt(SIM_TEMPO,c.tempo)+'</select></label>':'')+
+    '<button class="btn btn-p sim-ir" type="button" data-sacao="comecar"'+(nQ?'':' disabled')+'>'+(nQ?'Começar · '+nQ+(nQ===1?' questão':' questões'):'Nenhuma questão')+'</button></div></section>';
+  // histórico em tabela
+  h+='<section class="card" style="margin-top:16px" aria-labelledby="h-hist"><div class="card-h"><h2 id="h-hist">Seus simulados</h2>'+(sims.length?'<span class="sub">'+sims.length+(sims.length===1?' feito':' feitos')+'</span>':'')+'</div>'+
+    (sims.length?'<div class="tab-wrap"><table class="tab clica"><thead><tr><th scope="col">Quando</th><th scope="col">Simulado</th><th scope="col">Questões</th><th scope="col">Certas</th><th scope="col">Acerto</th><th scope="col">Tempo</th></tr></thead><tbody>'+
+      sims.slice(0,30).map(x=>{ const r=simResumo(x); return '<tr tabindex="0" data-href="#simulados/r/'+x.id+'"><td class="tx2" style="white-space:nowrap">'+simHora(x.fim)+'</td><td style="font-weight:600">'+esc(x.nome)+'</td><td class="num">'+r.n+'</td><td class="num">'+r.c+'</td><td>'+pillAc(r.pc)+'</td><td class="num">'+simDur(x.dur)+'</td></tr>'; }).join('')+'</tbody></table></div>'
+      :'<div class="card-b"><div class="vazio"><b>Nenhum simulado ainda</b>Escolha os filtros acima e comece; cada resultado fica guardado aqui.</div></div>')+'</section>';
   return h;
 }
 
@@ -2523,21 +2551,29 @@ function simPreset(v){
   if(v==='nao') c.sit='nao';
   else if(v==='erradas'){ c.sit='erradas'; c.qtd='todas'; c.modo='treino'; }
   else if(v==='crono'){ c.qtd=30; c.tempo=3; }
-  simCfg=c; simGuardaCfg(); desenhar(true); toast('Filtros prontos. Ajuste o que quiser e comece.');
+  simCfg=c; simPop=null; simGuardaCfg(); desenhar(true);
 }
+function simRedesenharPop(){ // redesenha mantendo a rolagem e a busca da lista aberta
+  const l=$('.sim-pop-lista'), top=l?l.scrollTop:0, bu=$('[data-spbusca]'), txt=bu?bu.value:'', foco=document.activeElement===bu;
+  desenhar(true);
+  const l2=$('.sim-pop-lista'); if(l2) l2.scrollTop=top;
+  const b2=$('[data-spbusca]'); if(b2&&txt){ b2.value=txt; simFiltrarPop(txt); } if(b2&&foco) b2.focus();
+}
+const simSemAcento=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function simFiltrarPop(txt){ const t=simSemAcento(txt.trim()); $$('.sim-op').forEach(o=>{ o.hidden=!!t&&!simSemAcento(o.dataset.txt).includes(t); }); }
+document.addEventListener('click',e=>{ // fecha a lista aberta ao clicar fora dela
+  if(simPop&&!e.target.closest('.sim-filtro')){ simPop=null; desenhar(true); }
+});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-sacao]'); if(!b||b.disabled) return;
   const ac=b.dataset.sacao, v=b.dataset.v, cfg=simCfgAtual();
-  const muda=f=>{ f(cfg); simGuardaCfg(); desenhar(true); };
-  if(ac==='sit') return muda(c=>{ c.sit=v; });
-  if(ac==='banca') return muda(c=>{ if(!v) c.bancas=[]; else { const i=c.bancas.indexOf(v); if(i>=0) c.bancas.splice(i,1); else c.bancas.push(v); } });
-  if(ac==='qtd') return muda(c=>{ c.qtd=v==='todas'?'todas':+v; });
-  if(ac==='ordem') return muda(c=>{ c.ordem=v; });
-  if(ac==='modo') return muda(c=>{ c.modo=v; });
-  if(ac==='aulas-todas') return muda(c=>{ c.aulas=null; });
-  if(ac==='aulas-nenhuma') return muda(c=>{ c.aulas=[]; });
+  const muda=f=>{ f(cfg); simPodar(cfg); simGuardaCfg(); desenhar(true); };
+  if(ac==='pop'){ simPop=simPop===v?null:v; desenhar(true); const bu=$('[data-spbusca]'); if(bu) bu.focus(); return; }
+  if(ac==='pop-fechar'){ simPop=null; desenhar(true); return; }
+  if(ac==='pop-limpar'){ cfg[v]=[]; simPodar(cfg); simGuardaCfg(); simRedesenharPop(); return; }
+  if(ac==='tira') return muda(c=>{ const f=b.dataset.f; if(f==='sit') c.sit='todas'; else c[f]=c[f].filter(x=>String(x)!==v); });
+  if(ac==='limpar-filtros') return muda(c=>{ ['mats','aps','aulas','bancas','anos'].forEach(f=>{ c[f]=[]; }); c.sit='todas'; });
   if(ac==='pre') return simPreset(v);
-  if(ac==='mais-bancas'){ simMaisBancas=!simMaisBancas; desenhar(true); return; }
   if(ac==='comecar') return simComecar();
   if(ac==='ir') return simMudar(s=>{ s.i=+v; });
   if(ac==='ant') return simMudar(s=>{ s.i=Math.max(0,s.i-1); });
@@ -2564,14 +2600,17 @@ document.addEventListener('click',e=>{
 document.addEventListener('dblclick',e=>{ const b=e.target.closest('button.alt[data-salt]'); if(!b) return; const s=simAnda(); if(!s) return; const k=s.ks[s.i], rs=risc[k];
   if(rs&&rs.has(b.dataset.salt)&&s.resp[k]&&s.resp[k].l===b.dataset.salt){ delete s.resp[k].l; simGravarJ(SIM_K,s); desenhar(true); } });
 document.addEventListener('change',e=>{
-  const x=e.target;
-  if(x.id==='sim-tempo'){ const c=simCfgAtual(); c.tempo=+x.value; simGuardaCfg(); desenhar(true); return; }
-  if(!x.dataset||!x.dataset.sck) return;
-  const c=simCfgAtual(), [tp,id]=x.dataset.sck.split(':'), todas=simProntas(), s=new Set(simAulasSel(c));
-  const alvo=tp==='u'?[id]:tp==='a'?AP(id).aulas.filter(a=>a.pronta).map(a=>a.id):D.apostilas.filter(ap=>ap.m===id).flatMap(ap=>ap.aulas.filter(a=>a.pronta).map(a=>a.id));
-  alvo.forEach(a=>{ if(x.checked) s.add(a); else s.delete(a); });
-  c.aulas=s.size===todas.length?null:todas.filter(a=>s.has(a)); simGuardaCfg(); desenhar(true);
+  const x=e.target, c=simCfgAtual();
+  if(x.dataset&&x.dataset.scfg){ const k=x.dataset.scfg; c[k]=k==='qtd'?(x.value==='todas'?'todas':+x.value):k==='tempo'?+x.value:x.value; simGuardaCfg(); desenhar(true); return; }
+  if(!x.dataset||!x.dataset.spf) return;
+  const f=x.dataset.spf;
+  if(f==='sit') c.sit=x.value;
+  else { const i=c[f].map(String).indexOf(x.value);
+    if(x.checked&&i<0) c[f].push(x.value); else if(!x.checked&&i>=0) c[f].splice(i,1); }
+  simPodar(c); simGuardaCfg(); simRedesenharPop();
 });
+document.addEventListener('input',e=>{ if(e.target.matches&&e.target.matches('[data-spbusca]')) simFiltrarPop(e.target.value); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&simPop){ simPop=null; desenhar(true); } });
 document.addEventListener('keydown',e=>{
   const p=partesHash(); if(p[0]!=='simulados'||p[1]!=='prova') return;
   const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
