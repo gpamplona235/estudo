@@ -195,7 +195,8 @@ mark{background:var(--hl);color:inherit;padding:1px 3px;border-radius:3px}
 
 /* gráficos */
 .graf{width:100%;height:auto;display:block}
-.graf text{font-size:11px;font-family:var(--f);fill:var(--tx3)}
+.graf text{font-size:12px;font-family:var(--f);fill:var(--tx3)}
+.gslot{width:100%}
 .calor{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
 .calor i{border-radius:3px;background:var(--panel3)}
 
@@ -491,6 +492,62 @@ body .le-lendo{outline:2px solid var(--acc);outline-offset:6px;border-radius:6px
 .sec-main .prova p{margin:6px 0}
 .sec-main .prova ul{margin:6px 0 2px}
 
+/* guia de estudo (02/12): plano de hoje, grade da semana, ritmo */
+.pb{grid-template-columns:minmax(0,1fr) 60px 100px 32px;position:relative;padding-left:14px}
+.pb::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--c)}
+.pb .barra{margin-top:8px;height:4px;max-width:420px}
+.pb.feito b{color:var(--tx3)}
+.pb.feito .barra i{background:var(--ok)}
+.bl .est.acc{color:var(--acc)} .bl .est.mut{color:var(--tx3);font-weight:500}
+.pede{margin-top:10px;display:flex;flex-direction:column;gap:4px;color:var(--tx2)}
+.pede b{color:var(--warn);font-weight:600}
+.sem-mini{list-style:none;margin:0;padding:0}
+.sem-mini li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sem-mini li:first-child{border-top:0}
+.sem-mini .dn{color:var(--tx3)}
+.sem-mini li.hj .dn{color:var(--tx);font-weight:600}
+.sem-mini .ms{display:flex;flex-wrap:wrap;gap:3px 10px;min-width:0;color:var(--tx2);font-size:var(--t1)}
+.sem-mini .mm{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sem-mini b{font-weight:600;color:var(--tx2)}
+.rit{padding:9px 0;border-top:1px solid var(--line)}
+.rit:first-child{border-top:0;padding-top:0}
+.rit-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.rit-h span{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.rit .tr{display:block;height:6px;border-radius:3px;background:var(--panel3);overflow:hidden;margin-bottom:6px}
+.rit .tr i{display:block;height:100%;border-radius:3px}
+.rit small b{font-weight:600}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.dia{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;display:flex;flex-direction:column}
+.dia.hj{border-color:var(--accb);box-shadow:inset 0 0 0 1px var(--accb)}
+.dia.folga{background:var(--panel2)}
+.dia-h{display:flex;align-items:center;gap:6px;padding:8px 6px 8px 12px;border-bottom:1px solid var(--line)}
+.dia-h b{font-weight:600;white-space:nowrap}
+.dia-h .num{margin-left:auto;font-size:var(--t1);white-space:nowrap}
+.dia-b{padding:8px;display:flex;flex-direction:column;gap:8px}
+.dia-b>p{font-size:var(--t1);padding:4px;color:var(--tx3)}
+.gb{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:var(--panel2);border-left:3px solid var(--c);color:var(--tx);text-decoration:none;min-width:0}
+a.gb:hover{background:var(--panel3)}
+.gb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb span:not(.chip):not(.barra){color:var(--tx2);font-size:var(--t1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gb small{color:var(--tx3);font-size:var(--t1)}
+.gb .chip{align-self:flex-start;margin-top:4px;height:20px}
+.gb .barra{margin-top:6px;height:4px}
+.gb.feito{opacity:.62}
+.dia-b>p.pede-d{color:var(--warn);font-weight:600}
+.tdias{display:flex;flex-direction:column;gap:4px}
+.tdias label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.regras{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--tx2)}
+.regras b{color:var(--tx);font-weight:600}
+.tira{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.tira i{height:22px;border-radius:3px}
+.kpi .corta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:1180px){ .semana{grid-template-columns:repeat(7,minmax(170px,1fr));overflow-x:auto;padding-bottom:4px} }
+@media (max-width:720px){ .semana{grid-template-columns:minmax(0,1fr);overflow:visible} .pb{grid-template-columns:minmax(0,1fr) auto 32px} .pb .min{display:none} .tira i{height:16px} }
+.pb .menu{min-width:290px}
+.sem-mini .mm{white-space:normal}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1180px){ .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))} .kpis.k4 .kpi:nth-child(3){border-left:0} .kpis.k4 .kpi:nth-child(4){border-left:1px solid var(--line)} .kpis.k4 .kpi:nth-child(n+3){border-top:1px solid var(--line)} .kpis.k4 .kpi:nth-child(-n+2){border-top:0} }
+
 </style>
 </head>
 <body>
@@ -511,6 +568,7 @@ body .le-lendo{outline:2px solid var(--acc);outline-offset:6px;border-radius:6px
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-recolhe" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/></symbol>
     <symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></symbol>
     <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2"/></symbol>
   </defs>
 </svg>
@@ -526,6 +584,7 @@ body .le-lendo{outline:2px solid var(--acc);outline-offset:6px;border-radius:6px
     <nav aria-label="Seções">
       <p class="grupo">Estudar</p>
       <a class="nv" href="#hoje" data-v="hoje" title="Hoje"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="lab">Hoje</span></a>
+      <a class="nv" href="#plano" data-v="plano" title="Plano da semana"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="lab">Plano da semana</span></a>
       <a class="nv" href="#apostilas" data-v="apostilas" title="Apostilas"><svg class="i" aria-hidden="true"><use href="#i-livro"/></svg><span class="lab">Apostilas</span></a>
       <a class="nv" href="#mapa" data-v="mapa" title="Mapa de domínio"><svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg><span class="lab">Mapa de domínio</span></a>
       <p class="grupo">Praticar</p>
@@ -1012,6 +1071,10 @@ selo.addEventListener('click',e=>{ if(e.target.closest('.nv-copias')) abrirCopia
    Partes: r (última resposta de cada questão), rev (revisão espaçada, só as salvas), salvas, log (tudo o que
    aconteceu, só cresce), notas, resumos, mot (motivo de cada erro, pela hora do erro), tempo (segundos por dia),
    meta, metaT, lim, ult, leVoz, leVel. Nenhuma parte é criada ao abrir o site: nasce na primeira gravação.
+   Guia de estudo (02/12): tempoA {dia:{aulaId|'rev'|'sem':segundos}} (tempo de cada aula; antes de 02/12 é estimado),
+   plano {d,t,B,sig,bl} (o plano de hoje, fixo no dia), planos {dia:{f,B,min}} (quanto de cada plano foi cumprido),
+   guia {dias:[min dom..sáb], hoje:{d,min}, pausa:{apId:dia}, pulos:{dia:[apId|'rev'|'cons']}, folga:{dia:1},
+   forca:{d,m}, cons:{aulaId:dia}, hist:[{t,d,tp,ap}]}.
    ========================================================= */
 (function(){
 'use strict';
@@ -1021,7 +1084,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const ic=(n,c)=>'<svg class="i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const fmt=n=>Number(n).toLocaleString('pt-BR');
 let est; try{ est=JSON.parse(localStorage.getItem(CHAVE))||{}; }catch(e){ est={}; }
-function salvar(){ try{ localStorage.setItem(CHAVE,JSON.stringify(est)); }catch(e){} atualizarContadores(); }
+let cacheH=null; // contas do guia (zeradas a cada gravação)
+function salvar(){ cacheH=null; try{ localStorage.setItem(CHAVE,JSON.stringify(est)); }catch(e){} atualizarContadores(); }
 
 /* ---------- datas ---------- */
 const p2=n=>String(n).padStart(2,'0');
@@ -1040,8 +1104,8 @@ const MOTIVOS=['Não sabia a regra','Caí na pegadinha','Errei a conta','Li erra
 const Q=k=>D.questoes[k];
 const AP=id=>D.apostilas.find(a=>a.id===id);
 const MAT=k=>D.materias.find(m=>m.k===k);
-const aulaInfo=id=>{ for(const ap of D.apostilas){ const a=ap.aulas.find(x=>x.id===id); if(a) return {ap,a}; } return null; };
-const qsDaAula=id=>Object.keys(D.questoes).filter(k=>D.questoes[k].au===id);
+const _ai={}; const aulaInfo=id=>{ if(id in _ai) return _ai[id]; for(const ap of D.apostilas){ const a=ap.aulas.find(x=>x.id===id); if(a) return _ai[id]={ap,a}; } return _ai[id]=null; };
+const _qa={}; const qsDaAula=id=>_qa[id]||(_qa[id]=Object.keys(D.questoes).filter(k=>D.questoes[k].au===id));
 const qsDaSec=(id,s)=>qsDaAula(id).filter(k=>D.questoes[k].sec===s).sort((a,b)=>(Q(a).o||0)-(Q(b).o||0));
 const topico=(ap,id)=>(ap.topicos||[]).find(t=>t.id===id);
 const R=()=>est.r||{}, LOG=()=>est.log||[], REV=()=>est.rev||{};
@@ -1089,7 +1153,7 @@ const fmin=m=>m>=60?Math.floor(m/60)+'h '+p2(m%60):m+' min';
 function dominioTop(ap,tid){ const ks=Object.keys(D.questoes).filter(k=>Q(k).ap===ap.id&&(Q(k).top||[]).includes(tid)); let r=0,c=0; ks.forEach(k=>{ const x=resp(k); if(x){ r++; if(x.ok) c++; } }); return {total:ks.length,resp:r,certas:c,pc:r?Math.round(c/r*100):null}; }
 const estado=pc=>pc===null?'nv':pc>=75?'ok':pc>=55?'pr':'fr';
 const COR={ok:'var(--ok)',pr:'var(--acc)',fr:'var(--warn)',nv:'var(--panel3)'};
-function errosPorTopico(dias){ const de=somaDias(hoje(),-(dias-1)), m={}; LOG().forEach(e=>{ if(e.tipo!=='resp'||e.ok||diaDe(e.t)<de) return; const q=Q(e.k); if(!q) return; (q.top||[]).forEach(t=>{ const x=m[q.ap+'|'+t]=m[q.ap+'|'+t]||{ap:q.ap,t,n:0,ult:0,ks:new Set(),ev:[]}; x.n++; x.ult=Math.max(x.ult,e.t); x.ks.add(e.k); x.ev.push(e); }); }); return Object.values(m).sort((a,b)=>b.n-a.n||b.ult-a.ult); }
+function errosPorTopico(dias){ const de=somaDias(hoje(),-(dias-1)), m={}, U=UN(); LOG().forEach(e=>{ if(e.tipo!=='resp'||e.ok||diaDe(e.t)<de) return; if(!Q(e.k)) return; (U[e.k]||[]).forEach(u=>{ const x=m[u]=m[u]||Object.assign({id:u,n:0,ult:0,ks:new Set(),ev:[]},nomeUn(u)); x.n++; x.ult=Math.max(x.ult,e.t); x.ks.add(e.k); x.ev.push(e); }); }); return Object.values(m).filter(x=>x.ap).sort((a,b)=>b.n-a.n||b.ult-a.ult); }
 
 /* ---------- gráficos ---------- */
 function spark(vals,cor){
@@ -1099,8 +1163,8 @@ function spark(vals,cor){
   v2.forEach((v,i)=>{ if(v==null) return; d+=(d?'L':'M')+(i*dx).toFixed(1)+' '+y(v).toFixed(1); u=[i*dx,y(v)]; });
   return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true" style="overflow:visible;flex:none"><path d="'+d+'" style="fill:none;stroke:'+cor+';stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/><circle cx="'+u[0]+'" cy="'+u[1]+'" r="3" style="fill:'+cor+'"/></svg>';
 }
-function queima(tot,ritmo){
-  const dias=Math.min(30,Math.ceil(tot/ritmo))+1, W=420,H=130,L=40,B=22,T=10,R=8, top=Math.max(10,Math.ceil(tot*1.08));
+function queima(tot,ritmo,W){
+  const dias=Math.min(30,Math.ceil(tot/ritmo))+1, H=130,L=40,B=22,T=10,R=8, top=Math.max(10,Math.ceil(tot*1.08));
   const vals=[...Array(dias)].map((_,i)=>Math.max(0,tot-ritmo*i)), x=i=>L+i*(W-L-R)/Math.max(1,dias-1), y=v=>T+(1-v/top)*(H-T-B);
   let g='';
   [0,Math.round(top/2),top].forEach(v=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>'; });
@@ -1110,19 +1174,10 @@ function queima(tot,ritmo){
   g+='<text x="'+x(0)+'" y="'+(H-6)+'">hoje</text><text x="'+x(dias-1)+'" y="'+(H-6)+'" text-anchor="end">'+fdata(somaDias(hoje(),dias-1))+'</text>';
   return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="A fila da revisão cai a cada dia até zerar">'+g+'</svg>';
 }
-function barrasDias(){
-  const ds=[...Array(7)].map((_,i)=>somaDias(hoje(),i-6)), v=ds.map(minutos), meta=est.metaT||120, mx=Math.max(meta,...v,30);
-  const W=340,H=150,L=34,B=22,T=10,R=6,bw=26, x=i=>L+(i+.5)*(W-L-R)/7, y=m=>T+(1-m/mx)*(H-T-B);
-  let g=''; [0,Math.round(mx/2),mx].forEach(m=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(m)+'" y2="'+y(m)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y(m)+4)+'" text-anchor="end">'+(m>=60?Math.round(m/60*10)/10+'h':m+'m')+'</text>'; });
-  ds.forEach((d,i)=>{ const hj=i===6, t=y(v[i]); if(v[i]>0) g+='<rect x="'+(x(i)-bw/2)+'" y="'+t+'" width="'+bw+'" height="'+(y(0)-t)+'" rx="4" style="fill:'+(hj?'var(--acc)':'var(--line2)')+'"/>';
-    g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" style="'+(hj?'fill:var(--tx);font-weight:600':'')+'">'+(hj?'Hoje':DIAS[new Date(d+'T12:00').getDay()].slice(0,3))+'</text>'; });
-  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(meta)+'" y2="'+y(meta)+'" style="stroke:var(--warn);stroke-dasharray:4 4"/>';
-  return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Minutos de estudo nos últimos 7 dias; a linha tracejada é a meta">'+g+'</svg>';
-}
-function linhaSemanas(){
+function linhaSemanas(W){
   const fimSem=somaDias(hoje(),0), sems=[...Array(8)].map((_,i)=>{ const ate=somaDias(fimSem,-(7-i)*7), de=somaDias(ate,-6); return {de,ate,...acertoEntre(de,ate)}; });
   const val=sems.map(s=>s.pc); if(val.filter(v=>v!=null).length<2) return '<p class="vazio">O gráfico aparece depois de duas semanas com questões respondidas.</p>';
-  const W=340,H=150,L=32,B=22,T=10,R=10, x=i=>L+i*(W-L-R)/7, y=a=>T+(1-a/100)*(H-T-B);
+  const H=150,L=32,B=22,T=10,R=10, x=i=>L+i*(W-L-R)/7, y=a=>T+(1-a/100)*(H-T-B);
   let g=''; [0,50,75,100].forEach(a=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(a)+'" y2="'+y(a)+'" style="stroke:'+(a===75?'var(--warn)':'var(--line)')+(a===75?';stroke-dasharray:4 4':'')+'"/><text x="'+(L-6)+'" y="'+(y(a)+4)+'" text-anchor="end">'+a+'%</text>'; });
   let d=''; val.forEach((v,i)=>{ if(v==null) return; d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1); g+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===7?4:2.5)+'" style="fill:var(--acc)"/>'; });
   g+='<path d="'+d+'" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round"/>';
@@ -1206,26 +1261,407 @@ function treinoHtml(){
 function treinoConfirmar(){ if(!sessao) return; const k=sessao.ks[sessao.i], s=sel[k]||{}; if(!s.l||sessao.res[k]) return; const x=responder(k,s.l,s.ch,sessao.modo); sessao.res[k]={l:s.l,ok:x.ok,ch:!!s.ch,t:x.t}; desenhar(true); }
 function treinoProxima(){ if(!sessao) return; if(sessao.i<sessao.ks.length-1){ sessao.i++; desenhar(); window.scrollTo(0,0); } else { const vals=Object.values(sessao.res), c=vals.filter(x=>x.ok).length; toast('Fim: '+c+' de '+vals.length+' certas.'); const v=sessao.volta; sessao=null; location.hash=v; } }
 
+/* =========================================================
+   GUIA DE ESTUDO (02/12): o plano de cada dia e a grade da semana, feitos só com as aulas prontas.
+   Regras:
+   - em cada matéria, UMA apostila em foco: a começada há mais tempo; as outras começadas ficam em espera
+     (nada de pular de apostila); apostila nova só entra quando não há nenhuma começada na matéria;
+   - cada bloco vai para a matéria mais atrás na parte dela dos minutos de aula dos últimos 14 dias; a parte cresce
+     com o "fator" da matéria (minutos por questão dela ÷ média, entre 0,75 e 1,5): a matéria em que você anda mais
+     devagar ganha mais tempo, para não ficar para trás;
+   - revisão primeiro (até 40% do dia); "refazer as erradas" da última aula terminada quando ficaram 3 ou mais
+     erradas e o acerto da 1ª vez foi abaixo de 75% (uma vez por aula, até 25% do dia);
+   - o bloco anda seção a seção da aula em foco, no ritmo medido da matéria (minutos por questão, leitura junto),
+     até o tempo do dia, no máximo ~100 min (mas sempre ao menos 1 seção); o que sobra vai para a próxima matéria;
+   - quando as aulas prontas de uma apostila acabam, o guia avisa qual aula pedir e a partir de quando ela faz falta.
+   O plano de hoje fica fixo no dia: só refaz sozinho se nada foi feito e uma aula nova ficou pronta. Pular, trocar,
+   pausar, folga e "hoje tenho" refazem o resto do dia (o que já foi começado fica). Os outros dias são refeitos
+   a cada abertura, então a grade acompanha o que você faz e as aulas novas.
+   ========================================================= */
+const TOTA={}; Object.values(D.questoes).forEach(q=>{ TOTA[q.au]=(TOTA[q.au]||0)+1; });
+const MPQ0=1.6, SREV0=40, KQ=25, KR=20;
+const G=()=>est.guia||{};
+function limpaGuia(g){ const lim=somaDias(hoje(),-60); ['pulos','folga'].forEach(p=>{ const o=g[p]; if(o) Object.keys(o).forEach(d=>{ if(d<lim) delete o[d]; }); }); if(g.forca&&g.forca.d<hoje()) delete g.forca; if(g.hoje&&g.hoje.d<hoje()) delete g.hoje; }
+function anotaGuia(g,tp,ap,d){ g.hist=(g.hist||[]).concat([{t:Date.now(),d:d||hoje(),tp,ap:ap||null}]).slice(-300); }
+function minDia(d){ const g=G(); if((g.folga||{})[d]) return 0; if(g.hoje&&g.hoje.d===d) return g.hoje.min; const w=new Date(d+'T12:00').getDay(); return g.dias&&g.dias[w]!=null?g.dias[w]:(est.metaT||120); }
+const CORREV='var(--tx3)', COROUT='var(--line2)';
+const corM=m=>m==='rev'?CORREV:m==='sem'?COROUT:(MAT(m)||{}).cor||COROUT;
+const nomeM=m=>m==='rev'?'Revisão':m==='sem'?'Outros':(MAT(m)||{}).n||m;
+const DS=['dom','seg','ter','qua','qui','sex','sáb'];
+const rotDia=d=>{ const h=hoje(); if(d===h) return 'Hoje'; if(d===somaDias(h,1)) return 'Amanhã'; return DS[new Date(d+'T12:00').getDay()].replace(/^./,c=>c.toUpperCase())+' '+fdata(d); };
+const diasDesde=t=>Math.round((new Date(hoje()+'T12:00')-new Date(diaDe(t)+'T12:00'))/864e5);
+const haDias=t=>{ const n=diasDesde(t); return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'; };
+const fx=v=>String(Math.round(v*10)/10).replace('.',',');
+
+/* tempo e ritmo: o tempo de cada dia vai para as aulas (tempoA vale direto; o resto do dia é dividido pelas
+   respostas daquele dia); minutos por questão de cada matéria com encolhimento para 1,6 min até ter dados */
+function hist(){
+  if(cacheH) return cacheH;
+  const porDia={}, porAula={}, respDia={}, L=LOG();
+  const A_=aid=>porAula[aid]||(porAula[aid]={secs:0,est:0,ini:0,fim:0,ult:0,dias:new Set(),vistas:new Set(),n:0,c1:0});
+  L.forEach(e=>{ if(e.tipo!=='resp') return; const q=Q(e.k); if(!q) return; const d=diaDe(e.t), b=e.onde==='rev'?'rev':q.au;
+    const rd=respDia[d]=respDia[d]||{}; rd[b]=(rd[b]||0)+1;
+    if(e.onde==='rev') return;
+    const A=A_(q.au); if(!A.ini) A.ini=e.t; A.ult=Math.max(A.ult,e.t); A.dias.add(d);
+    if(!A.vistas.has(e.k)){ A.vistas.add(e.k); A.n++; if(e.ok) A.c1++; if(!A.fim&&A.vistas.size>=(TOTA[q.au]||1e9)) A.fim=e.t; } });
+  const T=est.tempo||{}, TA=est.tempoA||{};
+  new Set([...Object.keys(T),...Object.keys(TA)]).forEach(d=>{
+    const x=porDia[d]={}, ta=TA[d]||{}; let usado=0;
+    Object.entries(ta).forEach(([b,s])=>{ usado+=s; const ok=b==='rev'||b==='sem'||aulaInfo(b); const bb=ok?b:'sem'; x[bb]=(x[bb]||0)+s; if(bb!=='rev'&&bb!=='sem'){ const A=A_(bb); A.secs+=s; A.dias.add(d); } });
+    const resto=Math.max(0,(T[d]||0)-usado), rd=respDia[d]||{}, nr=Object.values(rd).reduce((s,v)=>s+v,0);
+    if(resto>0){ if(nr) Object.entries(rd).forEach(([b,n])=>{ const s=resto*n/nr; x[b]=(x[b]||0)+s; if(b!=='rev'){ const A=A_(b); A.secs+=s; A.est+=s; } }); else x.sem=(x.sem||0)+resto; } });
+  const porMat={}; D.materias.forEach(m=>{ porMat[m.k]={secs:0,n:0,c1:0,fins:0}; });
+  Object.entries(porAula).forEach(([aid,A])=>{ const inf=aulaInfo(aid); const M=inf&&porMat[inf.ap.m]; if(!M) return; M.secs+=A.secs; M.n+=A.n; M.c1+=A.c1; if(A.fim) M.fins++; });
+  let gs=0,gn=0; Object.values(porMat).forEach(M=>{ gs+=M.secs; gn+=M.n; });
+  const mpq=(gs/60+MPQ0*KQ)/(gn+KQ);
+  Object.values(porMat).forEach(M=>{ M.mpq=(M.secs/60+mpq*KQ)/(M.n+KQ); M.fator=M.mpq/mpq; });
+  let rs=0,rn=0; Object.entries(porDia).forEach(([d,x])=>{ rs+=x.rev||0; rn+=(respDia[d]||{}).rev||0; });
+  return cacheH={porDia,porAula,porMat,mpq,srev:(rs+SREV0*KR)/(rn+KR),respDia};
+}
+function minPorMat(de,ate,filtro){ const H=hist(), r={}; Object.entries(H.porDia).forEach(([d,x])=>{ if(d<de||d>ate) return; Object.entries(x).forEach(([b,s])=>{ let k=b; if(b!=='rev'&&b!=='sem'){ const inf=aulaInfo(b); k=inf?inf.ap.m:'sem'; if(filtro&&!filtro(inf)) return; } else if(filtro) return; r[k]=(r[k]||0)+s/60; }); }); return r; }
+const somaV=o=>Object.values(o).reduce((s,v)=>s+v,0);
+
+/* situação de cada apostila (só aulas prontas): sem, nova, andamento, espera (terminou as prontas e falta aula), fim */
+function infoApG(ap){
+  const H=hist(), pr=ap.aulas.filter(a=>a.pronta); let tot=0,resp=0,ult=0,ini=0,secs=0,n=0,c1=0;
+  pr.forEach(a=>{ const s=statAula(a.id); tot+=s.total; resp+=s.resp; const A=H.porAula[a.id]; if(A){ ult=Math.max(ult,A.ult); if(A.ini&&(!ini||A.ini<ini)) ini=A.ini; secs+=A.secs; n+=A.n; c1+=A.c1; } });
+  const prox=pr.find(a=>{ const s=statAula(a.id); return s.resp<s.total; }), falta=ap.aulas.find(a=>!a.pronta);
+  const st=!pr.length?'sem':!resp?'nova':prox?'andamento':falta?'espera':'fim';
+  return {ap,pr,tot,resp,ult,ini,secs,n,c1,prox,falta,st,pausa:(G().pausa||{})[ap.id]||null};
+}
+function estadoSim(){ const S={q:{},ini:{}}; D.apostilas.forEach(ap=>ap.aulas.forEach(a=>{ if(a.pronta) S.q[a.id]=a.secs.map(s=>{ const st=statSec(a.id,s.id); return {id:s.id,t:s.t,falta:st.total-st.resp,total:st.total}; }); })); return S; }
+const faltaS=(S,aid)=>(S.q[aid]||[]).reduce((s,x)=>s+x.falta,0);
+function apS(S,ap){ const pr=ap.aulas.filter(a=>a.pronta), prox=pr.find(a=>faltaS(S,a.id)>0), comecou=pr.some(a=>S.q[a.id].some(x=>x.falta<x.total)), falta=ap.aulas.find(a=>!a.pronta);
+  return {ap,prox,falta,st:!pr.length?'sem':!comecou?'nova':prox?'andamento':falta?'espera':'fim'}; }
+function iniAp(ap){ const H=hist(); let ini=0; ap.aulas.forEach(a=>{ const A=H.porAula[a.id]; if(A&&A.ini&&(!ini||A.ini<ini)) ini=A.ini; }); return ini; }
+const ordIni=S=>(a,b)=>((S.ini[a.ap.id]||iniAp(a.ap)||9e15)-(S.ini[b.ap.id]||iniAp(b.ap)||9e15))||(a.ap.ordem-b.ap.ordem);
+function focoS(S,mk){ const pa=G().pausa||{}, xs=D.apostilas.filter(ap=>ap.m===mk&&!pa[ap.id]).map(ap=>apS(S,ap));
+  const and=xs.filter(x=>x.st==='andamento').sort(ordIni(S)); return and[0]||xs.find(x=>x.st==='nova')||null; }
+function pedidoMat(S,mk){ const pa=G().pausa||{}, xs=D.apostilas.filter(ap=>ap.m===mk&&!pa[ap.id]).map(ap=>apS(S,ap)).filter(x=>x.falta);
+  return xs.filter(x=>x.st==='espera').sort(ordIni(S))[0]||xs.find(x=>x.st==='sem')||null; }
+function consolidar(B){ const H=hist(), feitas=(G().cons||{}); let best=null;
+  Object.entries(H.porAula).forEach(([aid,A])=>{ if(A.fim&&aulaInfo(aid)&&(!best||A.fim>best.A.fim)) best={aid,A}; });
+  if(!best||feitas[best.aid]||diasDesde(best.A.fim)>7) return null;
+  const ks=qsDaAula(best.aid).filter(k=>{ const r=resp(k); return r&&!r.ok; }), pc=best.A.n?best.A.c1/best.A.n:1;
+  if(ks.length<3||pc>=.75) return null;
+  const inf=aulaInfo(best.aid), n=Math.min(ks.length,Math.max(3,Math.floor(B*.25/1.2)));
+  return {tp:'cons',m:inf.ap.m,ap:inf.ap.id,a:best.aid,ks:ks.slice(0,n),pc:Math.round(pc*100),min:Math.max(5,Math.round(n*1.2)),_novo:1};
+}
+
+/* simula os próximos dias: opts.fixos = blocos de hoje que já valem; opts.completo = hoje é só o que está fixo */
+function simular(n,opts){
+  opts=opts||{}; const H=hist(), S=estadoSim(), g=G(), w={}, dias=[], ped={}, h=hoje();
+  const mins=minPorMat(somaDias(h,-13),h);
+  D.materias.forEach(m=>{ w[m.k]=Math.min(1.5,Math.max(.75,(H.porMat[m.k]||{}).fator||1)); mins[m.k]=mins[m.k]||0; });
+  const ritmo=mk=>(H.porMat[mk]||{}).mpq||H.mpq;
+  let pend=fila().length; const vence={}; Object.values(REV()).forEach(it=>{ if(it&&it.s&&it.prox>h) vence[it.prox]=(vence[it.prox]||0)+1; });
+  D.apostilas.forEach(ap=>{ const x=apS(S,ap); if(x.st==='espera'&&!(g.pausa||{})[ap.id]) ped[ap.id]={ap,a:x.falta,d:h}; });
+  D.materias.forEach(m=>{ if(focoS(S,m.k)) return; const p=pedidoMat(S,m.k); if(p&&!ped[p.ap.id]) ped[p.ap.id]={ap:p.ap,a:p.falta,d:h,vazia:true}; });
+  for(let i=0;i<n;i++){
+    const d=somaDias(h,i), B=minDia(d), dia={d,B,bl:[],ev:[],folga:!!(g.folga||{})[d]}, pul=new Set((g.pulos||{})[d]||[]);
+    let resto=B, temRev=false, temCons=false;
+    if(i>0) pend+=vence[d]||0;
+    const fimAula=(ap,aid,b)=>{ if(b) b.fim=true; dia.ev.push({tp:'fim',a:aid}); const x=apS(S,ap); if(x.st==='espera'&&!ped[ap.id]&&!(g.pausa||{})[ap.id]) ped[ap.id]={ap,a:x.falta,d:somaDias(d,1)}; };
+    if(i===0&&opts.fixos) opts.fixos.forEach(b=>{ dia.bl.push(b); resto-=b.min||0;
+      if(b.tp==='rev'){ temRev=true; pend=Math.max(0,pend-b.n); }
+      if(b.tp==='cons') temCons=true;
+      if(b.tp==='aula'){ b.secs.forEach(x=>{ const s=(S.q[b.a]||[]).find(y=>y.id===x.id); if(s) s.falta=0; }); mins[b.m]=(mins[b.m]||0)+(b.min||0); const inf=aulaInfo(b.a); if(inf&&faltaS(S,b.a)===0&&!dia.ev.some(e=>e.a===b.a)) fimAula(inf.ap,b.a); } });
+    if(!(i===0&&opts.completo)&&B>0){
+      if(!temRev&&!pul.has('rev')){ const cap=Math.floor(B*.4*60/H.srev), nn=Math.min(i===0?revHoje().length:Math.min(pend,limite()),cap);
+        if(nn>0){ const m=Math.max(5,Math.round(nn*H.srev/60)); dia.bl.push({tp:'rev',n:nn,min:m,_novo:1}); resto-=m; pend=Math.max(0,pend-nn); } }
+      if(i===0&&!temCons&&!pul.has('cons')){ const c=consolidar(B); if(c&&resto-c.min>=15){ dia.bl.push(c); resto-=c.min; } }
+      let guarda=0;
+      while(resto>=15&&guarda++<8){
+        const no=dia.bl.filter(b=>b.tp==='aula').map(b=>b.m);
+        let cands=D.materias.map(m=>({m:m.k,f:focoS(S,m.k)})).filter(x=>x.f&&x.f.prox&&!pul.has(x.f.ap.id));
+        if(!cands.length) break;
+        const novos=cands.filter(x=>!no.includes(x.m)); if(novos.length) cands=novos;
+        const W=cands.reduce((s,x)=>s+w[x.m],0), T=cands.reduce((s,x)=>s+mins[x.m],0)+resto;
+        cands.forEach(x=>{ x.def=w[x.m]/W*T-mins[x.m]; }); cands.sort((a,b)=>b.def-a.def);
+        let e=cands[0]; if(i===0&&g.forca&&g.forca.d===d){ const f=cands.find(x=>x.m===g.forca.m); if(f) e=f; }
+        const ap=e.f.ap, aula=e.f.prox, r=ritmo(e.m), lim=Math.min(resto,100), primeiro=!dia.bl.some(b=>b.tp==='aula'); let usado=0; const secs=[];
+        for(const s of S.q[aula.id]){ if(!s.falta) continue; const c=s.falta*r; if(secs.length&&usado+c>lim*1.1) break; if(!secs.length&&!primeiro&&c>resto+10) break; secs.push({id:s.id,t:s.t,q:s.falta}); usado+=c; s.falta=0; if(usado>=lim) break; }
+        if(!secs.length) break;
+        if(!S.ini[ap.id]&&!iniAp(ap)) S.ini[ap.id]=Date.now()+i*864e5;
+        const min=Math.max(5,Math.round(usado)); let b=dia.bl.find(x=>x._novo&&x.tp==='aula'&&x.a===aula.id);
+        if(b){ b.secs=b.secs.concat(secs); b.min+=min; } else { b={tp:'aula',m:e.m,ap:ap.id,a:aula.id,secs,min,_novo:1}; dia.bl.push(b); }
+        mins[e.m]+=usado; resto-=usado;
+        if(faltaS(S,aula.id)===0) fimAula(ap,aula.id,b);
+      }
+    }
+    dias.push(dia);
+  }
+  return {dias,ped:Object.values(ped).sort((a,b)=>a.d.localeCompare(b.d)),mins,w};
+}
+
+/* plano de hoje (fixo no dia) */
+const sigAulas=()=>D.apostilas.map(ap=>ap.aulas.filter(a=>a.pronta).length).join('.');
+function progB(b,p){
+  if(b.tp==='rev') return revHoje().length?Math.min(1,revFeitasHoje()/Math.max(1,b.n)):1;
+  if(b.tp==='aula'){ let r=0,t=0; b.secs.forEach(x=>{ const s=statSec(b.a,x.id); r+=s.resp; t+=s.total; }); const base=b.b0||0, alvo=(b.tot!=null?b.tot:t)-base; return alvo>0?Math.max(0,Math.min(1,(r-base)/alvo)):1; }
+  if(b.tp==='cons'){ const n=b.ks.filter(k=>{ const x=resp(k); return x&&x.t>=p.t; }).length; return Math.min(1,n/Math.max(1,b.ks.length)); }
+  return 0;
+}
+function progPlano(p){ let s=0,t=0,nb=0,nf=0; (p.bl||[]).forEach(b=>{ if(b.extra||!b.min) return; const pr=progB(b,p); t+=b.min; s+=b.min*pr; nb++; if(pr>=.999) nf++; }); return {f:t?s/t:0,t,feito:s,nb,nf}; }
+function montarPlano(manter){
+  const d=hoje(), velho=est.plano&&est.plano.d===d?est.plano:null, sim=simular(1,{fixos:manter||[]});
+  const p={d,t:velho?velho.t:Date.now(),B:minDia(d),sig:sigAulas(),bl:[]};
+  sim.dias[0].bl.forEach(b=>{ if(b.tp==='aula'&&b.b0==null){ let r=0,t=0; b.secs.forEach(x=>{ const s=statSec(b.a,x.id); r+=s.resp; t+=s.total; }); b.b0=r; b.tot=t; } delete b._novo; p.bl.push(b); });
+  est.plano=p; if(p.bl.some(b=>b.tp==='cons')){ est.guia=est.guia||{}; est.guia.cons=est.guia.cons||{}; p.bl.filter(b=>b.tp==='cons').forEach(b=>{ est.guia.cons[b.a]=d; }); }
+  salvar(); return p;
+}
+function planoDeHoje(){ const d=hoje(), p=est.plano; if(!p||p.d!==d) return montarPlano(); if(p.sig!==sigAulas()&&progPlano(p).feito===0) return montarPlano(); return p; }
+function refazerPlano(tirar){ const p=est.plano&&est.plano.d===hoje()?est.plano:null;
+  const manter=p?p.bl.filter(b=>progB(b,p)>0&&b.ap!==tirar&&!(tirar==='rev'&&b.tp==='rev')&&!(tirar==='cons'&&b.tp==='cons')):[];
+  if(p&&p.bl.some(b=>b.tp==='cons')&&!manter.some(b=>b.tp==='cons')&&tirar!=='cons'){ const c=(est.guia||{}).cons||{}; p.bl.filter(b=>b.tp==='cons').forEach(b=>{ delete c[b.a]; }); }
+  return montarPlano(manter); }
+function estudarMais(min){ const p=planoDeHoje(); est.guia=est.guia||{}; est.guia.hoje={d:hoje(),min:(p.B||0)+min};
+  const sim=simular(1,{fixos:p.bl}), novos=sim.dias[0].bl.filter(b=>b._novo);
+  novos.forEach(b=>{ b.extra=true; delete b._novo; if(b.tp==='cons'){ est.guia.cons=est.guia.cons||{}; est.guia.cons[b.a]=hoje(); } if(b.tp==='aula'){ let r=0,t=0; b.secs.forEach(x=>{ const s=statSec(b.a,x.id); r+=s.resp; t+=s.total; }); b.b0=r; b.tot=t; } });
+  p.bl=p.bl.concat(novos); p.B=minDia(hoje()); est.plano=p; salvar(); return novos.length; }
+function registrarPlano(){ if(!D.apostilas.some(ap=>ap.aulas.some(a=>a.pronta))) return; const p=planoDeHoje(), pr=progPlano(p), f=Math.round(pr.f*100), x=(est.planos||{})[p.d];
+  if(x&&x.f===f&&x.min===Math.round(pr.t)&&x.B===p.B) return;
+  est.planos=est.planos||{}; est.planos[p.d]={f,B:p.B,min:Math.round(pr.t)}; const ks=Object.keys(est.planos).sort(); while(ks.length>120) delete est.planos[ks.shift()]; salvar(); }
+function cumprimento(dias){ const h=hoje(); let n=0,ok=0,soma=0; for(let i=1;i<=dias;i++){ const d=somaDias(h,-i), x=(est.planos||{})[d]; if(!x||!x.min) continue; n++; soma+=x.f; if(x.f>=80) ok++; } return {n,ok,pc:n?Math.round(soma/n):null}; }
+
+/* textos dos blocos */
+function secsTxt(b){ const inf=aulaInfo(b.a); if(!inf) return ''; const idx=b.secs.map(x=>inf.a.secs.findIndex(s=>s.id===x.id)+1).filter(Boolean), q=b.secs.reduce((s,x)=>s+(x.q||0),0);
+  const tr=b.secs.length===1&&/^treino$/i.test(b.secs[0].t);
+  return (tr?'Treino':idx.length===1?'Seção '+idx[0]:'Seções '+idx[0]+' a '+idx[idx.length-1])+' de '+inf.a.secs.length+(q?' · '+q+(q===1?' questão':' questões'):''); }
+function linkBloco(b,p){ if(b.tp==='aula'){ const s=b.secs.find(x=>{ const st=statSec(b.a,x.id); return st.resp<st.total; })||b.secs[0]; return '#aula/'+b.a+(s?'/'+s.id:''); } return null; }
+function tituloBloco(b){ if(b.tp==='rev') return 'Revisão'; const inf=aulaInfo(b.a); if(b.tp==='cons') return 'Refazer as erradas · Aula '+(inf?inf.a.n:''); return inf?esc(inf.ap.n)+' · Aula '+inf.a.n:'Aula'; }
+function descBloco(b){ if(b.tp==='rev') return b.n+(b.n===1?' questão salva que vence':' questões salvas que vencem')+' hoje'; const inf=aulaInfo(b.a);
+  if(b.tp==='cons') return b.ks.length+' de '+esc(inf?inf.ap.n:'')+' · acerto de '+b.pc+'% na 1ª vez'; return esc(inf?inf.a.t:'')+' · '+secsTxt(b); }
+function alternativas(p,b){ // matérias que podem entrar no lugar deste bloco hoje
+  const S=estadoSim(), pul=new Set((G().pulos||{})[hoje()]||[]), no=p.bl.filter(x=>x.tp==='aula'&&x!==b).map(x=>x.m);
+  return D.materias.map(m=>({m:m.k,f:focoS(S,m.k)})).filter(x=>x.f&&x.f.prox&&x.m!==b.m&&!no.includes(x.m)&&!pul.has(x.f.ap.id)); }
+let menuPl=null;
+function menuBloco(p,b,i){
+  const aberto=menuPl==='b'+i; let itens='';
+  if(aberto){
+    itens+='<button type="button" data-gacao="pular" data-i="'+i+'">Hoje não'+(b.tp==='aula'?' (vai para outro dia)':'')+'</button>';
+    if(b.tp==='aula'){ alternativas(p,b).forEach(x=>{ itens+='<button type="button" data-gacao="trocar" data-i="'+i+'" data-m="'+x.m+'">Trocar por '+esc(nomeM(x.m))+' · Aula '+x.f.prox.n+'</button>'; });
+      itens+='<button type="button" data-gacao="pausar" data-ap="'+b.ap+'">Pausar esta apostila</button>'; }
+  }
+  return '<span class="mais"><button type="button" data-menupl="b'+i+'" aria-label="Opções do bloco" aria-expanded="'+aberto+'">···</button>'+(aberto?'<span class="menu">'+itens+'</span>':'')+'</span>';
+}
+function porqueHoje(p,sim){
+  const H=hist(), out=[], aulas=p.bl.filter(b=>b.tp==='aula'&&!b.extra), h=hoje();
+  const pul=new Set((G().pulos||{})[h]||[]), S0=estadoSim(), livres=D.materias.map(m=>({m,f:focoS(S0,m.k)})).filter(x=>x.f&&x.f.prox);
+  if(aulas.length){ const m0=aulas[0].m, m14=minPorMat(somaDias(h,-13),h), outros=livres.filter(x=>x.m.k!==m0&&!pul.has(x.f.ap.id)).map(x=>x.m);
+    if(outros.length) out.push(esc(nomeM(m0))+' é a que está mais atrás na parte dela do tempo: '+fmin(Math.round(m14[m0]||0))+' de aula nos últimos 14 dias, contra '+outros.map(m=>fmin(Math.round(m14[m.k]||0))+' de '+esc(nomeM(m.k))).join(' e ')+'.'); }
+  const fora=livres.filter(x=>pul.has(x.f.ap.id)); if(fora.length) out.push(fora.map(x=>esc(x.f.ap.n)).join(' e ')+' saiu de hoje porque você pulou; volta nos próximos dias.');
+  const lenta=D.materias.map(m=>({m,x:H.porMat[m.k]})).filter(o=>o.x&&o.x.n>=15&&o.x.fator>=1.2).sort((a,b)=>b.x.fator-a.x.fator)[0];
+  if(lenta) out.push(esc(lenta.m.n)+' anda '+fx(lenta.x.fator)+'× mais devagar por questão, por isso recebe mais tempo na semana.');
+  const parada=D.apostilas.map(infoApG).filter(x=>x.st==='andamento'&&!x.pausa&&x.ult&&diasDesde(x.ult)>=5).sort((a,b)=>a.ult-b.ult)[0];
+  if(parada) out.push(esc(parada.ap.n)+' está parada '+haDias(parada.ult)+'.');
+  const pulos={}; ((G().hist)||[]).filter(x=>x.tp==='pulo'&&x.d>=somaDias(h,-6)&&x.ap).forEach(x=>{ pulos[x.ap]=(pulos[x.ap]||0)+1; });
+  const mp=Object.entries(pulos).sort((a,b)=>b[1]-a[1])[0]; if(mp&&mp[1]>=2&&AP(mp[0])) out.push('Você pulou '+esc(AP(mp[0]).n)+' '+mp[1]+' vezes nos últimos 7 dias.');
+  const esp=D.apostilas.map(infoApG).filter(x=>x.st==='andamento'&&!x.pausa); const porM={}; esp.forEach(x=>{ (porM[x.ap.m]=porM[x.ap.m]||[]).push(x); });
+  Object.values(porM).forEach(l=>{ if(l.length<2) return; l.sort((a,b)=>a.ini-b.ini); out.push(l.slice(1).map(x=>esc(x.ap.n)).join(' e ')+' fica'+(l.length>2?'m':'')+' em espera até você terminar '+esc(l[0].ap.n)+', que começou antes.'); });
+  return out.slice(0,4).join(' ');
+}
+const OPMIN=[0,15,30,45,60,90,120,150,180,240,300];
+const selMin=(id,v,extra)=>'<select class="sel sm" '+id+' '+(extra||'')+'>'+OPMIN.concat(OPMIN.includes(v)?[]:[v]).sort((a,b)=>a-b).map(m=>'<option value="'+m+'"'+(m===v?' selected':'')+'>'+(m?fmin(m):'nada')+'</option>').join('')+'</select>';
+function planoCard(p,sim,cls){
+  const pr=progPlano(p), d=hoje(), g=G(), folga=!!(g.folga||{})[d];
+  let corpo='';
+  if(!p.bl.length){
+    const nada=!D.apostilas.some(ap=>ap.aulas.some(a=>a.pronta));
+    corpo='<div class="vazio"><b>'+(folga?'Hoje é folga':nada?'Ainda não há aulas prontas':'Nada para estudar hoje')+'</b>'+(folga?'Você marcou que hoje não vai estudar. A grade da semana já passou o que era de hoje para os próximos dias.':'Todas as aulas prontas estão feitas ou pausadas. Veja abaixo qual aula pedir.')+'</div>'+(folga?'<div style="text-align:center;margin-top:-8px"><button class="btn btn-s sm" type="button" data-gacao="desfolga" data-d="'+d+'">Desfazer a folga</button></div>':'');
+  } else {
+    corpo='<ol class="blocos">'+p.bl.map((b,i)=>{ const pg=progB(b,p), feito=pg>=.999, ln=linkBloco(b,p);
+      const acao=feito?'':b.tp==='rev'?'<button class="btn btn-s sm" type="button" data-acao="rev-comecar">Começar</button>':b.tp==='cons'?'<button class="btn btn-s sm" type="button" data-gacao="cons" data-i="'+i+'">Fazer</button>':'<a class="btn btn-p sm" href="'+ln+'">'+(pg>0?'Continuar':'Abrir')+'</a>';
+      return '<li class="bl pb'+(feito?' feito':'')+'" style="--c:'+corM(b.tp==='rev'?'rev':b.m)+'"><span style="min-width:0"><b>'+tituloBloco(b)+(feito?'<span class="est ok">feito</span>':b.extra?'<span class="est mut">a mais</span>':'')+(b.fim&&!feito?'<span class="est acc">termina a aula</span>':'')+'</b><span class="d">'+descBloco(b)+'</span><span class="barra"><i style="width:'+Math.round(pg*100)+'%"></i></span></span><span class="min">'+b.min+' min</span><span class="acao">'+acao+'</span>'+(feito?'<span></span>':menuBloco(p,b,i))+'</li>'; }).join('')+'</ol>';
+    if(pr.f>=.999) corpo+='<div class="nota-sis" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Plano de hoje cumprido.</b> Quer seguir?</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-s sm" type="button" data-gacao="mais" data-min="30">Mais 30 min</button><button class="btn btn-s sm" type="button" data-gacao="mais" data-min="60">Mais 1 h</button></span></div>';
+    const pq=porqueHoje(p,sim); if(pq) corpo+='<p class="nota-sis"><b>Por que este plano?</b> '+pq+'</p>';
+  }
+  if(p.sig!==sigAulas()&&pr.feito>0) corpo='<p class="nota-sis" style="margin:0 0 10px"><b>Há aula nova.</b> <button class="btn btn-g sm" type="button" data-gacao="refazer">Refazer o plano</button></p>'+corpo;
+  const ped=(sim.ped||[]).filter(x=>x.d<=somaDias(d,2));
+  if(ped.length) corpo+='<p class="pede">'+ped.map(x=>'<span><b>Peça ao Claude:</b> “Aula '+x.a.n+' de '+esc(x.ap.n)+'”'+(x.d<=d?' (já faz falta)':' (faz falta '+rotDia(x.d).toLowerCase()+')')+'</span>').join('')+'</p>';
+  const dm=menuPl==='dia';
+  return '<section class="card '+cls+'" aria-labelledby="h-plano"><div class="card-h"><h2 id="h-plano">Plano de hoje</h2><span class="sub">'+(p.bl.length?Math.round(pr.f*100)+'% feito · '+fmin(Math.max(0,Math.round(pr.t-pr.feito)))+' pela frente':'')+'</span><div class="dir"><label class="mut" for="hoje-min">Hoje tenho</label>'+selMin('id="hoje-min"',p.B)+
+    '<span class="mais"><button type="button" data-menupl="dia" aria-label="Opções do dia" aria-expanded="'+dm+'">···</button>'+(dm?'<span class="menu">'+(folga?'<button type="button" data-gacao="desfolga" data-d="'+d+'">Desfazer a folga</button>':'<button type="button" data-gacao="folga" data-d="'+d+'">Hoje não vou estudar</button>')+'<button type="button" data-gacao="refazer">Refazer o plano</button><a href="#plano" style="display:block;padding:8px 10px;border-radius:6px;color:var(--tx)">Ver a semana</a></span>':'')+'</span></div></div><div class="card-b">'+corpo+'</div></section>';
+}
+function apostilasCard(sim,cls,todas){
+  const prev={}; sim.dias.forEach(dd=>dd.ev.forEach(e=>{ const inf=aulaInfo(e.a); if(inf) prev[inf.ap.id]=dd.d; }));
+  const ordem={andamento:0,nova:1,espera:2,sem:3,fim:4};
+  const S=estadoSim(), foco={}; D.materias.forEach(m=>{ const f=focoS(S,m.k); if(f) foco[f.ap.id]=1; });
+  let xs=D.apostilas.map(infoApG);
+  if(!todas) xs=xs.filter(x=>x.st!=='sem'&&x.st!=='fim'||x.pausa);
+  xs.sort((a,b)=>(!!a.pausa-!!b.pausa)||(ordem[a.st]-ordem[b.st])||(b.ult-a.ult));
+  const sit=x=>x.pausa?['pausada','warn']:foco[x.ap.id]?['em foco','acc']:x.st==='andamento'?['em espera','']:x.st==='nova'?['na fila','']:x.st==='espera'?['esperando a Aula '+x.falta.n,'']:x.st==='sem'?['sem aula pronta','']:['concluída','ok'];
+  const linhas=xs.map(x=>{ const s=sit(x), pc=x.tot?Math.round(x.resp/x.tot*100):0, aulaN=x.prox?x.prox.n:x.pr.length, parada=x.st==='andamento'&&x.ult&&diasDesde(x.ult)>=5, mo=menuPl==='ap:'+x.ap.id;
+    const pv=x.st==='andamento'||x.st==='nova'?(prev[x.ap.id]?fdata(prev[x.ap.id]):'depois de '+fdata(somaDias(hoje(),sim.dias.length-1))):'—';
+    return '<tr><td><span style="display:inline-flex;align-items:center;gap:8px;min-width:0"><i class="dot" style="background:'+MAT(x.ap.m).cor+'"></i><a href="#apostila/'+x.ap.id+'" style="color:var(--tx);font-weight:600">'+esc(x.ap.n)+'</a></span><small class="mut" style="display:block;margin-left:16px">'+esc(MAT(x.ap.m).n)+'</small></td>'+
+      '<td><span class="chip '+s[1]+'">'+s[0]+'</span></td>'+
+      '<td style="min-width:170px"><span class="prog"><span class="barra"><i style="width:'+pc+'%"></i></span><span class="num mut">'+pc+'%</span></span><small class="mut">'+(x.pr.length?'Aula '+aulaN+' de '+x.pr.length+' pronta'+(x.pr.length===1?'':'s')+' · '+x.ap.aulas.length+' no total':'nenhuma aula pronta')+'</small></td>'+
+      '<td>'+(x.n?pillAc(Math.round(x.c1/x.n*100)):'<span class="mut">—</span>')+'</td>'+
+      '<td class="'+(parada?'warn':'mut')+'" style="white-space:nowrap">'+(x.ult?haDias(x.ult):'—')+'</td>'+
+      '<td class="num" style="white-space:nowrap">'+pv+'</td>'+
+      '<td style="text-align:right"><span class="mais"><button type="button" data-menupl="ap:'+x.ap.id+'" aria-label="Opções" aria-expanded="'+mo+'">···</button>'+(mo?'<span class="menu">'+(x.pausa?'<button type="button" data-gacao="retomar" data-ap="'+x.ap.id+'">Retomar esta apostila</button>':'<button type="button" data-gacao="pausar" data-ap="'+x.ap.id+'">Pausar esta apostila</button>')+'<a href="#apostila/'+x.ap.id+'" style="display:block;padding:8px 10px;border-radius:6px;color:var(--tx)">Abrir a apostila</a></span>':'')+'</span></td></tr>'; }).join('');
+  return '<section class="card '+cls+'" aria-labelledby="h-aps"><div class="card-h"><h2 id="h-aps">Apostilas</h2><span class="sub">uma em foco por matéria; as outras esperam</span>'+(todas?'':'<div class="dir"><a class="btn btn-g sm" href="#plano">Plano da semana</a></div>')+'</div><div class="tab-wrap"><table class="tab"><thead><tr><th scope="col">Apostila</th><th scope="col">Situação</th><th scope="col">Progresso nas aulas prontas</th><th scope="col">Acerto 1ª vez</th><th scope="col">Última vez</th><th scope="col">Termina as prontas</th><th scope="col"><span style="position:absolute;left:-9999px">Opções</span></th></tr></thead><tbody>'+
+    (linhas||'<tr><td colspan="7" class="mut">Nenhuma apostila com aula pronta.</td></tr>')+'</tbody></table></div></section>';
+}
+function semanaMini(sim,cls){
+  const c7=cumprimento(7);
+  const rows=sim.dias.slice(0,7).map(dd=>{ const ms=[]; dd.bl.forEach(b=>{ const k=b.tp==='rev'?'rev':b.m; if(!ms.includes(k)) ms.push(k); }); const tot=dd.bl.reduce((s,b)=>s+(b.min||0),0);
+    return '<li'+(dd.d===hoje()?' class="hj"':'')+'><span class="dn">'+rotDia(dd.d)+'</span><span class="ms">'+(dd.folga?'<span class="mut">folga</span>':ms.length?ms.map(k=>'<span class="mm"><i class="dot" style="background:'+corM(k)+'"></i>'+esc(k==='rev'?'Revisão':nomeM(k))+'</span>').join(''):'<span class="mut">nada pronto</span>')+'</span><b class="num">'+(tot?fmin(tot):'')+'</b></li>'; }).join('');
+  return '<section class="card '+cls+'" aria-labelledby="h-sem"><div class="card-h"><h2 id="h-sem">Esta semana</h2><span class="sub">'+(c7.n?'plano cumprido em '+c7.ok+' de '+c7.n+' dias':'o que vem pela frente')+'</span><div class="dir"><a class="btn btn-g sm" href="#plano">Ver a grade</a></div></div><div class="card-b"><ul class="sem-mini">'+rows+'</ul></div></section>';
+}
+function ritmoCard(cls){
+  const H=hist(), linhas=D.materias.filter(m=>D.apostilas.some(ap=>ap.m===m.k&&ap.aulas.some(a=>a.pronta))).map(m=>{ const M=H.porMat[m.k], aulas=D.apostilas.filter(ap=>ap.m===m.k).flatMap(ap=>ap.aulas.filter(a=>a.pronta)), qm=aulas.length?aulas.reduce((s,a)=>s+(TOTA[a.id]||0),0)/aulas.length:0;
+    return {m,M,qm,porAula:qm*M.mpq}; });
+  const mx=Math.max(1,...linhas.map(l=>l.porAula));
+  return '<section class="card '+cls+'" aria-labelledby="h-rit"><div class="card-h"><h2 id="h-rit">Seu ritmo</h2><span class="sub">tempo por aula, com a leitura</span></div><div class="card-b">'+
+    linhas.map(l=>{ const f=l.M.fator, med=l.M.n>=15; return '<div class="rit"><div class="rit-h"><span><i class="dot" style="background:'+l.m.cor+'"></i>'+esc(l.m.n)+'</span><b class="num">≈ '+fmin(Math.round(l.porAula))+'</b></div><span class="tr"><i style="width:'+(l.porAula/mx*100)+'%;background:'+l.m.cor+'"></i></span><small class="mut">'+fx(l.M.mpq)+' min por questão'+(med?(f>=1.1?' · <b class="warn">'+fx(f)+'× mais devagar</b>':f<=.9?' · <b class="ok">'+fx(1/f)+'× mais rápido</b>':' · na média'):' · pouca medida ainda')+(l.M.fins?' · '+l.M.fins+(l.M.fins===1?' aula terminada':' aulas terminadas'):'')+'</small></div>'; }).join('')+
+    '<p class="mut" style="margin-top:10px">Revisão: '+Math.round(H.srev)+' s por questão.</p></div></section>';
+}
+
 /* ---------- telas ---------- */
 const TELAS={};
+/* ---------- assunto de cada questão: o tópico da apostila; sem tópicos, a seção da aula (no Treino, a seção
+   indicada em "Para revisar") ---------- */
+let _un=null;
+function UN(){ if(_un) return _un; _un={}; const porTit={};
+  D.apostilas.forEach(ap=>ap.aulas.forEach(a=>a.secs.forEach(s=>{ if(!/^treino$/i.test(s.t)&&!porTit[ap.id+'|'+s.t]) porTit[ap.id+'|'+s.t]=a.id+'§'+s.id; })));
+  Object.entries(D.questoes).forEach(([k,q])=>{ const ap=AP(q.ap); let us=[];
+    if((q.top||[]).length&&(ap.topicos||[]).length) us=q.top.filter(t=>topico(ap,t)).map(t=>'t:'+q.ap+'|'+t);
+    if(!us.length){ const inf=aulaInfo(q.au), s=inf&&inf.a.secs.find(x=>x.id===q.sec); let id=q.au+'§'+q.sec;
+      if(s&&/^treino$/i.test(s.t)){ const m=/Para revisar:\s*<\/b>[^"“]*["“]([^"”]+)["”]/.exec(q.r||''); if(m&&porTit[q.ap+'|'+m[1].trim()]) id=porTit[q.ap+'|'+m[1].trim()]; }
+      us=['s:'+id]; }
+    _un[k]=us; });
+  return _un; }
+function nomeUn(id){
+  if(id.startsWith('t:')){ const [ap,t]=id.slice(2).split('|'), A=AP(ap), T=topico(A,t); return {nome:T?T.t:t,sub:A?A.n:'',ap:A,top:T,link:T&&T.aula?'#aula/'+T.aula+(T.sec?'/'+T.sec:''):null}; }
+  const [aid,sec]=id.slice(2).split('§'), inf=aulaInfo(aid), s=inf&&inf.a.secs.find(x=>x.id===sec);
+  return {nome:s?s.t:sec,sub:inf?'Aula '+inf.a.n+' · '+inf.ap.n:'',ap:inf?inf.ap:null,top:null,link:'#aula/'+aid+'/'+sec};
+}
+const ksDoUn=id=>{ const U=UN(); return Object.keys(U).filter(k=>U[k].includes(id)); };
+
+/* ---------- gráficos: desenhados com a largura real do lugar (texto sempre em 12 px) ---------- */
+let GR=[];
+function slot(fn,h){ GR.push(fn); return '<div class="gslot" data-g="'+(GR.length-1)+'" style="min-height:'+(h||150)+'px"></div>'; }
+function encherGrafs(){ $$('.gslot').forEach(el=>{ const fn=GR[+el.dataset.g]; if(!fn) return; const w=Math.max(240,Math.floor(el.getBoundingClientRect().width)); if(+el.dataset.w===w&&el.firstChild) return; el.dataset.w=w; el.innerHTML=fn(w); }); }
+let tRes=null; addEventListener('resize',()=>{ clearTimeout(tRes); tRes=setTimeout(encherGrafs,150); });
+const nRot=(W,L)=>Math.max(3,Math.floor((W-L)/72));
+function chavesMM(bs){ const s=new Set(); bs.forEach(b=>Object.keys(b.mm).forEach(k=>{ if(b.mm[k]>=.5) s.add(k); })); const o=D.materias.map(m=>m.k).filter(k=>s.has(k)); if(s.has('rev')) o.push('rev'); if(s.has('sem')) o.push('sem'); return o; }
+const legendaMM=ks=>'<div class="legenda">'+ks.map(k=>'<span><i style="background:'+corM(k)+'"></i>'+esc(nomeM(k))+'</span>').join('')+'</div>';
+function grafMinPilha(bs,W,H){
+  const L=46,B=24,T=10,R=8, ks=chavesMM(bs), mx=Math.max(30,...bs.map(b=>somaV(b.mm)),...bs.map(b=>b.meta||0)), w=(W-L-R)/bs.length, bw=Math.max(4,Math.min(30,w*.62)), x=i=>L+(i+.5)*w, y=v=>T+(1-v/mx)*(H-T-B);
+  let g=''; [0,mx/2,mx].forEach(v=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmin(Math.round(v))+'</text>'; });
+  bs.forEach((b,i)=>{ let base=0; ks.forEach(k=>{ const v=b.mm[k]||0; if(v<.5) return; const y1=y(base+v), y0=y(base); g+='<rect x="'+(x(i)-bw/2)+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(1,y0-y1)+'" style="fill:'+corM(k)+'"><title>'+(b.tit||b.rot)+' · '+nomeM(k)+': '+fmin(Math.round(v))+'</title></rect>'; base+=v; });
+    if(b.meta) g+='<line x1="'+(x(i)-bw/2-3)+'" x2="'+(x(i)+bw/2+3)+'" y1="'+y(b.meta)+'" y2="'+y(b.meta)+'" style="stroke:var(--warn);stroke-width:2;stroke-dasharray:3 2"><title>'+(b.tit||b.rot)+': plano de '+fmin(b.meta)+'</title></line>'; });
+  g+=eixoRot(bs,x,H,nRot(W,L));
+  return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Minutos de estudo por dia, divididos por matéria">'+g+'</svg>';
+}
+function catorzeDias(){ const h=hoje(), p=est.plano; return [...Array(14)].map((_,i)=>{ const d=somaDias(h,i-13), pl=d===h&&p&&p.d===h?p.B:((est.planos||{})[d]||{}).B; return {rot:d===h?'hoje':DS[new Date(d+'T12:00').getDay()]+' '+d.slice(8),tit:fdata(d),mm:minPorMat(d,d),meta:pl||0}; }); }
+
+/* ---------- tela: plano da semana ---------- */
+function blocoGrade(b,hj,p){
+  const pg=hj&&p?progB(b,p):null, feito=pg!=null&&pg>=.999, inf=b.a&&aulaInfo(b.a);
+  let t1,t2,t3;
+  if(b.tp==='rev'){ t1='Revisão'; t2=b.n+(b.n===1?' questão salva':' questões salvas'); t3=b.min+' min'; }
+  else if(b.tp==='cons'){ t1='Refazer as erradas'; t2='Aula '+(inf?inf.a.n:'')+' · '+esc(inf?inf.ap.n:''); t3=b.ks.length+' questões · '+b.min+' min'; }
+  else { t1=esc(inf?inf.ap.n:''); t2='Aula '+(inf?inf.a.n:'')+' · '+esc(inf?inf.a.t:''); t3=secsTxt(b)+' · '+b.min+' min'; }
+  const ln=hj&&b.tp==='aula'&&!feito?linkBloco(b,p):null, tag=ln?'a':'div';
+  return '<'+tag+' class="gb'+(feito?' feito':'')+'"'+(ln?' href="'+ln+'"':'')+' style="--c:'+corM(b.tp==='rev'?'rev':b.m)+'"><b>'+t1+'</b><span>'+t2+'</span><small>'+t3+'</small>'+
+    (b.fim?'<span class="chip acc">termina a aula</span>':'')+(b.extra?'<span class="chip">a mais</span>':'')+(feito?'<span class="chip ok">feito</span>':'')+(pg!=null&&!feito&&b.tp!=='pedir'?'<span class="barra"><i style="width:'+Math.round(pg*100)+'%"></i></span>':'')+'</'+tag+'>';
+}
+function diaCol(dd,p,ped){
+  const hj=dd.d===hoje(), tot=dd.bl.reduce((s,b)=>s+(b.min||0),0), mo=menuPl==='d:'+dd.d, pd=ped.filter(x=>x.d===dd.d&&!x.vazia);
+  return '<div class="dia'+(hj?' hj':'')+(dd.folga?' folga':'')+'"><div class="dia-h"><b>'+rotDia(dd.d)+'</b><span class="mut num">'+(dd.folga?'folga':tot?fmin(tot):'')+'</span>'+
+    '<span class="mais"><button type="button" data-menupl="d:'+dd.d+'" aria-label="Opções do dia" aria-expanded="'+mo+'">···</button>'+(mo?'<span class="menu">'+(dd.folga?'<button type="button" data-gacao="desfolga" data-d="'+dd.d+'">Desfazer a folga</button>':'<button type="button" data-gacao="folga" data-d="'+dd.d+'">Não vou estudar neste dia</button>')+(hj?'<button type="button" data-gacao="refazer">Refazer o plano de hoje</button>':'')+'</span>':'')+'</span></div>'+
+    '<div class="dia-b">'+(dd.folga?'<p class="mut">Folga. O que era deste dia foi para os outros.</p>':dd.bl.length?dd.bl.map(b=>blocoGrade(b,hj,p)).join(''):'<p class="mut">Nada pronto para estudar'+(ped.some(x=>x.d<=dd.d)?': peça as aulas que faltam.':'.')+'</p>')+
+    pd.map(x=>'<p class="pede-d">Falta a Aula '+x.a.n+' de '+esc(x.ap.n)+'</p>').join('')+'</div></div>';
+}
+function pedidosCard(sim,cls){
+  const ps=sim.ped, h=hoje();
+  return '<section class="card '+cls+'" aria-labelledby="h-ped"><div class="card-h"><h2 id="h-ped">Aulas para pedir</h2><span class="sub">próximas 3 semanas</span></div><div class="card-b">'+
+    (ps.length?'<ul class="recentes">'+ps.map(x=>'<li><span style="min-width:0"><b>Aula '+x.a.n+' de '+esc(x.ap.n)+'</b><small>'+esc(x.a.t)+'</small></span><span></span><span class="chip '+(x.d<=h?'warn':'')+'">'+(x.d<=h?'já faz falta':'a partir de '+rotDia(x.d).toLowerCase())+'</span></li>').join('')+'</ul><p class="mut" style="margin-top:10px">Peça no chat do Claude, por exemplo “Aula '+ps[0].a.n+' de '+esc(ps[0].ap.n)+'”. Quando ficar pronta, ela entra na grade sozinha.</p>'
+    :'<div class="vazio"><b>Nenhuma aula faltando</b>As aulas prontas dão para as próximas 3 semanas no seu ritmo.</div>')+'</div></section>';
+}
+function tempoDiasCard(cls){
+  const g=G(), base=est.metaT||120, v=w=>g.dias&&g.dias[w]!=null?g.dias[w]:base, tot=[0,1,2,3,4,5,6].reduce((s,w)=>s+v(w),0);
+  return '<section class="card '+cls+'" aria-labelledby="h-tdias"><div class="card-h"><h2 id="h-tdias">Tempo de cada dia</h2><span class="sub">'+fmin(tot)+' por semana</span></div><div class="card-b"><div class="tdias">'+
+    [1,2,3,4,5,6,0].map(w=>'<label><span>'+DIAS[w].replace('-feira','').replace(/^./,c=>c.toUpperCase())+'</span>'+selMin('data-diasel="'+w+'"',v(w))+'</label>').join('')+'</div></div></section>';
+}
+function comoCard(cls){
+  const H=hist();
+  return '<section class="card '+cls+'" aria-labelledby="h-como"><div class="card-h"><h2 id="h-como">Como o plano é feito</h2></div><div class="card-b"><ul class="regras">'+
+    '<li><b>Uma apostila por matéria.</b> Fica em foco a que você começou primeiro; as outras esperam. Apostila nova só entra quando a matéria não tem nenhuma começada.</li>'+
+    '<li><b>A matéria mais atrás vem primeiro.</b> Conta o tempo de aula dos últimos 14 dias; a matéria em que você anda mais devagar recebe mais tempo.</li>'+
+    '<li><b>No seu ritmo.</b> Cada bloco vai seção por seção, com o tempo medido por você (hoje, em média, '+fx(H.mpq)+' min por questão, já com a leitura).</li>'+
+    '<li><b>Revisão antes.</b> As salvas que vencem no dia, até 40% do tempo. Depois de terminar uma aula com acerto baixo, entram as erradas dela.</li>'+
+    '<li><b>Hoje fica fixo; o resto muda.</b> Pular, trocar, pausar ou tirar o dia refazem só o que falta. Aula nova pronta entra sozinha.</li></ul></div></section>';
+}
+TELAS.plano={t:'Plano da semana',r(){
+  let html='<div class="cab"><div><h1>Plano da semana</h1><p>Só com as aulas prontas. Muda sozinho quando você avança, pula um dia ou ganha aula nova.</p></div><div class="acoes"><a class="btn btn-p" href="#hoje">Ir para o plano de hoje</a></div></div>';
+  if(!D.apostilas.some(ap=>ap.aulas.some(a=>a.pronta))) return html+'<section class="card"><div class="vazio"><b>Ainda não há aulas prontas</b>Quando a primeira aula ficar pronta, o plano aparece aqui.</div></section>';
+  const p=planoDeHoje(), sim=simular(21,{fixos:p.bl,completo:true}), dias=sim.dias.slice(0,7), pr=progPlano(p), c7=cumprimento(7), h=hoje();
+  const fins=[]; dias.forEach(dd=>dd.ev.forEach(e=>{ if(e.tp==='fim'){ const inf=aulaInfo(e.a); if(inf) fins.push(inf); } }));
+  const ped7=sim.ped.filter(x=>x.d<=somaDias(h,6)), tot7=dias.reduce((s,dd)=>s+dd.bl.reduce((t,b)=>t+(b.min||0),0),0);
+  html+='<section class="kpis k4">'+
+    '<div class="kpi"><p class="rot">Plano de hoje</p><div class="v">'+Math.round(pr.f*100)+'%<small>'+pr.nf+' de '+pr.nb+(pr.nb===1?' bloco':' blocos')+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+Math.round(pr.f*100)+'%"></i></div></div></div>'+
+    '<div class="kpi"><p class="rot">Últimos 7 dias</p><div class="v">'+(c7.n?c7.ok+'<small>de '+c7.n+(c7.n===1?' dia cumprido':' dias cumpridos')+'</small>':'—')+'</div><div class="rod"><span>'+(c7.n?'média de '+c7.pc+'% do plano':'o histórico começa hoje')+'</span></div></div>'+
+    '<div class="kpi"><p class="rot">Aulas que terminam</p><div class="v">'+fins.length+'<small>nesta semana · '+fmin(tot7)+' de estudo</small></div><div class="rod"><span class="corta">'+(fins.length?fins.map(x=>'Aula '+x.a.n+' de '+esc(x.ap.n)).join(', '):'nenhuma aula termina nesses 7 dias')+'</span></div></div>'+
+    '<div class="kpi"><p class="rot">Aulas para pedir</p><div class="v">'+ped7.length+'<small>nesta semana</small></div><div class="rod"><span class="corta">'+(ped7.length?ped7.map(x=>'Aula '+x.a.n+' de '+esc(x.ap.n)).join(', '):'nada falta nesta semana')+'</span></div></div></section>';
+  html+='<div class="semana">'+dias.map(dd=>diaCol(dd,p,sim.ped)).join('')+'</div>';
+  html+='<div class="g12">'+apostilasCard(sim,'c8',true)+pedidosCard(sim,'c4')+comoCard('c8')+tempoDiasCard('c4')+'</div>';
+  return html;
+}};
+
+/* ---------- tela: hoje ---------- */
 TELAS.hoje={t:'Hoje',r(){
   const agora=new Date(), hr=agora.getHours(), sauda=hr<5?'Boa noite':hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
   const h=hoje(), seq=sequencia(), feitasHoje=respDoDia(h).length, meta=est.meta||30, ac7=acertoEntre(somaDias(h,-6),h), ac7a=acertoEntre(somaDias(h,-13),somaDias(h,-7));
   const sp=[...Array(7)].map((_,i)=>acertoEntre(somaDias(h,i-6),somaDias(h,i-6)).pc);
-  const mh=minutos(h), metaT=est.metaT||120, fl=fila(), rh=revHoje();
-  let html='<div class="cab"><div><h1>'+sauda+'</h1><p>'+DIAS[agora.getDay()].replace(/^./,c=>c.toUpperCase())+', '+agora.getDate()+' de '+MESES[agora.getMonth()]+(seq.n?' · '+seq.n+(seq.n===1?' dia seguido':' dias seguidos'):'')+'</p></div><div class="acoes">'+(rh.length?'<button class="btn btn-s" type="button" data-acao="rev-comecar">Revisar '+rh.length+'</button>':'')+'<a class="btn btn-p" href="'+linkContinuar()+'">Continuar estudando</a></div></div>';
+  const temAulas=D.apostilas.some(ap=>ap.aulas.some(a=>a.pronta));
+  const p=temAulas?planoDeHoje():{bl:[],B:est.metaT||120}, sim=temAulas?simular(21,{fixos:p.bl,completo:true}):{dias:[],ped:[]}, pr=progPlano(p), c7=cumprimento(7), c30=cumprimento(30);
+  const mh=minutos(h), fl=fila(), rh=revHoje();
+  const prox=p.bl.find(b=>b.tp==='aula'&&progB(b,p)<.999), cont=prox?linkBloco(prox,p):linkContinuar();
+  let html='<div class="cab"><div><h1>'+sauda+'</h1><p>'+DIAS[agora.getDay()].replace(/^./,c=>c.toUpperCase())+', '+agora.getDate()+' de '+MESES[agora.getMonth()]+(seq.n?' · '+seq.n+(seq.n===1?' dia seguido':' dias seguidos'):'')+'</p></div><div class="acoes">'+(rh.length?'<button class="btn btn-s" type="button" data-acao="rev-comecar">Revisar '+rh.length+'</button>':'')+'<a class="btn btn-s" href="#plano">Plano da semana</a><a class="btn btn-p" href="'+cont+'">'+(prox?'Continuar o plano':'Continuar estudando')+'</a></div></div>';
   html+='<section class="kpis" aria-label="Resumo do dia">'+
+    '<div class="kpi"><p class="rot">Plano de hoje</p><div class="v">'+(p.bl.length?Math.round(pr.f*100)+'%<small>'+pr.nf+' de '+pr.nb+(pr.nb===1?' bloco':' blocos')+'</small>':'—')+'</div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+Math.round(pr.f*100)+'%"></i></div><span>'+(c7.n?c7.ok+' de '+c7.n+' na semana':'')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Questões hoje</p><div class="v">'+feitasHoje+'<small>de '+meta+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+Math.min(100,feitasHoje/meta*100)+'%"></i></div><button class="btn btn-g sm" type="button" data-acao="meta">Meta</button></div></div>'+
+    '<div class="kpi"><p class="rot">Tempo de estudo hoje</p><div class="v">'+fmin(mh)+'<small>de '+fmin(p.B||0)+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+(p.B?Math.min(100,mh/p.B*100):0)+'%"></i></div><span class="num">'+(p.B?Math.round(Math.min(100,mh/p.B*100))+'%':'folga')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Acerto em 7 dias</p><div class="v">'+(ac7.pc==null?'—':ac7.pc+'%')+(ac7.pc!=null&&ac7a.pc!=null?'<small class="'+(ac7.pc>=ac7a.pc?'ok':'bad')+'">'+(ac7.pc>=ac7a.pc?'+':'')+(ac7.pc-ac7a.pc)+' p.p.</small>':'')+'</div><div class="rod"><span>'+(ac7.n?'em '+ac7.n+' questões':'nenhuma ainda')+'</span>'+spark(sp,'var(--ok)')+'</div></div>'+
-    '<div class="kpi"><p class="rot">Tempo de estudo hoje</p><div class="v">'+fmin(mh)+'<small>de '+fmin(metaT)+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+Math.min(100,mh/metaT*100)+'%"></i></div><span class="num">'+Math.round(Math.min(100,mh/metaT*100))+'%</span></div></div>'+
-    '<div class="kpi"><p class="rot">Revisão de hoje</p><div class="v">'+rh.length+'<small>'+(fl.length>rh.length?'de '+fmt(fl.length)+' na fila':'na fila')+'</small></div><div class="rod"><span>'+(revFeitasHoje()?revFeitasHoje()+' feitas hoje':fl.length?'limite de '+limite()+' por dia':'tudo em dia')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Sequência</p><div class="v">'+seq.n+'<small>'+(seq.n===1?'dia':'dias')+' · recorde '+seq.rec+'</small></div><div class="rod"><span>'+(diasAtivos().has(h)?'hoje já conta':'estude hoje para chegar a '+(seq.n+1))+'</span></div></div></section>';
-  html+='<div class="g12">'+sessaoCard()+filaCard()+dominioCard()+errosCard()+
-    '<section class="card c4"><div class="card-h"><h2>Últimos 7 dias</h2><div class="dir"><span class="sub num">'+fmin([...Array(7)].reduce((s,_,i)=>s+minutos(somaDias(h,i-6)),0))+'</span></div></div><div class="card-b">'+barrasDias()+'</div></section>'+
-    '<section class="card c4"><div class="card-h"><h2>Acerto por semana</h2><div class="dir"><span class="sub">todas as matérias</span></div></div><div class="card-b">'+linhaSemanas()+'</div></section>'+
-    '<section class="card c4"><div class="card-h"><h2>Constância</h2><div class="dir"><span class="sub">20 semanas</span></div></div><div class="card-b"><div style="overflow-x:auto">'+calor()+'</div><p class="mut" style="margin-top:14px">Dias estudados: <b class="num" style="color:var(--tx)">'+diasAtivos().size+'</b> · recorde de '+seq.rec+' seguidos</p></div></section></div>';
+  const bs=catorzeDias(), ks=chavesMM(bs), m14=bs.reduce((s,b)=>s+somaV(b.mm),0);
+  html+='<div class="g12">'+(temAulas?planoCard(p,sim,'c8')+semanaMini(sim,'c4')+apostilasCard(sim,'c8'):'<section class="card c8"><div class="vazio"><b>Ainda não há aulas prontas</b>O plano do dia aparece quando a primeira aula ficar pronta.</div></section>')+filaCard()+
+    '<section class="card c8"><div class="card-h"><h2>Últimos 14 dias</h2><span class="sub">'+fmin(Math.round(m14))+' de estudo · tracejado: o plano do dia</span><div class="dir">'+legendaMM(ks)+'</div></div><div class="card-b">'+slot(W=>grafMinPilha(bs,W,190),190)+'</div></section>'+
+    ritmoCard('c4')+errosCard()+
+    '<section class="card c4"><div class="card-h"><h2>Acerto por semana</h2><div class="dir"><span class="sub">todas as matérias</span></div></div><div class="card-b">'+slot(W=>linhaSemanas(W),160)+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Constância</h2><div class="dir"><span class="sub">20 semanas</span></div></div><div class="card-b"><div style="overflow-x:auto">'+calor()+'</div><p class="mut" style="margin-top:14px">Dias estudados: <b class="num" style="color:var(--tx)">'+diasAtivos().size+'</b> · recorde de '+seq.rec+' seguidos'+(c30.n?'<br>Plano cumprido em <b class="num" style="color:var(--tx)">'+c30.ok+'</b> de '+c30.n+' dias (30 dias)':'')+'</p></div></section></div>';
   return html;
 }};
+
+/* ---------- estatísticas: ritmo e hábitos ---------- */
+function estRitmo(){
+  const H=hist(), j=janela(), h=hoje(), filtro=inf=>!estEsc||(inf&&(estEsc==='m:'+inf.ap.m||estEsc==='a:'+inf.ap.id));
+  const linhas=[]; D.apostilas.forEach(ap=>ap.aulas.forEach(a=>{ const A=H.porAula[a.id]; if(!a.pronta||!A||!A.ini) return; if(!filtro({ap,a})) return; linhas.push({ap,a,A}); }));
+  linhas.sort((x,y)=>y.A.ini-x.A.ini);
+  const tab=linhas.map(({ap,a,A})=>{ const tot=TOTA[a.id]||0, corr=A.fim?Math.round((new Date(diaDe(A.fim)+'T12:00')-new Date(diaDe(A.ini)+'T12:00'))/864e5)+1:null, par=!A.fim&&diasDesde(A.ult)>=5, mpq=A.n?A.secs/60/A.n:null, est_=A.est>A.secs*.5;
+    return '<tr tabindex="0" data-href="#aula/'+a.id+'"><td style="font-weight:600">Aula '+a.n+'. '+esc(a.t)+'<small class="mut" style="display:block;font-weight:400">'+esc(ap.n)+'</small></td><td><span style="display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:'+MAT(ap.m).cor+'"></i>'+esc(MAT(ap.m).n)+'</span></td><td class="num">'+fdata(diaDe(A.ini))+'</td><td>'+(A.fim?'<span class="num">'+fdata(diaDe(A.fim))+'</span>':par?'<span class="chip warn">parada '+haDias(A.ult)+'</span>':'<span class="chip acc">em curso</span>')+'</td><td class="num">'+(corr?corr+(corr===1?' dia':' dias'):'—')+'<small class="mut" style="display:block">'+A.dias.size+(A.dias.size===1?' dia de estudo':' dias de estudo')+'</small></td><td class="num">'+(A.secs?(est_?'≈ ':'')+fmin(Math.round(A.secs/60)):'—')+'</td><td class="num">'+A.n+' / '+tot+'</td><td class="num">'+(mpq?fx(mpq)+' min':'—')+'</td><td>'+pillAc(A.n?Math.round(A.c1/A.n*100):null)+'</td></tr>'; }).join('');
+  const mm=minPorMat(j.de,j.ate,estEsc?filtro:null), mk=Object.keys(mm).filter(k=>mm[k]>=1).sort((a,b)=>mm[b]-mm[a]);
+  const porM=D.materias.filter(m=>H.porMat[m.k]&&H.porMat[m.k].n).map(m=>{ const f=H.porMat[m.k].fator; return {n:m.n+(f>=1.1?' · '+fx(f)+'× mais devagar':f<=.9?' · '+fx(1/f)+'× mais rápido':''),v:H.porMat[m.k].mpq,txt:fx(H.porMat[m.k].mpq)+' min',c:m.cor}; });
+  const ev=evsEntre(j.de,j.ate), faixas=[['Madrugada (0h–6h)',0,6],['Manhã (6h–12h)',6,12],['Tarde (12h–18h)',12,18],['Noite (18h–24h)',18,24]].map(([n,a,b])=>{ const l=ev.filter(e=>{ const x=new Date(e.t).getHours(); return x>=a&&x<b; }), s=resumoEvs(l); return {n,s}; });
+  const sem=[0,0,0,0,0,0,0], nd=[0,0,0,0,0,0,0]; Object.entries(H.porDia).forEach(([d,x])=>{ if(d<j.de||d>j.ate) return; const w=new Date(d+'T12:00').getDay(), v=somaV(x)/60; if(v>=1){ sem[w]+=v; nd[w]++; } });
+  const dPer=Math.round((new Date(j.ate+'T12:00')-new Date(j.de+'T12:00'))/864e5)+1, ocorr=w=>{ let n=0; for(let i=0;i<dPer;i++) if(new Date(somaDias(j.de,i)+'T12:00').getDay()===w) n++; return Math.max(1,n); };
+  const pls=[...Array(30)].map((_,i)=>{ const d=somaDias(h,i-29); return {d,x:(est.planos||{})[d]}; }), c30=cumprimento(30);
+  const gh=((G().hist)||[]).filter(x=>x.d>=j.de), cont={}; gh.forEach(x=>{ if(!['pulo','troca','pausa'].includes(x.tp)||!x.ap||!AP(x.ap)) return; const c=cont[x.ap]=cont[x.ap]||{pulo:0,troca:0,pausa:0}; c[x.tp]++; });
+  const folgas=gh.filter(x=>x.tp==='folga').length;
+  return '<div class="g12"><section class="card c12"><div class="card-h"><h2>Quanto cada aula levou</h2><span class="sub">≈ quando o tempo foi estimado pelas respostas do dia (antes de 02/12 o site não media o tempo de cada aula)</span></div><div class="tab-wrap"><table class="tab clica"><thead><tr><th scope="col">Aula</th><th scope="col">Matéria</th><th scope="col">Começou</th><th scope="col">Terminou</th><th scope="col">Duração</th><th scope="col">Tempo</th><th scope="col">Questões</th><th scope="col">Por questão</th><th scope="col">Acerto 1ª vez</th></tr></thead><tbody>'+
+    (tab||'<tr><td colspan="9" class="mut">Nenhuma aula começada ainda.</td></tr>')+'</tbody></table></div></section>'+
+    '<section class="card c6"><div class="card-h"><h2>Tempo por matéria</h2><span class="sub">no período</span></div><div class="card-b">'+(mk.length?hbars(mk.map(k=>({n:nomeM(k),v:mm[k],txt:fmin(Math.round(mm[k])),c:corM(k)}))):'<p class="mut">Nenhum tempo de estudo no período.</p>')+'</div></section>'+
+    '<section class="card c6"><div class="card-h"><h2>Minutos por questão</h2><span class="sub">com a leitura da teoria; é o ritmo que o plano usa</span></div><div class="card-b">'+(porM.length?hbars(porM):'<p class="mut">Aparece depois das primeiras aulas.</p>')+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Quando você acerta mais</h2><span class="sub">por horário</span></div><div class="card-b">'+(ev.length?hbars(faixas.map(f=>({n:f.n,v:f.s.pc||0,txt:f.s.n?f.s.pc+'% · '+f.s.n:'—',c:f.s.pc>=75?'var(--ok)':f.s.pc>=55?'var(--acc)':'var(--warn)'})),100):'<p class="mut">Nenhuma resposta no período.</p>')+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Dias da semana</h2><span class="sub">média de minutos</span></div><div class="card-b">'+hbars([1,2,3,4,5,6,0].map(w=>({n:DIAS[w].replace('-feira','').replace(/^./,c=>c.toUpperCase()),v:sem[w]/ocorr(w),txt:fmin(Math.round(sem[w]/ocorr(w))),c:'var(--acc)'})))+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Plano cumprido</h2><span class="sub">últimos 30 dias</span></div><div class="card-b"><div class="tira">'+pls.map(o=>o.d===h?'<i title="hoje: '+(o.x?o.x.f:0)+'% até agora" style="background:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)"></i>':'<i title="'+fdata(o.d)+': '+(o.x&&o.x.min?o.x.f+'% do plano':o.x?'folga':'sem plano')+'" style="background:'+(!o.x||!o.x.min?'var(--panel3)':o.x.f>=80?'var(--ok)':o.x.f>=40?'var(--warn)':'var(--bad)')+'"></i>').join('')+'</div>'+
+      '<p class="mut" style="margin-top:12px">'+(c30.n?'Cumprido (80% ou mais) em <b class="num" style="color:var(--tx)">'+c30.ok+'</b> de '+c30.n+' dias, média de '+c30.pc+'%.':'O histórico do plano começa em 02/12.')+(folgas?' Folgas marcadas: '+folgas+'.':'')+'</p>'+
+      (Object.keys(cont).length?'<ul class="recentes" style="margin-top:8px">'+Object.entries(cont).sort((a,b)=>(b[1].pulo+b[1].troca)-(a[1].pulo+a[1].troca)).map(([ap,c])=>'<li><span style="min-width:0"><b>'+esc(AP(ap).n)+'</b><small>'+[c.pulo?c.pulo+(c.pulo===1?' pulo':' pulos'):'',c.troca?c.troca+(c.troca===1?' troca':' trocas'):'',c.pausa?'pausada':''].filter(Boolean).join(' · ')+'</small></span><span></span><span></span></li>').join('')+'</ul>':'')+'</div></section></div>';
+}
+
 function aulaAtual(){
   const u=est.ult&&aulaInfo(est.ult.a); if(u&&statAula(u.a.id).resp<statAula(u.a.id).total) return u;
   for(const ap of D.apostilas) for(const a of ap.aulas){ if(!a.pronta) continue; const s=statAula(a.id); if(s.resp<s.total) return {ap,a}; }
@@ -1235,48 +1671,21 @@ function secAtual(a){ if(est.ult&&est.ult.a===a.id&&est.ult.s){ const s=statSec(
   return a.secs.find(x=>{ const s=statSec(a.id,x.id); return s.resp<s.total; })||a.secs[0]; }
 function linkContinuar(){ const u=aulaAtual(); if(!u) return '#apostilas'; const s=secAtual(u.a); return '#aula/'+u.a.id+(s?'/'+s.id:''); }
 function aquecimento(){ const ini=new Date(); ini.setHours(0,0,0,0); return Object.entries(R()).filter(([k,x])=>!x.ok&&x.t<ini.getTime()&&Q(k)).sort((a,b)=>b[1].t-a[1].t).slice(0,3).map(([k])=>k); }
-function sessaoCard(){
-  const h=hoje(), u=aulaAtual(), sec=u&&secAtual(u.a), blocos=[];
-  const aq=aquecimento(), aqFeito=LOG().some(e=>e.tipo==='resp'&&e.onde==='aquec'&&diaDe(e.t)===h);
-  if(aq.length) blocos.push({t:'Aquecimento',d:aq.length+(aq.length===1?' questão que você errou antes':' questões que você errou antes')+': '+[...new Set(aq.map(k=>topNome(k)))].join(', '),min:aq.length*2,feito:aqFeito,acao:'<button class="btn btn-s sm" type="button" data-acao="aquecer">Fazer</button>'});
-  if(u&&sec){ const s=statSec(u.a.id,sec.id); blocos.push({t:'Aula',d:esc(u.ap.n)+' › Aula '+u.a.n+' · '+esc(sec.t)+' · '+s.resp+' de '+s.total+' questões',min:20,feito:s.total>0&&s.resp===s.total,acao:'<a class="btn btn-p sm" href="#aula/'+u.a.id+'/'+sec.id+'">Abrir</a>'}); }
-  const rh=revHoje(), rf=revFeitasHoje();
-  if(rh.length||rf) blocos.push({t:'Revisão',d:rh.length?rh.length+' questões salvas que vencem hoje':'Revisão de hoje feita: '+rf+' questões',min:Math.ceil(rh.length*0.8),feito:!rh.length,acao:rh.length?'<button class="btn btn-s sm" type="button" data-acao="rev-comecar">Começar</button>':''});
-  if(u&&sec){ const chave=u.a.id+'|'+sec.id, r=(est.resumos||{})[chave], feito=!!(r&&diaDe(r.t)===h); blocos.push({t:'Fechamento',d:'Explique a seção com as suas palavras, em duas frases',min:5,feito,acao:'<a class="btn btn-s sm" href="#aula/'+u.a.id+'/'+sec.id+'" data-resumo="1">Escrever</a>'}); }
-  const tot=blocos.reduce((s,b)=>s+(b.feito?0:b.min),0);
-  let porque=''; if(u&&sec) porque='Você está na Aula '+u.a.n+' de '+esc(u.ap.n)+(aq.length?'. O aquecimento traz '+aq.length+(aq.length===1?' questão errada':' questões erradas')+' para você tentar de novo antes de seguir':'')+(rh.length?'. A revisão tem '+rh.length+' para hoje, dentro do limite de '+limite()+' por dia':'')+'.';
-  return '<section class="card c8" aria-labelledby="h-ses"><div class="card-h"><h2 id="h-ses">Sessão de hoje</h2><span class="sub">'+(tot?'cerca de '+fmin(tot)+' pela frente':'tudo feito por hoje')+'</span></div><div class="card-b"><ol class="blocos">'+
-    blocos.map(b=>'<li class="bl"><span style="min-width:0"><b>'+b.t+(b.feito?'<span class="est ok">feito</span>':'')+'</b><span class="d">'+b.d+'</span></span><span class="min">'+(b.feito?'':b.min+' min')+'</span><span class="acao">'+(b.feito?'':b.acao)+'</span></li>').join('')+'</ol>'+
-    (porque?'<p class="nota-sis"><b>Por que esta sessão?</b> '+porque+'</p>':'')+'</div></section>';
-}
 function filaCard(){
   const fl=fila(), rh=revHoje(), lim=limite(), porMat={};
   rh.forEach(k=>{ const m=aulaInfo(Q(k).au).ap.m; porMat[m]=(porMat[m]||0)+1; });
   let corpo;
   if(!fl.length&&!revFeitasHoje()) corpo='<div class="vazio"><b>Nada para revisar hoje</b>Salve uma questão (a estrela no canto dela) e ela volta aqui no dia certo: 1, 3, 7, 14, 30 e 60 dias.</div>';
   else corpo='<div style="display:flex;align-items:baseline;gap:10px"><span class="grande">'+rh.length+'</span><span class="tx2">hoje'+(fl.length>rh.length?', de <b class="num warn">'+fmt(fl.length)+'</b> na fila':'')+'</span></div>'+
-    (fl.length>lim?'<div style="margin-top:10px">'+queima(fl.length,lim)+'</div><p class="mut" style="margin-top:6px">No ritmo de '+lim+' por dia, a fila zera em '+fdata(somaDias(hoje(),Math.ceil(fl.length/lim)-1))+'.</p>':'')+
+    (fl.length>lim?'<div style="margin-top:10px">'+slot(W=>queima(fl.length,lim,W),130)+'</div><p class="mut" style="margin-top:6px">No ritmo de '+lim+' por dia, a fila zera em '+fdata(somaDias(hoje(),Math.ceil(fl.length/lim)-1))+'.</p>':'')+
     (Object.keys(porMat).length?'<ul class="lista-mini">'+Object.entries(porMat).map(([m,n])=>'<li><i class="dot" style="background:'+MAT(m).cor+'"></i><span>'+esc(MAT(m).n)+'</span><b>'+n+'</b></li>').join('')+'</ul>':'')+
     (rh.length?'<button class="btn btn-p" type="button" data-acao="rev-comecar" style="width:100%;margin-top:14px">Começar a revisão</button>':'');
   return '<section class="card c4" aria-labelledby="h-fila"><div class="card-h"><h2 id="h-fila">Revisão que cabe no dia</h2><div class="dir"><label class="mut" for="lim">Limite</label><select class="sel sm" id="lim">'+[30,50,70,100,150].map(v=>'<option'+(v===lim?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div><div class="card-b">'+corpo+'</div></section>';
 }
-function resumoMateria(m){
-  const aps=D.apostilas.filter(a=>a.m===m.k&&(a.topicos||[]).length); if(!aps.length) return null;
-  const dist=[0,0,0,0]; let pior=null, r=0, c=0;
-  aps.forEach(ap=>ap.topicos.forEach(t=>{ const d=dominioTop(ap,t.id); r+=d.resp; c+=d.certas; dist[['ok','pr','fr','nv'].indexOf(estado(d.resp>=3?d.pc:null))]++; if(d.resp>=3&&(!pior||d.pc<pior.pc)) pior={n:t.t,pc:d.pc}; }));
-  return {dist,pc:r?Math.round(c/r*100):null,pior,n:dist.reduce((s,x)=>s+x,0)};
-}
-function dominioCard(){
-  const linhas=D.materias.map(m=>({m,s:resumoMateria(m)})).filter(x=>x.s);
-  return '<section class="card c8" aria-labelledby="h-dom"><div class="card-h"><h2 id="h-dom">Domínio por matéria</h2><span class="sub">acerto nas questões de cada tópico</span><div class="dir"><a class="btn btn-s sm" href="#mapa">Abrir o mapa</a></div></div>'+
-    '<div class="tab-wrap"><table class="tab clica"><thead><tr><th scope="col">Matéria</th><th scope="col">Tópicos</th><th scope="col">Acerto</th><th scope="col">Mais fraco</th></tr></thead><tbody>'+
-    linhas.map(({m,s})=>'<tr tabindex="0" data-irmapa="'+m.k+'"><td><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600"><i class="dot" style="background:'+m.cor+'"></i>'+esc(m.n)+'</span></td><td style="width:36%">'+empilha(s.dist)+'</td><td class="n">'+(s.pc==null?'—':s.pc+'%')+'</td><td class="tx2">'+(s.pior?esc(s.pior.n)+' · '+s.pior.pc+'%':'<span class="mut">ainda sem dados</span>')+'</td></tr>').join('')+
-    '</tbody></table></div><div class="card-b" style="padding-top:12px"><div class="legenda"><span><i style="background:var(--ok)"></i>domina (75% ou mais)</span><span><i style="background:var(--acc)"></i>em progresso</span><span><i style="background:var(--warn)"></i>base fraca</span><span><i style="background:var(--panel3)"></i>pouco respondido</span></div></div></section>';
-}
-function topNome(k){ const q=Q(k), ap=AP(q.ap), t=topico(ap,(q.top||[])[0]); return t?t.t:ap.n; }
+function topNome(k){ const u=(UN()[k]||[])[0]; return u?nomeUn(u).nome:AP(Q(k).ap).n; }
 function errosCard(){
   const ps=errosPorTopico(30).slice(0,4);
-  const corpo=ps.length?ps.map(p=>{ const ap=AP(p.ap), t=topico(ap,p.t); return '<div class="pad"><span class="n">'+p.n+'</span><span style="min-width:0"><b>'+esc(t?t.t:p.t)+'</b><small>'+esc(MAT(ap.m).n)+' · último em '+fdata(diaDe(p.ult))+'</small></span><span class="chip">'+p.ks.size+(p.ks.size===1?' questão':' questões')+'</span></div>'; }).join('')+
+  const corpo=ps.length?ps.map(p=>'<div class="pad"><span class="n">'+p.n+'</span><span style="min-width:0"><b>'+esc(p.nome)+'</b><small>'+esc(p.sub)+' · último em '+fdata(diaDe(p.ult))+'</small></span><span class="chip">'+p.ks.size+(p.ks.size===1?' questão':' questões')+'</span></div>').join('')+
     '<button class="btn btn-s" type="button" data-acao="treinar-erros" style="width:100%;margin-top:10px">Treinar as que você errou</button>'
     :'<div class="vazio"><b>Nenhum erro nos últimos 30 dias</b>Quando você errar, a questão entra aqui, agrupada pelo assunto.</div>';
   return '<section class="card c4" aria-labelledby="h-pad"><div class="card-h"><h2 id="h-pad">Erros que se repetem</h2><div class="dir"><a class="btn btn-g sm" href="#erros">Ver todos</a></div></div><div class="card-b">'+corpo+'</div></section>';
@@ -1375,29 +1784,23 @@ function baldes(){
   if(estGran==='dia'){ const n=estPer&&estPer<=31?estPer:30; for(let i=n-1;i>=0;i--){ const d=somaDias(h,-i); out.push({de:d,ate:d,rot:fdata(d)}); } }
   else if(estGran==='semana'){ const fim=somaDias(h,6-new Date(h+'T12:00').getDay()); for(let i=11;i>=0;i--){ const ate=somaDias(fim,-7*i), de=somaDias(ate,-6); out.push({de,ate,rot:fdata(de)}); } }
   else { const d=new Date(h+'T12:00'); for(let i=11;i>=0;i--){ const x=new Date(d.getFullYear(),d.getMonth()-i,1), y=new Date(x.getFullYear(),x.getMonth()+1,0); out.push({de:dstr(x),ate:dstr(y),rot:MESES[x.getMonth()].slice(0,3)+'/'+String(x.getFullYear()).slice(2)}); } }
-  return out.map(b=>Object.assign(b,resumoEvs(evsEntre(b.de,b.ate)),{min:minutosEntre(b.de,b.ate)}));
+  const filtro=estEsc?(inf=>inf&&(estEsc==='m:'+inf.ap.m||estEsc==='a:'+inf.ap.id)):null;
+  return out.map(b=>Object.assign(b,resumoEvs(evsEntre(b.de,b.ate)),{min:minutosEntre(b.de,b.ate),mm:minPorMat(b.de,b.ate,filtro),tit:b.rot}));
 }
 function eixoRot(bs,x,H,n){ const passo=Math.ceil(bs.length/(n||8)), ult=bs.length-1; return bs.map((b,i)=>(i%passo===0&&(i===ult||ult-i>=passo/2))||(i===ult&&ult%passo>=passo/2)?'<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+b.rot+'</text>':'').join(''); }
-function grafPilha(bs){
-  const W=720,H=200,L=36,B=24,T=10,R=8, mx=Math.max(5,...bs.map(b=>b.n)), w=(W-L-R)/bs.length, bw=Math.max(4,Math.min(28,w*.65)), x=i=>L+(i+.5)*w, y=v=>T+(1-v/mx)*(H-T-B);
+function grafPilha(bs,W){
+  const H=200,L=36,B=24,T=10,R=8, mx=Math.max(5,...bs.map(b=>b.n)), w=(W-L-R)/bs.length, bw=Math.max(4,Math.min(28,w*.65)), x=i=>L+(i+.5)*w, y=v=>T+(1-v/mx)*(H-T-B);
   let g=''; [0,Math.round(mx/2),mx].forEach(v=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'; });
   bs.forEach((b,i)=>{ let base=0; [[b.c-b.chOk,'var(--ok)'],[b.chOk,'var(--warn)'],[b.e,'var(--bad)']].forEach(([v,c])=>{ if(!v) return; const y1=y(base+v), y0=y(base); g+='<rect x="'+(x(i)-bw/2)+'" y="'+y1+'" width="'+bw+'" height="'+(y0-y1)+'" style="fill:'+c+'"><title>'+b.rot+': '+b.n+' questões</title></rect>'; base+=v; }); });
-  g+=eixoRot(bs,x,H);
+  g+=eixoRot(bs,x,H,nRot(W,L));
   return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Questões respondidas por período: certas, certas no chute e erradas">'+g+'</svg>';
 }
-function grafPct(bs){
-  const W=420,H=200,L=36,B=24,T=10,R=8, w=(W-L-R)/bs.length, x=i=>L+(i+.5)*w, y=v=>T+(1-v/100)*(H-T-B);
+function grafPct(bs,W){
+  const H=200,L=36,B=24,T=10,R=8, w=(W-L-R)/bs.length, x=i=>L+(i+.5)*w, y=v=>T+(1-v/100)*(H-T-B);
   let g=''; [0,50,75,100].forEach(v=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:'+(v===75?'var(--warn)':'var(--line)')+(v===75?';stroke-dasharray:4 4':'')+'"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>'; });
   let d=''; bs.forEach((b,i)=>{ if(b.pc==null) return; d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(b.pc).toFixed(1); g+='<circle cx="'+x(i)+'" cy="'+y(b.pc)+'" r="3" style="fill:var(--acc)"><title>'+b.rot+': '+b.pc+'%</title></circle>'; });
-  g='<path d="'+d+'" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round"/>'+g+eixoRot(bs,x,H,5);
+  g='<path d="'+d+'" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round"/>'+g+eixoRot(bs,x,H,nRot(W,L));
   return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Taxa de acerto por período; a linha tracejada é a meta de 75%">'+g+'</svg>';
-}
-function grafMin(bs){
-  const W=420,H=200,L=40,B=24,T=10,R=8, mx=Math.max(30,...bs.map(b=>b.min)), w=(W-L-R)/bs.length, bw=Math.max(4,Math.min(28,w*.65)), x=i=>L+(i+.5)*w, y=v=>T+(1-v/mx)*(H-T-B);
-  let g=''; [0,Math.round(mx/2),mx].forEach(v=>{ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmin(v)+'</text>'; });
-  bs.forEach((b,i)=>{ if(b.min) g+='<rect x="'+(x(i)-bw/2)+'" y="'+y(b.min)+'" width="'+bw+'" height="'+(y(0)-y(b.min))+'" rx="3" style="fill:var(--acc)"><title>'+b.rot+': '+fmin(b.min)+'</title></rect>'; });
-  g+=eixoRot(bs,x,H,5);
-  return '<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Tempo de estudo por período">'+g+'</svg>';
 }
 function hbars(linhas,maxv){ const mx=Math.max(1,maxv||Math.max(...linhas.map(l=>l.v))); return linhas.map(l=>'<div class="hbar"><span title="'+esc(l.n)+'" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(l.n)+'</span><span class="tr"><i style="width:'+(l.v/mx*100)+'%;background:'+(l.c||'var(--acc)')+'"></i></span><span class="v">'+l.txt+'</span></div>').join(''); }
 TELAS.estatisticas={t:'Estatísticas',r(){
@@ -1413,11 +1816,12 @@ TELAS.estatisticas={t:'Estatísticas',r(){
     '<div class="kpi"><p class="rot">Acerto com certeza</p><div class="v">'+(r.pcSem==null?'—':r.pcSem+'%')+'</div><div class="rod"><span>sem contar os chutes</span></div></div>'+
     '<div class="kpi"><p class="rot">Chutes</p><div class="v">'+r.ch+'<small>'+(r.ch?Math.round(r.chOk/r.ch*100)+'% deram certo':'nenhum')+'</small></div></div>'+
     '<div class="kpi"><p class="rot">Estudo</p><div class="v">'+fmin(mins)+'<small>em '+diasEst+(diasEst===1?' dia':' dias')+'</small></div></div></section>';
-  html+='<div class="abas" role="tablist" style="max-width:640px;margin-bottom:16px">'+[['geral','Visão geral'],['evolucao','Evolução'],['fracos','Pontos fracos'],['aps','Por apostila']].map(([k,t])=>'<button class="aba" role="tab" type="button" data-estaba="'+k+'" aria-selected="'+(estAba===k)+'">'+t+'</button>').join('')+'</div>';
+  html+='<div class="abas" role="tablist" style="max-width:780px;margin-bottom:16px">'+[['geral','Visão geral'],['evolucao','Evolução'],['fracos','Pontos fracos'],['ritmo','Ritmo e hábitos'],['aps','Por apostila']].map(([k,t])=>'<button class="aba" role="tab" type="button" data-estaba="'+k+'" aria-selected="'+(estAba===k)+'">'+t+'</button>').join('')+'</div>';
   if(!LOG().some(e=>e.tipo==='resp')) return html+'<section class="card"><div class="vazio"><b>Ainda não há respostas</b>Responda questões nas aulas ou na revisão e os números aparecem aqui.</div></section>';
   if(estAba==='geral') html+=estGeral(ev,r);
   else if(estAba==='evolucao') html+=estEvolucao();
   else if(estAba==='fracos') html+=estFracos(ev);
+  else if(estAba==='ritmo') html+=estRitmo();
   else html+=estAps(ev);
   return html;
 }};
@@ -1430,31 +1834,33 @@ function estGeral(ev,r){
   const melhor=Object.entries(porDia).sort((a,b)=>b[1]-a[1])[0], seq=sequencia();
   // assuntos que mais mudaram: acerto no período contra o período anterior, com 3 ou mais respostas nos dois
   const j=janela(), dias=Math.round((new Date(j.ate+'T12:00')-new Date(j.de+'T12:00'))/864e5)+1, ant=evsEntre(somaDias(j.de,-dias),somaDias(j.de,-1));
-  const porTop=l=>{ const m={}; l.forEach(e=>{ const q=Q(e.k); (q.top||[]).forEach(t=>{ const x=m[q.ap+'|'+t]=m[q.ap+'|'+t]||[]; x.push(e); }); }); return m; };
-  const ta=porTop(ev), tb=porTop(ant), mud=Object.keys(ta).filter(k=>tb[k]&&ta[k].length>=3&&tb[k].length>=3).map(k=>{ const [ap,t]=k.split('|'); return {n:topico(AP(ap),t).t,d:resumoEvs(ta[k]).pc-resumoEvs(tb[k]).pc}; }).sort((a,b)=>b.d-a.d);
+  const U=UN(), porTop=l=>{ const m={}; l.forEach(e=>(U[e.k]||[]).forEach(u=>{ (m[u]=m[u]||[]).push(e); })); return m; };
+  const ta=porTop(ev), tb=porTop(ant), mud=Object.keys(ta).filter(k=>tb[k]&&ta[k].length>=3&&tb[k].length>=3).map(k=>({n:nomeUn(k).nome,d:resumoEvs(ta[k]).pc-resumoEvs(tb[k]).pc})).sort((a,b)=>b.d-a.d);
+  const filtro=estEsc?(inf=>inf&&(estEsc==='m:'+inf.ap.m||estEsc==='a:'+inf.ap.id)):null, mm=minPorMat(j.de,j.ate,filtro), mk=Object.keys(mm).filter(k=>mm[k]>=1).sort((a,b)=>mm[b]-mm[a]);
   return '<div class="g12"><section class="card c6"><div class="card-h"><h2>Acerto por '+(estEsc?'apostila':'matéria')+'</h2><span class="sub">no período</span></div><div class="card-b">'+(linhasM.length?hbars(linhasM,100):'<p class="mut">Nenhuma resposta no período.</p>')+'</div></section>'+
-    '<section class="card c6"><div class="card-h"><h2>Onde você respondeu</h2><span class="sub">'+fmt(r.n)+' respostas</span></div><div class="card-b">'+hbars([{n:'Nas aulas',v:onde.aula,txt:fmt(onde.aula)},{n:'Na revisão',v:onde.rev,txt:fmt(onde.rev)},{n:'Em treinos',v:onde.livre,txt:fmt(onde.livre)},{n:'No aquecimento',v:onde.aquec||0,txt:fmt(onde.aquec||0)}])+'</div></section>'+
-    '<section class="card c6"><div class="card-h"><h2>Assuntos que mais mudaram</h2><span class="sub">contra o período anterior</span></div><div class="card-b">'+(mud.length?'<ul class="recentes">'+mud.slice(0,3).concat(mud.length>3?mud.slice(-2):[]).map(x=>'<li><span style="min-width:0"><b>'+esc(x.n)+'</b></span><span></span><span class="'+(x.d>=0?'ok':'bad')+' num" style="font-weight:600">'+(x.d>=0?'+':'')+x.d+' p.p.</span></li>').join('')+'</ul>':'<p class="mut">Aparece quando um assunto tiver pelo menos 3 respostas neste período e no anterior.</p>')+'</div></section>'+
-    '<section class="card c6"><div class="card-h"><h2>Recordes</h2></div><div class="card-b"><ul class="recentes"><li><span><b>Mais questões num dia</b><small>'+(melhor?fdata(melhor[0]):'—')+'</small></span><span></span><span class="num" style="font-weight:600">'+(melhor?melhor[1]:0)+'</span></li><li><span><b>Maior sequência de dias</b></span><span></span><span class="num" style="font-weight:600">'+seq.rec+'</span></li><li><span><b>Sequência atual</b></span><span></span><span class="num" style="font-weight:600">'+seq.n+'</span></li></ul></div></section></div>';
+    '<section class="card c6"><div class="card-h"><h2>Tempo por matéria</h2><span class="sub">no período</span></div><div class="card-b">'+(mk.length?hbars(mk.map(k=>({n:nomeM(k),v:mm[k],txt:fmin(Math.round(mm[k])),c:corM(k)}))):'<p class="mut">Nenhum tempo de estudo no período.</p>')+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Onde você respondeu</h2><span class="sub">'+fmt(r.n)+' respostas</span></div><div class="card-b">'+hbars([{n:'Nas aulas',v:onde.aula,txt:fmt(onde.aula)},{n:'Na revisão',v:onde.rev,txt:fmt(onde.rev)},{n:'Em treinos',v:onde.livre,txt:fmt(onde.livre)},{n:'No aquecimento',v:onde.aquec||0,txt:fmt(onde.aquec||0)}])+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Assuntos que mais mudaram</h2><span class="sub">contra o período anterior</span></div><div class="card-b">'+(mud.length?'<ul class="recentes">'+mud.slice(0,3).concat(mud.length>3?mud.slice(-2):[]).map(x=>'<li><span style="min-width:0"><b>'+esc(x.n)+'</b></span><span></span><span class="'+(x.d>=0?'ok':'bad')+' num" style="font-weight:600">'+(x.d>=0?'+':'')+x.d+' p.p.</span></li>').join('')+'</ul>':'<p class="mut">Aparece quando um assunto tiver pelo menos 3 respostas neste período e no anterior.</p>')+'</div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>Recordes</h2></div><div class="card-b"><ul class="recentes"><li><span><b>Mais questões num dia</b><small>'+(melhor?fdata(melhor[0]):'—')+'</small></span><span></span><span class="num" style="font-weight:600">'+(melhor?melhor[1]:0)+'</span></li><li><span><b>Maior sequência de dias</b></span><span></span><span class="num" style="font-weight:600">'+seq.rec+'</span></li><li><span><b>Sequência atual</b></span><span></span><span class="num" style="font-weight:600">'+seq.n+'</span></li></ul></div></section></div>';
 }
 function estEvolucao(){
   const bs=baldes(), t=bs.reduce((s,b)=>({n:s.n+b.n,c:s.c+b.c,min:s.min+b.min}),{n:0,c:0,min:0});
   return '<div class="abas" role="group" aria-label="Agrupar por" style="max-width:340px;margin-bottom:14px">'+[['dia','Dias'],['semana','Semanas'],['mes','Meses']].map(([k,tx])=>'<button class="aba" type="button" data-gran="'+k+'" aria-selected="'+(estGran===k)+'">'+tx+'</button>').join('')+'</div>'+
-    '<div class="g12"><section class="card c12"><div class="card-h"><h2>Questões respondidas</h2><div class="dir legenda"><span><i style="background:var(--ok)"></i>certas</span><span><i style="background:var(--warn)"></i>certas no chute</span><span><i style="background:var(--bad)"></i>erradas</span></div></div><div class="card-b">'+grafPilha(bs)+'</div></section>'+
-    '<section class="card c6"><div class="card-h"><h2>Taxa de acerto</h2><span class="sub">tracejado: meta de 75%</span></div><div class="card-b">'+grafPct(bs)+'</div></section>'+
-    '<section class="card c6"><div class="card-h"><h2>Tempo de estudo</h2><span class="sub">'+fmin(t.min)+' no total</span></div><div class="card-b">'+grafMin(bs)+'</div></section>'+
+    '<div class="g12"><section class="card c12"><div class="card-h"><h2>Questões respondidas</h2><div class="dir legenda"><span><i style="background:var(--ok)"></i>certas</span><span><i style="background:var(--warn)"></i>certas no chute</span><span><i style="background:var(--bad)"></i>erradas</span></div></div><div class="card-b">'+slot(W=>grafPilha(bs,W),200)+'</div></section>'+
+    '<section class="card c6"><div class="card-h"><h2>Taxa de acerto</h2><span class="sub">tracejado: meta de 75%</span></div><div class="card-b">'+slot(W=>grafPct(bs,W),200)+'</div></section>'+
+    '<section class="card c6"><div class="card-h"><h2>Tempo de estudo</h2><span class="sub">'+fmin(t.min)+' no total</span><div class="dir">'+legendaMM(chavesMM(bs))+'</div></div><div class="card-b">'+slot(W=>grafMinPilha(bs,W,200),200)+'</div></section>'+
     '<section class="card c12"><div class="card-h"><h2>Período a período</h2></div><div class="tab-wrap"><table class="tab"><thead><tr><th scope="col">Período</th><th scope="col">Questões</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Chutes</th><th scope="col">Acerto</th><th scope="col">Tempo</th></tr></thead><tbody>'+
     bs.slice().reverse().filter(b=>b.n||b.min).map(b=>'<tr><td>'+(estGran==='dia'?fdata(b.de):estGran==='semana'?fdata(b.de)+' a '+fdata(b.ate):b.rot)+'</td><td class="num">'+b.n+'</td><td class="num">'+b.c+'</td><td class="num">'+b.e+'</td><td class="num">'+b.ch+'</td><td>'+pillAc(b.pc)+'</td><td class="num">'+fmin(b.min)+'</td></tr>').join('')+'</tbody></table></div></section></div>';
 }
 function estFracos(ev){
-  const tops=[]; D.apostilas.forEach(ap=>(ap.topicos||[]).forEach(t=>{ const l=ev.filter(e=>Q(e.k).ap===ap.id&&(Q(e.k).top||[]).includes(t.id)); if(l.length>=3){ const s=resumoEvs(l); tops.push({ap,t,s}); } }));
-  tops.sort((a,b)=>a.s.pc-b.s.pc);
+  const mU={}, U=UN(); ev.forEach(e=>(U[e.k]||[]).forEach(u=>{ (mU[u]=mU[u]||[]).push(e); }));
+  const tops=Object.entries(mU).filter(([u,l])=>l.length>=3).map(([u,l])=>({u,n:nomeUn(u),s:resumoEvs(l)})).filter(x=>x.n.ap).sort((a,b)=>a.s.pc-b.s.pc);
   const porQ={}; ev.forEach(e=>{ const x=porQ[e.k]=porQ[e.k]||{k:e.k,e:0,c:0,ult:0}; if(e.ok) x.c++; else x.e++; x.ult=Math.max(x.ult,e.t); });
   const piores=Object.values(porQ).filter(x=>x.e>0).sort((a,b)=>b.e-a.e||a.c-b.c).slice(0,12);
   const comCx=ev.filter(e=>e.onde==='rev'&&e.cx), porCx=INTERV.map((d,i)=>resumoEvs(comCx.filter(e=>e.cx===i+1)));
   const erros=ev.filter(e=>!e.ok), cm={}; erros.forEach(e=>{ const m=motivoDe(e.t); if(m!=null) cm[m]=(cm[m]||0)+1; });
   return '<div class="g12"><section class="card c7"><div class="card-h"><h2>Assuntos mais fracos</h2><span class="sub">com 3 ou mais respostas no período</span></div><div class="tab-wrap"><table class="tab"><thead><tr><th scope="col">Assunto</th><th scope="col">Apostila</th><th scope="col">Respostas</th><th scope="col">Acerto</th><th scope="col"><span style="position:absolute;left:-9999px">Ação</span></th></tr></thead><tbody>'+
-    (tops.length?tops.slice(0,10).map(x=>'<tr><td style="font-weight:600">'+esc(x.t.t)+'</td><td class="tx2">'+esc(x.ap.n)+'</td><td class="num">'+x.s.n+'</td><td>'+pillAc(x.s.pc)+'</td><td style="text-align:right"><button class="btn btn-g sm" type="button" data-acao="treinar-top" data-ap="'+x.ap.id+'" data-t="'+x.t.id+'">Treinar</button></td></tr>').join(''):'<tr><td colspan="5" class="mut">Ainda não há assunto com 3 respostas neste período.</td></tr>')+'</tbody></table></div></section>'+
+    (tops.length?tops.slice(0,10).map(x=>'<tr><td style="font-weight:600">'+esc(x.n.nome)+'</td><td class="tx2">'+esc(x.n.top?x.n.ap.n:x.n.sub)+'</td><td class="num">'+x.s.n+'</td><td>'+pillAc(x.s.pc)+'</td><td style="text-align:right"><button class="btn btn-g sm" type="button" data-acao="treinar-un" data-un="'+x.u+'">Treinar</button></td></tr>').join(''):'<tr><td colspan="5" class="mut">Ainda não há assunto com 3 respostas neste período.</td></tr>')+'</tbody></table></div></section>'+
     '<section class="card c5"><div class="card-h"><h2>Por que você erra</h2><span class="sub">'+Object.values(cm).reduce((s,v)=>s+v,0)+' de '+erros.length+' erros com motivo</span></div><div class="card-b">'+(Object.keys(cm).length?hbars(MOTIVOS.map((t,i)=>({n:t,v:cm[i]||0,txt:String(cm[i]||0),c:['var(--bad)','var(--warn)','var(--m2)','var(--acc)','var(--tx3)'][i]}))):'<p class="mut">Marque o motivo depois de errar (um clique) e o gráfico aparece aqui.</p>')+'</div></section>'+
     '<section class="card c7"><div class="card-h"><h2>Questões que você mais erra</h2><span class="sub">no período</span></div><div class="tab-wrap"><table class="tab"><thead><tr><th scope="col">Questão</th><th scope="col">Assunto</th><th scope="col">Erros</th><th scope="col">Acertos</th><th scope="col">Última</th><th scope="col"><span style="position:absolute;left:-9999px">Ação</span></th></tr></thead><tbody>'+
     (piores.length?piores.map(x=>'<tr><td class="n">'+Q(x.k).n+'</td><td class="tx2">'+esc(topNome(x.k))+'</td><td class="num bad">'+x.e+'</td><td class="num">'+x.c+'</td><td class="mut">'+quandoFoi(x.ult)+'</td><td style="text-align:right;white-space:nowrap"><button class="btn btn-g sm" type="button" data-acao="refazer-uma" data-k="'+x.k+'">Refazer</button></td></tr>').join(''):'<tr><td colspan="6" class="mut">Nenhum erro no período.</td></tr>')+'</tbody></table></div></section>'+
@@ -1562,7 +1968,7 @@ function detalheTop(ap){
   const st=v===null?['Pouco respondido','']:v>=75?['Domina','ok']:v>=55?['Em progresso','acc']:['Base fraca','warn'];
   const pre=(t.pre||[]).map(id=>topico(ap,id)).filter(Boolean), lib=ap.topicos.filter(x=>(x.pre||[]).includes(t.id));
   const li=x=>{ const dx=dominioTop(ap,x.id), vx=dx.resp>=3?dx.pc:null; return '<li><i class="dot" style="background:'+(vx===null?'var(--line2)':COR[estado(vx)])+'"></i><span>'+esc(x.t)+'</span><span class="pc">'+(vx===null?'—':vx+'%')+'</span></li>'; };
-  const erros=errosPorTopico(60).find(p=>p.ap===ap.id&&p.t===t.id);
+  const erros=errosPorTopico(60).find(p=>p.id==='t:'+ap.id+'|'+t.id);
   return '<div class="card-b" style="padding-top:16px"><span class="chip '+st[1]+'">'+st[0]+'</span><h3>'+esc(t.t)+'</h3><p class="mut" style="margin-top:2px">'+esc(ap.n)+'</p>'+
     '<div class="big"><b>'+(d.pc==null?'—':d.pc+'%')+'</b><span class="mut">'+(d.resp?'de acerto em '+d.resp+' de '+d.total+' questões':d.total+' questões, nenhuma respondida')+'</span></div>'+
     (t.regra?'<div class="det-sec"><p class="rot">A regra</p><p style="margin-top:6px;line-height:1.6">'+t.regra+'</p></div>':'')+
@@ -1580,14 +1986,14 @@ TELAS.erros={t:'Caderno de erros',r(){
   html+='<section class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="kpi"><p class="rot">Erros em 30 dias</p><div class="v">'+todos.length+'</div></div><div class="kpi"><p class="rot">Com o motivo marcado</p><div class="v">'+comMot.length+(todos.length?'<small>'+Math.round(comMot.length/todos.length*100)+'%</small>':'')+'</div></div><div class="kpi"><p class="rot">Assuntos com erro repetido</p><div class="v">'+rep+'</div></div><div class="kpi"><p class="rot">Questões erradas</p><div class="v">'+new Set(todos.map(e=>e.k)).size+'</div></div></section>';
   if(!todos.length) return html+'<section class="card"><div class="vazio"><b>Nenhum erro nos últimos 30 dias</b>Quando você errar uma questão, ela aparece aqui com o assunto e a regra.</div></section>';
   if(padSel==null||!ps[padSel]) padSel=0;
-  const p=ps[padSel], ap=AP(p.ap), t=topico(ap,p.t);
+  const p=ps[padSel], ap=p.ap, t=p.top;
   const sit=x=>{ const s7=x.ev.filter(e=>diaDe(e.t)>=somaDias(hoje(),-6)).length, a7=x.ev.filter(e=>diaDe(e.t)<somaDias(hoje(),-6)&&diaDe(e.t)>=somaDias(hoje(),-13)).length; return s7>a7?['piorando','bad']:s7<a7?['melhorando','ok']:['igual','warn']; };
   html+='<div class="g12"><section class="card c8"><div class="card-h"><h2>Assuntos em que você erra</h2><span class="sub">clique para ver a regra</span></div><div class="tab-wrap"><table class="tab clica"><thead><tr><th scope="col">Assunto</th><th scope="col">Matéria</th><th scope="col">Erros</th><th scope="col">Questões</th><th scope="col">Último</th><th scope="col">Situação</th></tr></thead><tbody>'+
-    ps.map((x,i)=>{ const a2=AP(x.ap), t2=topico(a2,x.t), s=sit(x); return '<tr tabindex="0" data-pad="'+i+'" aria-selected="'+(i===padSel)+'"><td style="font-weight:600">'+esc(t2?t2.t:x.t)+'</td><td><span style="display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:'+MAT(a2.m).cor+'"></i>'+esc(MAT(a2.m).n)+'</span></td><td class="n">'+x.n+'</td><td class="num">'+x.ks.size+'</td><td class="mut">'+fdata(diaDe(x.ult))+'</td><td><span class="chip '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('')+'</tbody></table></div></section>'+
-    '<section class="card c4"><div class="card-h"><h2>A regra que você esquece</h2></div><div class="card-b"><p class="rot" style="margin-bottom:8px">'+esc(MAT(ap.m).n)+' · '+esc(t?t.t:p.t)+' · '+p.n+(p.n===1?' erro':' erros')+'</p>'+(t&&t.regra?'<div class="regra">'+t.regra+'</div>':'')+
+    ps.map((x,i)=>{ const a2=x.ap, s=sit(x); return '<tr tabindex="0" data-pad="'+i+'" aria-selected="'+(i===padSel)+'"><td style="font-weight:600">'+esc(x.nome)+(x.top?'':'<small class="mut" style="display:block;font-weight:400">'+esc(x.sub)+'</small>')+'</td><td><span style="display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:'+MAT(a2.m).cor+'"></i>'+esc(MAT(a2.m).n)+'</span></td><td class="n">'+x.n+'</td><td class="num">'+x.ks.size+'</td><td class="mut">'+fdata(diaDe(x.ult))+'</td><td><span class="chip '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('')+'</tbody></table></div></section>'+
+    '<section class="card c4"><div class="card-h"><h2>A regra que você esquece</h2></div><div class="card-b"><p class="rot" style="margin-bottom:8px">'+esc(MAT(ap.m).n)+' · '+esc(p.nome)+' · '+p.n+(p.n===1?' erro':' erros')+'</p>'+(t&&t.regra?'<div class="regra">'+t.regra+'</div>':'')+
     (t&&t.ex?'<div class="ex">'+t.ex.map(e=>'<span class="chip '+(e[0]==='Certo'?'ok':e[0]==='Errado'?'bad':'acc')+'">'+esc(e[0])+'</span><span>'+e[1]+'</span>').join('')+'</div>':'')+
     '<p class="rot" style="margin:18px 0 4px">Onde você errou</p><ul class="recentes">'+[...p.ks].slice(0,6).map(k=>{ const r=resp(k); return '<li><span style="min-width:0"><b>Questão '+Q(k).n+'</b><small>'+(r?(r.ok?'já acertou depois':'marcou '+letra(r.l)+', era '+letra(Q(k).g)):'')+'</small></span><span></span><button class="btn btn-g sm" type="button" data-acao="refazer-uma" data-k="'+k+'">Refazer</button></li>'; }).join('')+'</ul>'+
-    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-p sm" type="button" style="flex:1" data-acao="treinar-top" data-ap="'+p.ap+'" data-t="'+p.t+'">Treinar este assunto</button>'+(t&&t.aula?'<a class="btn btn-s sm" style="flex:1" href="#aula/'+t.aula+(t.sec?'/'+t.sec:'')+'">Rever na aula</a>':'')+'</div></div></section>';
+    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-p sm" type="button" style="flex:1" data-acao="treinar-un" data-un="'+p.id+'">Treinar este assunto</button>'+(p.link?'<a class="btn btn-s sm" style="flex:1" href="'+p.link+'">Rever na aula</a>':'')+'</div></div></section>';
   const cm={}; comMot.forEach(e=>{ const m=motivoDe(e.t); cm[m]=(cm[m]||0)+1; }); const mx=Math.max(1,...Object.values(cm));
   html+='<section class="card c4"><div class="card-h"><h2>Por que você erra</h2><span class="sub">'+comMot.length+' com motivo</span></div><div class="card-b">'+(comMot.length?MOTIVOS.map((m,i)=>'<div class="hbar"><span>'+m+'</span><span class="tr"><i style="width:'+((cm[i]||0)/mx*100)+'%;background:'+['var(--bad)','var(--warn)','var(--m2)','var(--acc)','var(--tx3)'][i]+'"></i></span><span class="v">'+(cm[i]||0)+'</span></div>').join(''):'<p class="mut">Marque o motivo nos erros recentes ao lado, ou logo depois de errar.</p>')+'</div></section>';
   const rec=todos.slice().sort((a,b)=>b.t-a.t).slice(0,12);
@@ -1595,6 +2001,24 @@ TELAS.erros={t:'Caderno de erros',r(){
     return '<li><span style="min-width:0"><b>Questão '+q.n+' · '+esc(topNome(e.k))+'</b><small>marcou '+letra(e.l)+', era '+letra(q.g)+' · '+fdata(diaDe(e.t))+'</small></span><select class="sel sm" data-motsel="'+e.t+'" aria-label="Motivo do erro">'+['<option value="">sem motivo</option>'].concat(MOTIVOS.map((t2,i)=>'<option value="'+i+'"'+(m===i?' selected':'')+'>'+t2+'</option>')).join('')+'</select><button class="btn btn-g sm" type="button" data-acao="refazer-uma" data-k="'+e.k+'">Refazer</button></li>'; }).join('')+'</ul></div></section></div>';
   return html;
 }};
+
+
+/* ações do guia (menus ··· do plano e da grade) */
+function guiaAcao(b){
+  const ac=b.dataset.gacao, h=hoje(), p=est.plano&&est.plano.d===h?est.plano:null, bl=p&&b.dataset.i!=null?p.bl[+b.dataset.i]:null;
+  est.guia=est.guia||{}; const g=est.guia; menuPl=null; limpaGuia(g);
+  const pular=(chave)=>{ g.pulos=g.pulos||{}; g.pulos[h]=(g.pulos[h]||[]).concat([chave]); };
+  if(ac==='pular'&&bl){ const chave=bl.tp==='aula'?bl.ap:bl.tp; pular(chave); anotaGuia(g,'pulo',bl.tp==='aula'?bl.ap:null); refazerPlano(chave); toast(bl.tp==='aula'?AP(bl.ap).n+' saiu de hoje e volta nos próximos dias.':'Tirado de hoje.'); }
+  else if(ac==='trocar'&&bl){ pular(bl.ap); g.forca={d:h,m:b.dataset.m}; anotaGuia(g,'troca',bl.ap); refazerPlano(bl.ap); toast('Trocado por '+nomeM(b.dataset.m)+'.'); }
+  else if(ac==='pausar'){ g.pausa=g.pausa||{}; g.pausa[b.dataset.ap]=h; anotaGuia(g,'pausa',b.dataset.ap); refazerPlano(b.dataset.ap); toast(AP(b.dataset.ap).n+' pausada. Retome no cartão Apostilas.'); }
+  else if(ac==='retomar'){ if(g.pausa) delete g.pausa[b.dataset.ap]; anotaGuia(g,'retoma',b.dataset.ap); if(p&&progPlano(p).feito===0) refazerPlano(); else salvar(); toast(AP(b.dataset.ap).n+' voltou para o plano.'); }
+  else if(ac==='folga'){ const d=b.dataset.d||h; g.folga=g.folga||{}; g.folga[d]=1; anotaGuia(g,'folga',null,d); if(d===h) refazerPlano(); else salvar(); toast(d===h?'Hoje é folga. O que era de hoje foi para os próximos dias.':'Folga marcada: '+rotDia(d).toLowerCase()+'.'); }
+  else if(ac==='desfolga'){ const d=b.dataset.d||h; if(g.folga) delete g.folga[d]; if(d===h) refazerPlano(); else salvar(); toast('Folga desfeita.'); }
+  else if(ac==='refazer'){ if(g.forca&&g.forca.d===h) delete g.forca; refazerPlano(); toast('Plano refeito com o que você já fez.'); }
+  else if(ac==='mais'){ const n=estudarMais(+b.dataset.min); toast(n?'Mais '+fmin(+b.dataset.min)+' no plano de hoje.':'Não há mais aula pronta para hoje.'); }
+  else if(ac==='cons'&&bl){ iniciarTreino(bl.ks.slice(),'livre','Erradas da Aula '+aulaInfo(bl.a).a.n,location.hash||'#hoje'); return; }
+  desenhar(true);
+}
 
 /* ---------- gaveta, busca, avisos ---------- */
 function abrirGaveta(tipo,k){
@@ -1629,13 +2053,15 @@ function atualizarContadores(){
 }
 
 /* ---------- tempo de estudo: conta só com a aba visível, numa tela de estudo e com uso nos últimos 2 minutos ---------- */
-let ultimoUso=Date.now(), acumulado=0;
+let ultimoUso=Date.now(), acumulado=0, acumB={};
+function baldeAgora(){ const p=partesHash(); if(p[0]==='aula') return aulaInfo(p[1])?p[1]:'sem'; if(p[0]==='revisao') return 'rev'; if(p[0]==='treino'&&sessao){ if(sessao.modo==='rev') return 'rev'; const q=Q(sessao.ks[sessao.i]); return q?q.au:'sem'; } return 'sem'; }
 ['mousemove','keydown','scroll','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{ ultimoUso=Date.now(); },{passive:true}));
 setInterval(()=>{
   if(document.hidden||Date.now()-ultimoUso>120000) return;
   const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)) return;
-  acumulado+=20;
-  if(acumulado>=60){ est.tempo=est.tempo||{}; const h=hoje(); est.tempo[h]=(est.tempo[h]||0)+acumulado; acumulado=0; const dias=Object.keys(est.tempo).sort(); while(dias.length>400) delete est.tempo[dias.shift()]; salvar(); }
+  acumulado+=20; const bb=baldeAgora(); acumB[bb]=(acumB[bb]||0)+20;
+  if(acumulado>=60){ est.tempo=est.tempo||{}; const h=hoje(); est.tempo[h]=(est.tempo[h]||0)+acumulado; acumulado=0; const dias=Object.keys(est.tempo).sort(); while(dias.length>400) delete est.tempo[dias.shift()];
+    est.tempoA=est.tempoA||{}; const ta=est.tempoA[h]=est.tempoA[h]||{}; Object.entries(acumB).forEach(([k,v])=>{ ta[k]=(ta[k]||0)+v; }); acumB={}; const da=Object.keys(est.tempoA).sort(); while(da.length>400) delete est.tempoA[da.shift()]; salvar(); }
 },20000);
 
 /* ---------- rotas ---------- */
@@ -1651,7 +2077,9 @@ function trilha(tela,partes){
 }
 function desenhar(manterRolagem){
   const partes=partesHash(), tela=TELAS[partes[0]]?partes[0]:'hoje', y=window.scrollY;
+  GR=[]; if(!manterRolagem) menuPl=null;
   vista.innerHTML=TELAS[tela].r(partes.slice(1));
+  encherGrafs();
   trilha(tela,partes);
   $$('.nv[data-v]').forEach(a=>{ if(a.dataset.v===tela||(tela==='treino'&&a.dataset.v==='revisao')||((tela==='aula'||tela==='apostila')&&a.dataset.v==='apostilas')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   app.classList.toggle('compacto',recolhidoManual!==null?recolhidoManual:!!TELAS[tela].compacto);
@@ -1661,6 +2089,9 @@ function desenhar(manterRolagem){
   if(manterRolagem) window.scrollTo(0,y);
   if(tela==='aula') depoisDaAula(partes);
   if(tela==='hoje'||tela==='mapa'||tela==='erros'){ const s=$('#lim'); if(s) s.onchange=()=>{ est.lim=+s.value; salvar(); desenhar(true); }; }
+  const hm=$('#hoje-min'); if(hm) hm.onchange=()=>{ const v=+hm.value; est.guia=est.guia||{}; est.guia.hoje={d:hoje(),min:v}; anotaGuia(est.guia,'tempo',null); refazerPlano(); menuPl=null; desenhar(true); toast(v?'Plano refeito para '+fmin(v)+' hoje.':'Hoje sem estudo.'); };
+  $$('[data-diasel]').forEach(sl=>{ sl.onchange=()=>{ const w=+sl.dataset.diasel, v=+sl.value, base=est.metaT||120; est.guia=est.guia||{}; const g=est.guia; g.dias=g.dias||[base,base,base,base,base,base,base]; g.dias[w]=v; if(w===new Date().getDay()&&!(g.hoje&&g.hoje.d===hoje())) refazerPlano(); else salvar(); desenhar(true); }; });
+  try{ registrarPlano(); }catch(e){ console.error(e); }
 }
 function depoisDaAula(partes){
   const id=partes[1], sec=partes[2];
@@ -1685,8 +2116,12 @@ window.addEventListener('hashchange',()=>{ recolhidoManual=null; fecharGaveta();
 /* ---------- cliques ---------- */
 document.addEventListener('click',e=>{
   if(menuMat&&!e.target.closest('.mais')){ menuMat=null; if(location.hash==='#apostilas') desenhar(true); }
+  if(menuPl&&!e.target.closest('.mais')){ menuPl=null; const v=partesHash()[0]; if(v==='hoje'||v==='plano'){ if(!e.target.closest('a[href]')) desenhar(true); } }
   const b=e.target.closest('button,a,[data-no],tr[data-pad],tr[data-irmapa],tr[data-href]'); if(!b) return;
   if(b.dataset.href){ location.hash=b.dataset.href; return; }
+  // guia: menus e ações
+  if(b.dataset.menupl){ menuPl=menuPl===b.dataset.menupl?null:b.dataset.menupl; desenhar(true); return; }
+  if(b.dataset.gacao){ guiaAcao(b); return; }
   // árvore das apostilas
   if(b.dataset.tog){ alternaArv(b.dataset.tog); desenhar(true); return; }
   if(b.dataset.menum){ menuMat=menuMat===b.dataset.menum?null:b.dataset.menum; desenhar(true); return; }
@@ -1735,6 +2170,8 @@ document.addEventListener('click',e=>{
   if(ac==='refazer-uma'){ iniciarTreino([k],'livre','Refazer questão',location.hash||'#hoje'); return; }
   if(ac==='erradas-aula'){ const ks=qsDaAula(b.dataset.aula).filter(k2=>resp(k2)&&!resp(k2).ok); iniciarTreino(ks,'livre','Erradas da Aula '+aulaInfo(b.dataset.aula).a.n,'#apostilas'); return; }
   if(ac==='treinar-erros'){ const ks=Object.entries(R()).filter(([k2,x])=>!x.ok&&Q(k2)).sort((a,c)=>c[1].t-a[1].t).map(([k2])=>k2).slice(0,20); iniciarTreino(ks,'livre','Treino das erradas',location.hash||'#hoje'); return; }
+  if(ac==='treinar-un'){ const id=b.dataset.un, ks=ksDoUn(id).sort((a,c)=>{ const ra=resp(a), rc=resp(c), pa=ra?(ra.ok?2:0):1, pc=rc?(rc.ok?2:0):1; return pa-pc||Math.random()-.5; }).slice(0,10);
+    iniciarTreino(ks,'livre','Treino: '+nomeUn(id).nome,location.hash||'#estatisticas'); return; }
   if(ac==='treinar-top'){ const ap=b.dataset.ap, t=b.dataset.t, ks=Object.keys(D.questoes).filter(k2=>Q(k2).ap===ap&&(Q(k2).top||[]).includes(t));
     const ord=ks.sort((a,c)=>{ const ra=resp(a), rc=resp(c), pa=ra?(ra.ok?2:0):1, pc=rc?(rc.ok?2:0):1; return pa-pc||Math.random()-.5; }).slice(0,10);
     iniciarTreino(ord,'livre','Treino: '+topico(AP(ap),t).t,location.hash||'#mapa'); return; }
