@@ -646,6 +646,14 @@ a.gb:hover{background:var(--panel3)}
 .fig .bl.bad{fill:var(--bads);stroke:var(--bad)}
 .fig .tx.acc{fill:var(--acc)} .fig .tx.bad{fill:var(--bad)}
 
+/* 03/12: questão ignorada e acerto da aula */
+.questao.ignorada{background:var(--panel2);border-style:dashed}
+.questao.ignorada .q-cab{border-bottom:0;background:none}
+.questao.ignorada .q-cab b{color:var(--tx3)}
+.desemp{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--tx2);font-size:var(--t1)}
+.desemp small{display:block;color:var(--tx3)}
+.desemp .pc{font-size:22px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body>
@@ -668,7 +676,7 @@ a.gb:hover{background:var(--panel3)}
     <symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11.5l1.5 1.5 3-3M8.5 16.5h7"/></symbol>
-    <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2"/></symbol>
+    <symbol id="i-ign" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.7 4.3 9.6 6.4a1.6 1.6 0 0 1 0 1.2 13 13 0 0 1-2.4 3.4M6.6 6.6A13.4 13.4 0 0 0 2.4 11.4a1.6 1.6 0 0 0 0 1.2C3.3 14.7 7 19 12 19a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2"/></symbol>
   </defs>
 </svg>
 
@@ -1170,7 +1178,7 @@ selo.addEventListener('click',e=>{ if(e.target.closest('.nv-copias')) abrirCopia
    Salve: localStorage 'caderno2-v1' (o nuvem.js copia cada parte para usuarios/{uid}/caderno2).
    Partes: r (última resposta de cada questão), rev (revisão espaçada, só as salvas), salvas, log (tudo o que
    aconteceu, só cresce), notas, resumos, mot (motivo de cada erro, pela hora do erro), tempo (segundos por dia),
-   meta, metaT, lim, ult, leVoz, leVel. Nenhuma parte é criada ao abrir o site: nasce na primeira gravação.
+   meta, metaT, lim, ult, leVoz, leVel, ign (03/12: questões ignoradas {k:1|0}). Nenhuma parte é criada ao abrir o site: nasce na primeira gravação.
    Guia de estudo (02/12): tempoA {dia:{aulaId|'rev'|'sem':segundos}} (tempo de cada aula; antes de 02/12 é estimado),
    plano {d,t,B,sig,bl} (o plano de hoje, fixo no dia), planos {dia:{f,B,min}} (quanto de cada plano foi cumprido),
    guia {dias:[min dom..sáb], hoje:{d,min}, pausa:{apId:dia}, pulos:{dia:[apId|'rev'|'cons']}, folga:{dia:1},
@@ -1211,8 +1219,13 @@ const topico=(ap,id)=>(ap.topicos||[]).find(t=>t.id===id);
 const R=()=>est.r||{}, LOG=()=>est.log||[], REV=()=>est.rev||{};
 const resp=k=>R()[k];
 const ehSalva=k=>{ const it=REV()[k]; return !!(it&&it.s); };
-const statAula=id=>{ const ks=qsDaAula(id); let r=0,c=0; ks.forEach(k=>{ const x=resp(k); if(x){ r++; if(x.ok) c++; } }); return {total:ks.length,resp:r,certas:c}; };
-const statSec=(id,s)=>{ const ks=qsDaSec(id,s); let r=0; ks.forEach(k=>{ if(resp(k)) r++; }); return {total:ks.length,resp:r}; };
+// 03/12: questão ignorada (parte ign {k:1|0}; desfazer grava 0, nunca apaga a chave, por causa da nuvem) sai do progresso
+// da aula, dos simulados e da revisão
+const ignorada=k=>!!(est.ign&&est.ign[k]);
+const statAula=id=>{ const ks=qsDaAula(id); let t=0,r=0,c=0,ig=0; ks.forEach(k=>{ if(ignorada(k)){ ig++; return; } t++; const x=resp(k); if(x){ r++; if(x.ok) c++; } }); return {total:t,resp:r,certas:c,ign:ig}; };
+const statSec=(id,s)=>{ const ks=qsDaSec(id,s); let t=0,r=0,c=0; ks.forEach(k=>{ if(ignorada(k)) return; t++; const x=resp(k); if(x){ r++; if(x.ok) c++; } }); return {total:t,resp:r,certas:c}; };
+const pcAc=s=>s.resp?Math.round(s.certas/s.resp*100):null, corAc=p=>p>=75?'ok':p>=55?'warn':'bad';
+const contSec=st=>st.resp+' de '+st.total+' feitas'+(st.resp?' · <b class="'+corAc(pcAc(st))+'">'+pcAc(st)+'%</b> de acerto':'');
 
 /* ---------- gravar ---------- */
 function responder(k,l,ch,onde){
@@ -1227,6 +1240,7 @@ function responder(k,l,ch,onde){
   }
   salvar(); return {ok,t};
 }
+function alternarIgn(k){ const v=!ignorada(k); (est.ign=est.ign||{})[k]=v?1:0; salvar(); toast(v?'Ignorada: sai do progresso da aula, dos simulados e da revisão.':'A questão voltou a contar.'); }
 function alternarSalva(k){
   est.rev=est.rev||{}; est.salvas=est.salvas||[]; est.log=est.log||[];
   if(ehSalva(k)){ delete est.rev[k]; est.salvas=est.salvas.filter(x=>x!==k); est.log.push({t:Date.now(),tipo:'saiu',k}); toast('Saiu da revisão.'); }
@@ -1238,7 +1252,7 @@ function marcarMotivo(t,m){ est.mot=est.mot||{}; if(est.mot[t]===m) delete est.m
 const motivoDe=t=>(est.mot||{})[t];
 
 /* ---------- revisão ---------- */
-const fila=()=>{ const h=hoje(); return Object.entries(REV()).filter(([k,it])=>it&&it.s&&Q(k)&&it.prox<=h).sort((a,b)=>a[1].prox.localeCompare(b[1].prox)||a[1].cx-b[1].cx).map(([k])=>k); };
+const fila=()=>{ const h=hoje(); return Object.entries(REV()).filter(([k,it])=>it&&it.s&&Q(k)&&!ignorada(k)&&it.prox<=h).sort((a,b)=>a[1].prox.localeCompare(b[1].prox)||a[1].cx-b[1].cx).map(([k])=>k); };
 const revFeitasHoje=()=>{ const h=hoje(); return LOG().filter(e=>e.tipo==='resp'&&e.onde==='rev'&&diaDe(e.t)===h).length; };
 const limite=()=>est.lim||70;
 const revHoje=()=>fila().slice(0,Math.max(0,limite()-revFeitasHoje()));
@@ -1318,9 +1332,11 @@ function motivosHtml(k){
 }
 function questaoAula(k){
   const q=Q(k), r=resp(k), s=sel[k]||{}, salva=ehSalva(k);
+  if(ignorada(k)) return '<div class="questao ignorada" id="q-'+k+'" data-k="'+k+'"><div class="q-cab"><b>Questão '+q.n+'</b><span class="fonte">Ignorada: não conta no progresso, nos simulados nem na revisão.</span><span class="dir"><button class="btn btn-g sm" type="button" data-acao="ignorar" data-k="'+k+'">Desfazer</button></span></div></div>';
   return '<div class="questao" id="q-'+k+'" data-k="'+k+'"><div class="q-cab"><b>Questão '+q.n+'</b><span class="fonte" title="'+esc(q.f)+'">'+esc(q.f)+'</span><span class="dir">'+
     '<button class="ibtn" type="button" data-acao="salvar" data-k="'+k+'" aria-pressed="'+salva+'" aria-label="'+(salva?'Tirar da revisão':'Salvar para revisar')+'" title="'+(salva?'Salva: está na revisão':'Salvar para revisar')+'">'+ic(salva?'estrelaf':'estrela')+'</button>'+
-    '<button class="ibtn" type="button" data-acao="anotar" data-k="'+k+'" aria-label="Anotar o raciocínio" title="Anotar o raciocínio">'+ic('lapis')+'</button></span></div>'+
+    '<button class="ibtn" type="button" data-acao="anotar" data-k="'+k+'" aria-label="Anotar o raciocínio" title="Anotar o raciocínio">'+ic('lapis')+'</button>'+
+    '<button class="ibtn" type="button" data-acao="ignorar" data-k="'+k+'" aria-label="Ignorar esta questão" title="Ignorar: não tem a ver com a aula">'+ic('ign')+'</button></span></div>'+
     '<div class="q-corpo"><div class="enun">'+q.e+'</div><div class="alts">'+altsHtml(k,'aula')+'</div>'+
     (!r?'<div class="q-pe"><button class="btn btn-p" type="button" data-acao="confirmar" data-k="'+k+'"'+(s.l?'':' disabled')+'>Confirmar</button><button class="btn btn-s" type="button" data-acao="chute" data-k="'+k+'" aria-pressed="'+!!s.ch+'">Marcar chute</button><span class="dica">Dois cliques numa alternativa riscam; dois cliques de novo desfazem.</span></div>'
       :resultadoHtml(k,r)+(q.r?'<div class="res-bloco"><h4>Resolução</h4><div class="txt">'+q.r+'</div></div>':'')+(!r.ok?motivosHtml(k):'')+'<div class="q-pe"><button class="btn btn-g sm" type="button" data-acao="refazer" data-k="'+k+'">Refazer</button></div>')+
@@ -1348,14 +1364,15 @@ function treinoHtml(){
   const k=sessao.ks[sessao.i], q=Q(k), r=sessao.res[k], s=sel[k]||{}, info=aulaInfo(q.au), m=MAT(info.ap.m);
   let c=0,e=0,h=0; Object.values(sessao.res).forEach(x=>{ if(x.ok&&x.ch) h++; else if(x.ok) c++; else e++; });
   const feitas=Object.keys(sessao.res).length, n=sessao.ks.length;
-  const esq='<section class="card" aria-label="Enunciado"><div class="q-cab" style="border-radius:12px 12px 0 0"><i class="dot" style="background:'+m.cor+'"></i><b>'+esc(m.n)+'</b><span>›</span><span>'+esc(info.ap.n)+' · Aula '+info.a.n+'</span>'+(REV()[k]&&REV()[k].s?'<span class="chip">caixa '+REV()[k].cx+'</span>':'')+'</div>'+
+  const esq='<section class="card" aria-label="Enunciado"><div class="q-cab" style="border-radius:12px 12px 0 0"><i class="dot" style="background:'+m.cor+'"></i><b>'+esc(m.n)+'</b><span>›</span><span>'+esc(info.ap.n)+' · Aula '+info.a.n+'</span>'+(REV()[k]&&REV()[k].s?'<span class="chip">caixa '+REV()[k].cx+'</span>':'')+(ignorada(k)?'<span class="chip warn">ignorada</span>':'')+'</div>'+
     '<div class="q-corpo"><p class="mut" style="margin-bottom:8px">Questão '+q.n+' · '+esc(q.f)+'</p><div class="enun">'+partesTreino(q).esq+'</div>'+
     (r?(q.r?'<div class="res-bloco"><h4>Resolução</h4><div class="txt">'+q.r+'</div></div>':''):'<p class="mut" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)">A resolução aparece aqui depois que você confirmar a resposta.</p>')+'</div></section>';
   const salva=ehSalva(k);
   let dir='<section class="card" aria-label="Alternativas"><div class="q-cab" style="border-radius:12px 12px 0 0"><b>'+(r?'Sua resposta':'Escolha uma alternativa')+'</b><span class="dir">'+
     '<button class="ibtn" type="button" data-acao="salvar" data-k="'+k+'" aria-pressed="'+salva+'" aria-label="'+(salva?'Tirar da revisão':'Salvar para revisar')+'" title="'+(salva?'Salva':'Salvar')+'">'+ic(salva?'estrelaf':'estrela')+'</button>'+
     '<button class="ibtn" type="button" data-acao="anotar" data-k="'+k+'" aria-label="Anotar o raciocínio" title="Anotar (N)">'+ic('lapis')+'</button>'+
-    '<button class="ibtn" type="button" data-acao="historico" data-k="'+k+'" aria-label="Histórico desta questão" title="Histórico">'+ic('hist')+'</button></span></div><div class="q-corpo">';
+    '<button class="ibtn" type="button" data-acao="historico" data-k="'+k+'" aria-label="Histórico desta questão" title="Histórico">'+ic('hist')+'</button>'+
+    '<button class="ibtn" type="button" data-acao="ignorar" data-k="'+k+'" aria-pressed="'+ignorada(k)+'" aria-label="'+(ignorada(k)?'Voltar a contar esta questão':'Ignorar esta questão')+'" title="'+(ignorada(k)?'Ignorada: clique para voltar a contar':'Ignorar: não tem a ver com a aula')+'">'+ic('ign')+'</button></span></div><div class="q-corpo">';
   const ped=partesTreino(q).ped; if(ped) dir+='<div class="q-pedido"><p class="rot">O que a questão pede</p>'+ped+'</div>'; // 02/12: o pedido só ao lado das alternativas
   if(r) dir+=resultadoHtml(k,r).replace('margin-top:16px','');
   dir+='<div class="alts"'+(r?' style="margin-top:14px"':'')+'>'+altsHtml(k,'treino')+'</div>';
@@ -1450,7 +1467,7 @@ function pedidoMat(S,mk){ const pa=G().pausa||{}, xs=D.apostilas.filter(ap=>ap.m
 function consolidar(B){ const H=hist(), feitas=(G().cons||{}); let best=null;
   Object.entries(H.porAula).forEach(([aid,A])=>{ if(A.fim&&aulaInfo(aid)&&(!best||A.fim>best.A.fim)) best={aid,A}; });
   if(!best||feitas[best.aid]||diasDesde(best.A.fim)>7) return null;
-  const ks=qsDaAula(best.aid).filter(k=>{ const r=resp(k); return r&&!r.ok; }), pc=best.A.n?best.A.c1/best.A.n:1;
+  const ks=qsDaAula(best.aid).filter(k=>{ const r=resp(k); return r&&!r.ok&&!ignorada(k); }), pc=best.A.n?best.A.c1/best.A.n:1;
   if(ks.length<3||pc>=.75) return null;
   const inf=aulaInfo(best.aid), n=Math.min(ks.length,Math.max(3,Math.floor(B*.25/1.2)));
   return {tp:'cons',m:inf.ap.m,ap:inf.ap.id,a:best.aid,ks:ks.slice(0,n),pc:Math.round(pc*100),min:Math.max(5,Math.round(n*1.2)),_novo:1};
@@ -1819,7 +1836,7 @@ function errosCard(){
 /* Apostilas em árvore (escolhida em 01/12: "grade alinhada"): cada matéria numa faixa, grupos e apostilas recuados,
    números em colunas. O que está recolhido ou oculto fica só neste aparelho (localStorage caderno2-arvore). */
 function infoAula(id){
-  const ks=qsDaAula(id), h=hoje(); let r=0,c=0,sal=0,dev=0,err=0,ult=0,respostas=0;
+  const ks=qsDaAula(id).filter(k=>!ignorada(k)), h=hoje(); let r=0,c=0,sal=0,dev=0,err=0,ult=0,respostas=0;
   ks.forEach(k=>{ const x=resp(k); if(x){ r++; if(x.ok) c++; else err++; } const it=REV()[k]; if(it&&it.s){ sal++; if(it.prox<=h) dev++; } });
   const set=new Set(ks); LOG().forEach(e=>{ if(e.k&&set.has(e.k)){ if(e.t>ult) ult=e.t; if(e.tipo==='resp') respostas++; } });
   return {total:ks.length,resp:r,certas:c,sal,dev,err,ult,respostas};
@@ -2001,7 +2018,7 @@ function estAps(ev){
 const filtroTreino={};
 function atualizarFiltroTr(au,sec){ // números dos botões do filtro do Treino depois de responder ou refazer
   const bs=$$('.filtro-tr [data-ftr][data-sec="'+sec+'"]'); if(!bs.length) return; const ks=qsDaSec(au,sec);
-  const n={todas:ks.length,nao:ks.filter(k=>!resp(k)).length,erradas:ks.filter(k=>{ const r=resp(k); return r&&!r.ok; }).length};
+  const n={todas:ks.length,nao:ks.filter(k=>!resp(k)&&!ignorada(k)).length,erradas:ks.filter(k=>{ const r=resp(k); return r&&!r.ok&&!ignorada(k); }).length};
   bs.forEach(b=>{ const x=b.querySelector('.num'); if(x) x.textContent=n[b.dataset.ftr]; });
 }
 TELAS.aula={t:'Aula',compacto:true,r(partes){
@@ -2009,13 +2026,13 @@ TELAS.aula={t:'Aula',compacto:true,r(partes){
   const {ap,a}=info, s=statAula(a.id), prontas=ap.aulas.filter(x=>x.pronta), i=prontas.indexOf(a), ant=prontas[i-1], prox=prontas[i+1];
   let corpo=D.aulas[a.id]||'';
   corpo=corpo.replace(/<div class="qs" data-sec="([^"]+)"( data-treino="1")?><\/div>/g,(m,sec,tr)=>{ const ks=qsDaSec(a.id,sec); if(!ks.length) return ''; const st=statSec(a.id,sec);
-    if(!tr) return '<div class="qs-cab"><h3>Questões desta seção</h3><span class="mut num" data-cont-sec="'+sec+'">'+st.resp+' de '+st.total+' feitas</span></div>'+ks.map(questaoAula).join('');
+    if(!tr) return '<div class="qs-cab"><h3>Questões desta seção</h3><span class="mut num" data-cont-sec="'+sec+'">'+contSec(st)+'</span></div>'+ks.map(questaoAula).join('');
     // Treino: último bloco da aula, com filtro (como na plataforma antiga). O filtro tira uma foto da lista na hora do clique,
     // para a questão respondida não sumir da tela enquanto você lê a resolução.
     const f=filtroTreino[a.id+'|'+sec]||{m:'todas'}, ver=k=>f.m==='todas'||f.ks.has(k);
-    const nErr=ks.filter(k=>{ const r=resp(k); return r&&!r.ok; }).length, nNao=ks.filter(k=>!resp(k)).length;
+    const nErr=ks.filter(k=>{ const r=resp(k); return r&&!r.ok&&!ignorada(k); }).length, nNao=ks.filter(k=>!resp(k)&&!ignorada(k)).length;
     const bt=(m,t,n)=>'<button type="button" class="btn btn-s sm" data-ftr="'+m+'" data-sec="'+sec+'" aria-pressed="'+(f.m===m)+'">'+t+(n!=null?' <span class="num">'+n+'</span>':'')+'</button>';
-    return '<div class="qs-cab"><h3>Treino</h3><span class="mut num" data-cont-sec="'+sec+'">'+st.resp+' de '+st.total+' feitas</span></div>'+
+    return '<div class="qs-cab"><h3>Treino</h3><span class="mut num" data-cont-sec="'+sec+'">'+contSec(st)+'</span></div>'+
       '<div class="filtro-tr" role="group" aria-label="Filtrar o treino">'+bt('todas','Todas',ks.length)+bt('nao','Não respondidas',nNao)+bt('erradas','Erradas',nErr)+'</div>'+
       (ks.some(ver)?'':'<p class="mut" style="margin:12px 0">Nenhuma questão neste filtro.</p>')+
       ks.map(k=>ver(k)?questaoAula(k):'').join(''); });
@@ -2030,8 +2047,9 @@ function painelAula(ap,a){
   const s=statAula(a.id), prontas=ap.aulas.filter(x=>x.pronta), i=prontas.indexOf(a), ant=prontas[i-1], prox=prontas[i+1];
   const resumos=Object.entries(est.resumos||{}).filter(([c])=>c.startsWith(ap.id+'-')).sort((x,y)=>y[1].t-x[1].t);
   const notas=qsDaAula(a.id).filter(k=>(est.notas||{})[k]&&est.notas[k].length);
-  return '<section class="card"><div class="card-h"><h2>Nesta aula</h2><span class="sub num">'+s.resp+' de '+s.total+' questões</span></div><div class="card-b"><div class="barra"><i style="width:'+(s.total?s.resp/s.total*100:0)+'%"></i></div><ol class="secs">'+
-    a.secs.map((x,j)=>{ const st=statSec(a.id,x.id), f=st.total&&st.resp===st.total; return '<li><a href="#aula/'+a.id+'/'+x.id+'" data-sec-link="'+x.id+'"><span class="b'+(f?' feita':'')+'">'+(j+1)+'</span><span>'+esc(x.t)+'<small>'+(st.total?st.resp+' de '+st.total+' questões':'')+'</small></span></a></li>'; }).join('')+'</ol>'+
+  return '<section class="card"><div class="card-h"><h2>Nesta aula</h2><span class="sub num">'+s.resp+' de '+s.total+' questões</span></div><div class="card-b"><div class="barra"><i style="width:'+(s.total?s.resp/s.total*100:0)+'%"></i></div>'+
+    '<div class="desemp">'+(s.resp?'<span class="pc '+corAc(pcAc(s))+'">'+pcAc(s)+'%</span><span>de acerto<small>'+s.certas+(s.certas===1?' certa':' certas')+' de '+s.resp+(s.resp===1?' respondida':' respondidas')+(s.ign?' · '+s.ign+(s.ign===1?' ignorada':' ignoradas'):'')+'</small></span>':'<span>Responda as questões para ver o seu acerto.'+(s.ign?'<small>'+s.ign+(s.ign===1?' ignorada':' ignoradas')+'</small>':'')+'</span>')+'</div><ol class="secs">'+
+    a.secs.map((x,j)=>{ const st=statSec(a.id,x.id), f=st.total&&st.resp===st.total; return '<li><a href="#aula/'+a.id+'/'+x.id+'" data-sec-link="'+x.id+'"><span class="b'+(f?' feita':'')+'">'+(j+1)+'</span><span>'+esc(x.t)+'<small>'+(st.total?st.resp+' de '+st.total+' questões'+(st.resp?' · <b class="'+corAc(pcAc(st))+'">'+pcAc(st)+'%</b>':''):'')+'</small></span></a></li>'; }).join('')+'</ol>'+
     '<div style="display:flex;gap:8px;margin-top:12px">'+(ant?'<a class="btn btn-s sm" href="#aula/'+ant.id+'" style="flex:1">Aula '+ant.n+'</a>':'')+(prox?'<a class="btn btn-s sm" href="#aula/'+prox.id+'" style="flex:1">Aula '+prox.n+'</a>':'')+'</div></div></section>'+
     '<section class="card"><div class="card-b" style="padding-top:12px"><div class="abas" role="tablist">'+['Meus resumos','Anotações','Grifos'].map((t,j)=>'<button class="aba" role="tab" type="button" aria-selected="'+(j===0)+'" data-aba="'+j+'">'+t+'</button>').join('')+'</div>'+
     '<div data-painel="0" class="pilha">'+(resumos.length?resumos.map(([c,r])=>{ const [aid,sec]=c.split('|'), inf=aulaInfo(aid), st=inf&&inf.a.secs.find(x=>x.id===sec); return '<div class="cartao"><span class="rot">Aula '+(inf?inf.a.n:'')+' · '+esc(st?st.t:sec)+'</span>'+esc(r.h)+'</div>'; }).join(''):'<p class="mut">No fim de cada seção há um espaço para explicar com as suas palavras. Os seus resumos aparecem aqui.</p>')+'</div>'+
@@ -2275,9 +2293,10 @@ document.addEventListener('click',e=>{
   if(ac==='meta'){ const opts=[10,20,30,50,80,100], i=opts.indexOf(est.meta||30); est.meta=opts[(i+1)%opts.length]; salvar(); desenhar(true); toast('Meta do dia: '+est.meta+' questões.'); return; }
   // questão na aula
   if(b.dataset.alt&&b.closest('.questao')&&!b.closest('.rev-grid')){ marcarAlt(b); return; }
-  if(ac==='confirmar'){ const s=sel[k]; if(!s||!s.l) return; responder(k,s.l,s.ch,'aula'); delete sel[k]; redesenharQ(k); const q=Q(k), st=statSec(q.au,q.sec), c=$('[data-cont-sec="'+q.sec+'"]'); if(c) c.textContent=st.resp+' de '+st.total+' feitas'; atualizarFiltroTr(q.au,q.sec); atualizarPainel(); return; }
+  if(ac==='confirmar'){ const s=sel[k]; if(!s||!s.l) return; responder(k,s.l,s.ch,'aula'); delete sel[k]; redesenharQ(k); const q=Q(k), st=statSec(q.au,q.sec), c=$('[data-cont-sec="'+q.sec+'"]'); if(c) c.innerHTML=contSec(st); atualizarFiltroTr(q.au,q.sec); atualizarPainel(); return; }
   if(ac==='chute'&&!b.closest('.rev-grid')){ sel[k]=Object.assign(sel[k]||{},{ch:!(sel[k]&&sel[k].ch)}); b.setAttribute('aria-pressed',String(sel[k].ch)); return; }
-  if(ac==='refazer'){ delete est.r[k]; delete sel[k]; delete risc[k]; salvar(); redesenharQ(k); atualizarFiltroTr(Q(k).au,Q(k).sec); atualizarPainel(); return; }
+  if(ac==='refazer'){ delete est.r[k]; delete sel[k]; delete risc[k]; salvar(); redesenharQ(k); { const c=$('[data-cont-sec="'+Q(k).sec+'"]'); if(c) c.innerHTML=contSec(statSec(Q(k).au,Q(k).sec)); } atualizarFiltroTr(Q(k).au,Q(k).sec); atualizarPainel(); return; }
+  if(ac==='ignorar'){ alternarIgn(k); if(b.closest('.rev-grid')){ desenhar(true); return; } redesenharQ(k); const q=Q(k), st=statSec(q.au,q.sec), c=$('[data-cont-sec="'+q.sec+'"]'); if(c) c.innerHTML=contSec(st); atualizarFiltroTr(q.au,q.sec); atualizarPainel(); return; }
   if(ac==='salvar'){ alternarSalva(k); if(b.closest('.rev-grid')) desenhar(true); else redesenharQ(k); return; }
   if(ac==='anotar'||ac==='historico'){ abrirGaveta(ac,k); return; }
   if(ac==='guardar-nota'){ const t=$('#nota-q').value.trim(); est.notas=est.notas||{}; if(t) est.notas[k]=[{t:Date.now(),h:t}]; else delete est.notas[k]; salvar(); fecharGaveta(); toast('Anotação salva.'); atualizarPainel(); return; }
@@ -2296,7 +2315,7 @@ document.addEventListener('click',e=>{
   if(ac==='aquecer'){ iniciarTreino(aquecimento(),'aquec','Aquecimento','#hoje'); return; }
   if(ac==='refazer-salvas'){ iniciarTreino((est.salvas||[]).filter(k2=>Q(k2)&&ehSalva(k2)).reverse(),'livre','Questões salvas','#salvas'); return; }
   if(ac==='refazer-uma'){ iniciarTreino([k],'livre','Refazer questão',location.hash||'#hoje'); return; }
-  if(ac==='erradas-aula'){ const ks=qsDaAula(b.dataset.aula).filter(k2=>resp(k2)&&!resp(k2).ok); iniciarTreino(ks,'livre','Erradas da Aula '+aulaInfo(b.dataset.aula).a.n,'#apostilas'); return; }
+  if(ac==='erradas-aula'){ const ks=qsDaAula(b.dataset.aula).filter(k2=>!ignorada(k2)&&resp(k2)&&!resp(k2).ok); iniciarTreino(ks,'livre','Erradas da Aula '+aulaInfo(b.dataset.aula).a.n,'#apostilas'); return; }
   if(ac==='treinar-erros'){ const ks=Object.entries(R()).filter(([k2,x])=>!x.ok&&Q(k2)).sort((a,c)=>c[1].t-a[1].t).map(([k2])=>k2).slice(0,20); iniciarTreino(ks,'livre','Treino das erradas',location.hash||'#hoje'); return; }
   if(ac==='treinar-un'){ const id=b.dataset.un, ks=ksDoUn(id).sort((a,c)=>{ const ra=resp(a), rc=resp(c), pa=ra?(ra.ok?2:0):1, pc=rc?(rc.ok?2:0):1; return pa-pc||Math.random()-.5; }).slice(0,10);
     iniciarTreino(ks,'livre','Treino: '+nomeUn(id).nome,location.hash||'#estatisticas'); return; }
@@ -2338,7 +2357,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-ftr]'); if(!b) return;
   const info=aulaInfo((location.hash.split('/')[1]||'')); if(!info) return;
   const sec=b.dataset.sec, m=b.dataset.ftr, ks=qsDaSec(info.a.id,sec);
-  const sel=m==='todas'?null:new Set(ks.filter(k=>{ const r=resp(k); return m==='nao'?!r:(r&&!r.ok); }));
+  const sel=m==='todas'?null:new Set(ks.filter(k=>{ if(ignorada(k)) return false; const r=resp(k); return m==='nao'?!r:(r&&!r.ok); }));
   filtroTreino[info.a.id+'|'+sec]=m==='todas'?{m:'todas'}:{m,ks:sel};
   desenhar(true);
 });
@@ -2397,7 +2416,7 @@ const SIM_F=[{id:'mats',rot:'Matérias',um:'Matéria',todas:'Todas'},{id:'aps',r
 function simSit(k,sit){ const r=resp(k);
   return sit==='nao'?!r:sit==='erradas'?!!r&&!r.ok:sit==='chute'?!!r&&r.ok&&r.ch:sit==='feitas'?!!r:sit==='salvas'?ehSalva(k):true; }
 // a questão passa em todos os filtros (menos o 'sem', para contar as opções de um filtro aberto)
-function simPassa(k,c,sem){ const x=SIM_INFO[k];
+function simPassa(k,c,sem){ if(ignorada(k)) return false; const x=SIM_INFO[k];
   for(const f of ['mats','aps','aulas','bancas','anos']) if(f!==sem&&c[f].length&&!c[f].includes(x[SIM_CAMPO[f]])) return false;
   return sem==='sit'||simSit(k,c.sit); }
 function simCandidatas(c){ return Object.keys(SIM_INFO).filter(k=>simPassa(k,c)); }
@@ -2512,7 +2531,7 @@ function simMontarHtml(){
     '<div class="kpi"><p class="rot">Simulados feitos</p><div class="v">'+sims.length+'</div><div class="rod"><span>'+(sims.length?'último '+quandoFoi(sims[0].fim):'nenhum ainda')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Acerto médio</p><div class="v">'+(medio==null?'—':medio+'%')+'</div><div class="rod"><span>'+(ult5.length?'nos últimos '+ult5.length:'aparece depois do primeiro')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Melhor resultado</p><div class="v">'+(melhor?melhor.r.pc+'%':'—')+'</div><div class="rod"><span>'+(melhor?melhor.r.n+' questões, '+quandoFoi(melhor.x.fim):'com 10 questões ou mais')+'</span></div></div>'+
-    '<div class="kpi"><p class="rot">Questões disponíveis</p><div class="v">'+fmt(Object.keys(SIM_INFO).length)+'</div><div class="rod"><span>'+fmt(noSim)+' respondidas em simulados</span></div></div></section>';
+    '<div class="kpi"><p class="rot">Questões disponíveis</p><div class="v">'+fmt(Object.keys(SIM_INFO).filter(k=>!ignorada(k)).length)+'</div><div class="rod"><span>'+fmt(noSim)+' respondidas em simulados</span></div></div></section>';
   // barra de filtros: cada filtro abre uma lista com busca (escala para centenas de matérias e aulas)
   const seta='<svg class="i s" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>';
   let fil='';
