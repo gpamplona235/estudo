@@ -654,6 +654,79 @@ a.gb:hover{background:var(--panel3)}
 .desemp small{display:block;color:var(--tx3)}
 .desemp .pc{font-size:22px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 
+/* ---------- Videoaulas (05/12): biblioteca, curso e player com anotações ---------- */
+.so-leitor{position:absolute;left:-9999px}
+.lk{border:0;background:none;padding:0;color:var(--acc);font:inherit;cursor:pointer;white-space:nowrap}
+.lk:hover{text-decoration:underline}
+.lk.bad{color:var(--bad);font-weight:600}
+.btn.off{opacity:.45;pointer-events:none}
+.v-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin-bottom:16px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;background:var(--panel)}
+.v-aviso>span{flex:1 1 320px;color:var(--tx2);line-height:1.5}
+.v-pastas{position:relative}
+.v-pastas .menu{top:40px;min-width:240px}
+.v-pastas .menu .lin{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 10px;font-size:var(--t1)}
+.v-pastas .menu .lin b{font-size:var(--t2);color:var(--tx)}
+.v-pastas .menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.v-pastas .btn .num{margin-left:2px}
+.v-tab td{white-space:nowrap}
+.v-tab td.t{white-space:normal;min-width:260px;line-height:1.45}
+.v-n{display:inline-block;min-width:30px;color:var(--tx3);font-size:var(--t1)}
+.v-prog{display:inline-flex;align-items:center;gap:8px}
+.v-prog .barra{width:84px}
+.v-mats{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:var(--t1)}
+.v-aulas tr.g .v-mats{flex-wrap:nowrap}
+.v-aulas tr.g td{background:var(--panel2);font-weight:600}
+.v-aulas tr.g td.t{padding-left:8px}
+.v-aulas tr.a{cursor:pointer}
+.v-aulas tr.a td.t{padding-left:46px}
+.v-aulas tr.a:hover td{background:var(--panel2)}
+.v-aulas tr.a.prox td{background:var(--accs)}
+.v-aulas tr.a .chip{margin-left:6px;height:20px;font-size:11px}
+.vid-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.vid-tela{position:relative;width:min(100%,calc((100vh - 240px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#000;border-radius:12px;overflow:hidden}
+.vid-tela:fullscreen{width:100%;border-radius:0}
+.vid-tela video{display:block;width:100%;height:100%;background:#000}
+.vid-sobre{position:absolute;left:16px;right:16px;bottom:70px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:10px;background:rgba(10,12,18,.88);color:#fff;line-height:1.45}
+.vid-sobre>span{flex:1 1 260px}
+.vid-sobre[hidden]{display:none}
+.vid-info{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin-top:14px}
+.vid-tit{flex:1 1 360px;min-width:0}
+.vid-tit h1{font-size:var(--t5);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.vid-tit p{margin-top:4px}
+.vid-tit p a{color:var(--tx2)}
+.vid-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vid-acoes .sel{background:var(--panel2)}
+.vid-acoes .v-visto[aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--oks)}
+.vid-esq .atalhos{margin-top:12px}
+.vid-lado{position:sticky;top:76px;display:flex;flex-direction:column;height:calc(100vh - 112px);overflow:hidden}
+.vid-abas{padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.vid-abas .aba .num{margin-left:6px;color:var(--tx3);font-weight:500}
+.vid-painel{flex:1;min-height:0;overflow:auto;padding:12px}
+.vid-painel[hidden]{display:none}
+.vn-novo{display:grid;gap:6px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.vn-novo label{font-size:var(--t1);font-weight:500;color:var(--tx3)}
+.vn-novo textarea,.vn textarea{width:100%;min-height:72px;resize:vertical;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);font:inherit;line-height:1.5}
+.vn-novo textarea:focus,.vn textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.vn-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:var(--t1)}
+.vn-lista,.vc-lista{list-style:none;margin:0;padding:0}
+.vn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.vn:last-child{border-bottom:0}
+.vn-min{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:0;border-radius:6px;background:var(--accs);color:var(--acc);font:inherit;font-size:var(--t1);font-weight:600;cursor:pointer;white-space:nowrap}
+.vn-txt{line-height:1.55;overflow-wrap:anywhere}
+.vn-ac{grid-column:2;display:flex;gap:14px;font-size:var(--t1);opacity:0;transition:opacity .12s}
+.vn:hover .vn-ac,.vn:focus-within .vn-ac{opacity:1}
+@media (hover:none){ .vn-ac{opacity:1} }
+.vn-vazio{padding:14px 4px;line-height:1.55}
+.vc{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px;border-radius:8px;color:var(--tx2);text-decoration:none}
+.vc:hover{background:var(--panel2);color:var(--tx)}
+.vc.atual{background:var(--accs);color:var(--tx)}
+.vc-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);font-size:11px;color:var(--tx3)}
+.vc.visto .vc-n{background:var(--oks);border-color:transparent;color:var(--ok);font-weight:700}
+.vc-t{line-height:1.4;min-width:0}
+.vc-t .barra{height:4px;margin-top:6px}
+.vc-d{padding-top:3px;font-size:var(--t1);color:var(--tx3)}
+@media (max-width:1180px){ .vid-grid{grid-template-columns:minmax(0,1fr)} .vid-lado{position:static;height:auto;max-height:none} .vid-tela{width:100%} }
+
 </style>
 </head>
 <body>
@@ -676,7 +749,7 @@ a.gb:hover{background:var(--panel3)}
     <symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11.5l1.5 1.5 3-3M8.5 16.5h7"/></symbol>
-    <symbol id="i-ign" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.7 4.3 9.6 6.4a1.6 1.6 0 0 1 0 1.2 13 13 0 0 1-2.4 3.4M6.6 6.6A13.4 13.4 0 0 0 2.4 11.4a1.6 1.6 0 0 0 0 1.2C3.3 14.7 7 19 12 19a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2"/></symbol>
+    <symbol id="i-ign" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.7 4.3 9.6 6.4a1.6 1.6 0 0 1 0 1.2 13 13 0 0 1-2.4 3.4M6.6 6.6A13.4 13.4 0 0 0 2.4 11.4a1.6 1.6 0 0 0 0 1.2C3.3 14.7 7 19 12 19a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path class="f" d="M10.2 9.4v5.2l4.5-2.6z"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2"/></symbol>
   </defs>
 </svg>
 
@@ -693,6 +766,7 @@ a.gb:hover{background:var(--panel3)}
       <a class="nv" href="#hoje" data-v="hoje" title="Hoje"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="lab">Hoje</span></a>
       <a class="nv" href="#plano" data-v="plano" title="Plano da semana"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="lab">Plano da semana</span></a>
       <a class="nv" href="#apostilas" data-v="apostilas" title="Apostilas"><svg class="i" aria-hidden="true"><use href="#i-livro"/></svg><span class="lab">Apostilas</span></a>
+      <a class="nv" href="#videoaulas" data-v="videoaulas" title="Videoaulas"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg><span class="lab">Videoaulas</span></a>
       <a class="nv" href="#mapa" data-v="mapa" title="Mapa de domínio"><svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg><span class="lab">Mapa de domínio</span></a>
       <p class="grupo">Praticar</p>
       <a class="nv" href="#revisao" data-v="revisao" title="Revisão"><svg class="i" aria-hidden="true"><use href="#i-rev"/></svg><span class="lab">Revisão</span><span class="cnt al" data-cont="rev" hidden></span></a>
@@ -2195,13 +2269,14 @@ function atualizarContadores(){
   const pt=$('#pil-tempo .num'); if(pt) pt.textContent=fmin(minutos(hoje()));
 }
 
-/* ---------- tempo de estudo: conta só com a aba visível, numa tela de estudo e com uso nos últimos 2 minutos ---------- */
+/* ---------- tempo de estudo: conta só com a aba visível, numa tela de estudo e com uso nos últimos 2 minutos
+   (05/12: videoaula tocando também conta, no balde 'vid'; o vídeo tocando vale como uso) ---------- */
 let ultimoUso=Date.now(), acumulado=0, acumB={};
-function baldeAgora(){ const p=partesHash(); if(p[0]==='aula') return aulaInfo(p[1])?p[1]:'sem'; if(p[0]==='revisao') return 'rev'; if(p[0]==='treino'&&sessao){ if(sessao.modo==='rev') return 'rev'; const q=Q(sessao.ks[sessao.i]); return q?q.au:'sem'; } return 'sem'; }
+function baldeAgora(){ const p=partesHash(); if(p[0]==='videoaulas') return 'vid'; if(p[0]==='aula') return aulaInfo(p[1])?p[1]:'sem'; if(p[0]==='revisao') return 'rev'; if(p[0]==='treino'&&sessao){ if(sessao.modo==='rev') return 'rev'; const q=Q(sessao.ks[sessao.i]); return q?q.au:'sem'; } return 'sem'; }
 ['mousemove','keydown','scroll','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{ ultimoUso=Date.now(); },{passive:true}));
 setInterval(()=>{
   if(document.hidden||Date.now()-ultimoUso>120000) return;
-  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)) return;
+  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)&&!(v==='videoaulas'&&vTocando())) return; // vídeo tocando conta (05/12)
   acumulado+=20; const bb=baldeAgora(); acumB[bb]=(acumB[bb]||0)+20;
   if(acumulado>=60){ est.tempo=est.tempo||{}; const h=hoje(); est.tempo[h]=(est.tempo[h]||0)+acumulado; acumulado=0; const dias=Object.keys(est.tempo).sort(); while(dias.length>400) delete est.tempo[dias.shift()];
     est.tempoA=est.tempoA||{}; const ta=est.tempoA[h]=est.tempoA[h]||{}; Object.entries(acumB).forEach(([k,v])=>{ ta[k]=(ta[k]||0)+v; }); acumB={}; const da=Object.keys(est.tempoA).sort(); while(da.length>400) delete est.tempoA[da.shift()]; salvar(); }
@@ -2215,6 +2290,7 @@ function trilha(tela,partes){
   let t='<a href="#hoje">Caderno</a><span aria-hidden="true">›</span>';
   if(tela==='aula'){ const inf=aulaInfo(partes[1]); if(inf) t+='<a href="#apostilas">'+esc(MAT(inf.ap.m).n)+'</a><span aria-hidden="true">›</span><a href="#apostila/'+inf.ap.id+'">'+esc(inf.ap.n)+'</a><span aria-hidden="true">›</span><b>Aula '+inf.a.n+': '+esc(inf.a.t)+'</b>'; }
   else if(tela==='apostila'){ const ap=AP(partes[1]); if(ap) t+='<a href="#apostilas">'+esc(MAT(ap.m).n)+'</a><span aria-hidden="true">›</span><span>'+esc(ap.g)+'</span><span aria-hidden="true">›</span><b>'+esc(ap.n)+'</b>'; }
+  else if(TELAS[tela].trilha) t+=TELAS[tela].trilha(partes.slice(1)); // videoaulas (05/12)
   else t+='<b>'+esc(TELAS[tela].t)+'</b>';
   $('#trilha').innerHTML=t;
 }
@@ -2231,6 +2307,7 @@ function desenhar(manterRolagem){
   atualizarContadores();
   if(manterRolagem) window.scrollTo(0,y);
   if(tela==='aula') depoisDaAula(partes);
+  if(TELAS[tela].depois) TELAS[tela].depois(partes.slice(1)); // videoaulas (05/12): abre o vídeo depois de desenhar
   if(tela==='hoje'||tela==='mapa'||tela==='erros'){ const s=$('#lim'); if(s) s.onchange=()=>{ est.lim=+s.value; salvar(); desenhar(true); }; }
   const hm=$('#hoje-min'); if(hm) hm.onchange=()=>{ const v=+hm.value; est.guia=est.guia||{}; est.guia.hoje={d:hoje(),min:v}; anotaGuia(est.guia,'tempo',null); refazerPlano(); menuPl=null; desenhar(true); toast(v?'Plano refeito para '+fmin(v)+' hoje.':'Hoje sem estudo.'); };
   $$('[data-diasel]').forEach(sl=>{ sl.onchange=()=>{ const w=+sl.dataset.diasel, v=+sl.value, base=est.metaT||120; est.guia=est.guia||{}; const g=est.guia; g.dias=g.dias||[base,base,base,base,base,base,base]; g.dias[w]=v; if(w===new Date().getDay()&&!(g.hoje&&g.hoje.d===hoje())) refazerPlano(); else salvar(); desenhar(true); }; });
@@ -2718,6 +2795,452 @@ document.addEventListener('keydown',e=>{
 });
 // quem abriu direto em #simulados (o app desenhou antes desta tela existir)
 if(partesHash()[0]==='simulados') desenhar();
+
+/* =========================================================
+   VIDEOAULAS (05/12). Biblioteca das videoaulas do HD externo, com progresso e anotações por minuto.
+   - Os vídeos tocam direto do HD: a pasta escolhida (File System Access API, Chrome e Edge) fica guardada no
+     IndexedDB 'caderno2-videos'; a cada visita o navegador pede licença de novo com um clique ("Liberar a pasta").
+     Nada de vídeo sobe para a nuvem. Navegador sem essa API: <input webkitdirectory>, escolhido a cada visita.
+   - Catálogo (só neste computador, no IndexedDB): cursos › aulas › vídeos, relido a cada visita.
+     Padrão das pastas baixadas do Estratégia: <curso>/mapa.txt (títulos de cada vídeo), Vídeo/Aula AA_NN_Vídeo_aula.mp4,
+     PDF/Aula AA_NN_Slide.pdf (material do vídeo) e PDF/Aula AA_Apostila.pdf (material da aula).
+     Sem mapa.txt: pastas com nome de módulo (Aula, Módulo, número…) viram aulas; a pasta acima delas é o curso.
+   - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms]}, vnotas {id:{c,a,ti,n:[{s,h,t}]}},
+     vcfg {vel}. O id do vídeo é um hash de "<pasta do curso>|<caminho dentro dela>": não muda se a pasta escolhida mudar.
+   - Tempo de vídeo tocando conta no tempo de estudo do dia (balde 'vid' do tempoA).
+   ========================================================= */
+const VEXT=/\.(mp4|m4v|webm|mkv|mov|ogv)$/i, VPASTA=/^(v[ií]deos?|v[ií]deo ?aulas?|video_files|pdfs?|materia(l|is))$/i;
+const VMOD=/^(\d|aula|m[oó]d|cap[ií]t|semana|parte|unidade|se[cç][aã]o|bloco|li[cç][aã]o|t[oó]pico|module|lesson|section|part|week|chapter)/i;
+const VAPI=typeof window.showDirectoryPicker==='function', VCEL=!VAPI&&matchMedia('(pointer:coarse)').matches;
+let vPastas=[], vCat={cursos:[]}, vPerm={}, vSoltos={}, vLendo=null, vPronto=false, vDurAndando=false, vDurFalhou=new Set();
+let vIdx={}, vCur={}, vAtual=null;
+let vFiltro='', vFiltroC='', vSit='todos', vNotasF='', vMenuP=false, vAbertas={};
+let vFechadas; try{ vFechadas=new Set(JSON.parse(localStorage.getItem('c2-vfechadas'))||[]); }catch(e){ vFechadas=new Set(); }
+
+/* ---------- IndexedDB ---------- */
+let vDb=null;
+function vIdb(){ if(vDb) return Promise.resolve(vDb); return new Promise((ok,erro)=>{ const r=indexedDB.open('caderno2-videos',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>{ vDb=r.result; ok(vDb); }; r.onerror=()=>erro(r.error); }); }
+function vGet(k){ return vIdb().then(db=>new Promise((ok,erro)=>{ const r=db.transaction('kv').objectStore('kv').get(k); r.onsuccess=()=>ok(r.result); r.onerror=()=>erro(r.error); })); }
+function vPut(k,v){ return vIdb().then(db=>new Promise((ok,erro)=>{ const t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=()=>ok(); t.onerror=()=>erro(t.error); })); }
+const vSalvarPastas=()=>vPut('pastas',vPastas.map(p=>({id:p.id,nome:p.nome,h:p.h||null}))).catch(e=>console.error(e));
+let vTCat=null; const vGuardarCat=()=>{ clearTimeout(vTCat); vTCat=setTimeout(()=>vPut('catalogo',vCat).catch(e=>console.error(e)),1500); };
+
+/* ---------- ajudantes ---------- */
+function vHash(s){ let h1=0xdeadbeef, h2=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+const vCmp=(a,b)=>String(a).localeCompare(String(b),'pt',{numeric:true,sensitivity:'base'});
+function vHms(s){ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+p2(m):m)+':'+p2(s%60); }
+const vMin=s=>fmin(Math.round((s||0)/60));
+const vProg=id=>(est.vprog||{})[id];
+const vVisto=v=>{ const p=vProg(v.id); return !!(p&&p[2]); };
+const vPos=v=>{ const p=vProg(v.id); return p?p[0]:0; };
+function vDur(v){ const p=vProg(v.id); return v.dur>0?v.dur:(p&&p[1])||0; }
+const vNotasDe=id=>(((est.vnotas||{})[id]||{}).n)||[];
+const vidsDe=c=>c.aulas.reduce((l,a)=>l.concat(a.vids),[]);
+const vPastaDe=c=>vPastas.find(p=>p.id===c.pasta);
+const vVel=()=>(est.vcfg&&est.vcfg.vel)||1;
+const vNoPlayer=()=>{ const p=partesHash(); return p[0]==='videoaulas'&&p[1]==='v'; };
+const vTocando=()=>!!(vAtual&&vAtual.el&&!vAtual.el.paused&&vNoPlayer());
+function vSoma(vids){ const s={n:0,vis:0,and:0,dur:0,ass:0,semDur:0,ult:0,notas:0,comNota:0};
+  vids.forEach(v=>{ s.n++; const d=vDur(v), p=vProg(v.id); if(d) s.dur+=d; else s.semDur++;
+    if(p&&p[2]){ s.vis++; s.ass+=d||p[0]; } else if(p&&p[0]>5){ s.and++; s.ass+=d?Math.min(p[0],d):p[0]; }
+    if(p&&p[3]>s.ult) s.ult=p[3]; const k=vNotasDe(v.id).length; if(k){ s.notas+=k; s.comNota++; } });
+  return s; }
+const vPc=s=>s.n?Math.round(s.vis/s.n*100):0;
+// quanto falta, no tempo real (com a velocidade escolhida)
+const vFalta=s=>Math.max(0,s.dur-s.ass);
+function vContinuarDe(vids){ let ult=-1, ut=0; vids.forEach((v,i)=>{ const p=vProg(v.id); if(p&&p[3]>ut){ ut=p[3]; ult=i; } });
+  if(ult>=0){ if(!vVisto(vids[ult])) return vids[ult]; const prox=vids.slice(ult+1).find(v=>!vVisto(v)); if(prox) return prox; }
+  return vids.find(v=>!vVisto(v))||null; }
+function vContinuarGeral(){ let melhor=null, t=0; Object.values(vIdx).forEach(x=>{ const p=vProg(x.v.id); if(p&&p[3]>t){ t=p[3]; melhor=x; } }); return melhor?vContinuarDe(vidsDe(melhor.c)):null; }
+function vMatOrd(t){ const s=semAc(t); return s.startsWith('apostila')?(s.includes('grif')?1:s.includes('simpl')?2:0):s.startsWith('slide')?3:s.startsWith('resumo')?4:s.startsWith('mapa')?5:9; }
+function vRotulo(v){ const x=vIdx[v.id]; return x?x.c.nome+' · '+x.a.rot+' · vídeo '+(x.i+1):''; }
+const vCorta=(t,n)=>t.length>n?t.slice(0,n-1).trim()+'…':t;
+// o cargo ("INSS (Analista do Seguro Social)") só aparece quando não repete o começo do nome do grupo
+const vCargo=c=>c.cargo&&!semAc(c.grupo).startsWith(semAc(c.cargo.split(/[\s(]/)[0]))?c.cargo:'';
+
+/* ---------- ler a pasta e montar o catálogo ---------- */
+async function vListar(dh,cam,out,st){
+  for await(const [nome,h] of dh.entries()){
+    if(h.kind==='directory'){ if(cam.length<10&&!/^(\$|\.)|^System Volume Information$/i.test(nome)) await vListar(h,cam.concat(nome),out,st); }
+    else if(VEXT.test(nome)||/\.pdf$/i.test(nome)||/^mapa\.txt$/i.test(nome)){ out.push({cam:cam.concat(nome),f:()=>h.getFile()}); if(++st.n%100===0){ const el=$('#v-lendo'); if(el) el.textContent='Lendo a pasta '+st.nome+'… '+fmt(st.n)+' arquivos'; } }
+  }
+}
+async function vTexto(f){ const b=await (await f()).arrayBuffer(); let t=new TextDecoder('utf-8').decode(b); if(t.includes('\uFFFD')) t=new TextDecoder('windows-1252').decode(b); return t.replace(/^\uFEFF/,''); }
+function vLerMapa(txt){ const r={curso:'',aulas:{}}; let a=null;
+  txt.split(/\r?\n/).forEach(l=>{ let m;
+    if((m=l.match(/^\s*Curso:\s*(.+?)\s*$/i))) r.curso=m[1];
+    else if((m=l.match(/^\s*Aula:\s*(.+?)\s*>\s*(.+?)\s*$/i))){ const n=(m[1].match(/\d+/)||[''])[0]; a=r.aulas[+n]={rot:m[2],v:{}}; }
+    else if(a&&(m=l.match(/^\s*(\d+)\s*>\s*(.+?)\s*$/))) a.v[+m[1]]=m[2]; });
+  return r; }
+function vTitulo(nome){ return nome.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/^\s*\d+\s*[-.)]\s*/,'').replace(/\s+/g,' ').trim()||nome; }
+function vTopo(A){ const vis=[]; A.vids.forEach(v=>{ const h=v.t.split(/:| - | – /)[0].replace(/\(.*?\)/g,'').replace(/\bparte\s*\d+\b/i,'').replace(/^quest[õo]es\b.*/i,'').trim();
+  if(h&&!vis.some(x=>semAc(x)===semAc(h))) vis.push(h); }); return vis.length>3?vis.slice(0,3).join(' · ')+' e mais '+(vis.length-3):vis.join(' · '); }
+/* curso e aula de um arquivo: o curso é a pasta do mapa.txt; sem mapa, as pastas do fim com nome de módulo viram a aula
+   e a pasta antes delas é o curso. Pastas "Vídeo", "PDF", "video_files" não contam. */
+function vLugar(cam,mapas,raiz){ const J=c=>c.join('/');
+  for(let i=cam.length-1;i>=0;i--) if(mapas.has(J(cam.slice(0,i)))) return {curso:cam.slice(0,i),aula:null};
+  const dirs=[]; cam.slice(0,-1).forEach((d,i)=>{ if(!VPASTA.test(d)) dirs.push(i); });
+  let j=dirs.length; while(j>0&&VMOD.test(cam[dirs[j-1]])) j--;
+  const mods=dirs.slice(j).map(i=>cam[i]);
+  if(j===0&&!mods.length) return {curso:[],aula:'Vídeos'};
+  if(j===0) return {curso:[],aula:mods.join(' › ')};
+  return {curso:cam.slice(0,dirs[j-1]+1),aula:mods.length?mods.join(' › '):'Vídeos'}; }
+async function vMontar(p,ents){
+  const J=c=>c.join('/'), mapas=new Map(), grupos=new Map();
+  ents.forEach(e=>{ if(/^mapa\.txt$/i.test(e.cam[e.cam.length-1])) mapas.set(J(e.cam.slice(0,-1)),e); });
+  ents.forEach(e=>{ if(/^mapa\.txt$/i.test(e.cam[e.cam.length-1])) return; const L=vLugar(e.cam,mapas,p.nome), k=J(L.curso);
+    if(!grupos.has(k)) grupos.set(k,{cam:L.curso,vids:[],pdfs:[]}); grupos.get(k)[VEXT.test(e.cam[e.cam.length-1])?'vids':'pdfs'].push({rel:e.cam.slice(L.curso.length),aula:L.aula}); });
+  const cursos=[];
+  for(const [k,g] of grupos){
+    if(!g.vids.length) continue;
+    const me=mapas.get(k); let mapa=null; if(me){ try{ mapa=vLerMapa(await vTexto(me.f)); }catch(e){} }
+    const pasta=(g.cam.length?g.cam[g.cam.length-1]:p.nome).replace(/-\d{8}T\d{6}Z-\d{3}$/,'');
+    const base=(mapa&&mapa.curso)||pasta, mm=base.match(/^(.+?\))\s+(\S.*)$/);
+    const c={id:vHash('c|'+pasta),k:pasta,nome:mm?mm[2]:base,cargo:mm?mm[1]:'',pasta:p.id,cam:g.cam,aulas:[],mats:[]};
+    const aulas=new Map(), aula=(ch,rot,ord)=>{ if(!aulas.has(ch)) aulas.set(ch,{k:ch,rot,ord,vids:[],mats:[]}); return aulas.get(ch); };
+    g.vids.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)_(\d+)/i); let A,n=0,t='';
+      if(m){ const na=+m[1], ma=mapa&&mapa.aulas[na]; n=+m[2]; A=aula('a'+na,ma?ma.rot:'Aula '+p2(na),p2(na)); t=ma&&ma.v[n]; }
+      else A=aula('d'+(au||''),au||'Vídeos',au||'');
+      A.vids.push({id:vHash(pasta+'|'+arq),n,t:t||vTitulo(nome),arq,dur:0,mats:[]}); });
+    g.pdfs.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)(?:_(\d+))?_(.+)\.pdf$/i);
+      const tipo=t=>{ t=t.replace(/_/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); return t.charAt(0).toUpperCase()+t.slice(1); };
+      if(m&&aulas.has('a'+(+m[1]))){ const A=aulas.get('a'+(+m[1])), it={t:tipo(m[3]),arq};
+        if(m[2]){ const v=A.vids.find(x=>x.n===+m[2]); if(v) v.mats.push(it); else A.mats.push({t:it.t+' do vídeo '+(+m[2]),arq}); } else A.mats.push(it); }
+      else { const A=aulas.get('d'+(au||'')); (A?A.mats:c.mats).push({t:vTitulo(nome),arq}); } });
+    c.aulas=[...aulas.values()].sort((a,b)=>vCmp(a.ord,b.ord));
+    c.aulas.forEach(A=>{ A.vids.sort((a,b)=>(a.n||0)-(b.n||0)||vCmp(a.arq,b.arq)); A.vids.forEach((v,i)=>{ if(!v.n) v.n=i+1; v.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)); });
+      A.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)||vCmp(a.t,b.t)); A.topo=vTopo(A); });
+    cursos.push(c); }
+  // grupo (concurso): a primeira pasta depois do caminho comum a todos os cursos desta pasta
+  let P=cursos.length?cursos[0].cam.slice():[];
+  cursos.forEach(c=>{ let i=0; while(i<P.length&&i<c.cam.length&&P[i]===c.cam[i]) i++; P=P.slice(0,i); });
+  cursos.forEach(c=>{ c.grupo=c.cam.length>P.length+1?c.cam[P.length]:(c.cam.length>=2?c.cam[c.cam.length-2]:p.nome); });
+  return cursos; }
+function vIndexar(){ vIdx={}; vCur={}; vCat.cursos.sort((a,b)=>vCmp(a.grupo,b.grupo)||vCmp(a.nome,b.nome));
+  vCat.cursos.forEach(c=>{ vCur[c.id]=c; c.aulas.forEach((a,ai)=>a.vids.forEach((v,i)=>{ vIdx[v.id]={c,a,v,ai,i}; })); }); }
+async function vLerPasta(p){
+  const novo=!vCat.cursos.some(c=>c.pasta===p.id);
+  vLendo={nome:p.nome,n:0,id:p.id}; if(novo) vRedesenhar();
+  const ents=[];
+  try{
+    if(vSoltos[p.id]) vSoltos[p.id].forEach((f,cam)=>ents.push({cam:cam.split('/'),f:()=>Promise.resolve(f)}));
+    else await vListar(p.h,[],ents,vLendo);
+    const cursos=await vMontar(p,ents), durs={};
+    vCat.cursos.forEach(c=>c.aulas.forEach(a=>a.vids.forEach(v=>{ if(v.dur>0) durs[v.id]=v.dur; })));
+    cursos.forEach(c=>c.aulas.forEach(a=>a.vids.forEach(v=>{ if(durs[v.id]) v.dur=durs[v.id]; })));
+    vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id).concat(cursos); vIndexar(); p.off=false;
+    await vPut('catalogo',vCat);
+    if(novo) toast(cursos.length?'Pronto: '+cursos.length+(cursos.length===1?' curso':' cursos')+' e '+fmt(cursos.reduce((s,c)=>s+vidsDe(c).length,0))+' vídeos.':'Não achei vídeos nessa pasta.');
+  }catch(e){ console.error(e); p.off=true; if(novo||e.name!=='NotFoundError') toast('Não consegui ler a pasta '+p.nome+'. O HD está ligado?'); }
+  vLendo=null; vRedesenhar(); vDuracoes(); }
+// duração de cada vídeo: lida em segundo plano, um por vez, só os metadados
+async function vDuracoes(){
+  if(vDurAndando) return; vDurAndando=true; const el=document.createElement('video'); el.preload='metadata'; el.muted=true; let n=0;
+  try{ for(const c of vCat.cursos){ if(vPerm[c.pasta]!=='granted') continue;
+    for(const a of c.aulas) for(const v of a.vids){ if(v.dur>0||vDurFalhou.has(v.id)) continue; const pr=vProg(v.id); if(pr&&pr[1]){ v.dur=pr[1]; continue; }
+      try{ const f=await vArquivo(c,v.arq), u=URL.createObjectURL(f);
+        v.dur=await new Promise(ok=>{ const fim=x=>{ clearTimeout(t); el.onloadedmetadata=el.onerror=null; ok(x); }, t=setTimeout(()=>fim(0),20000);
+          el.onloadedmetadata=()=>fim(isFinite(el.duration)?Math.round(el.duration):0); el.onerror=()=>fim(0); el.src=u; });
+        URL.revokeObjectURL(u); }catch(e){ v.dur=0; }
+      if(!v.dur) vDurFalhou.add(v.id); // não deu para ler: tenta de novo na próxima visita ou quando o vídeo abrir
+      if(++n%25===0){ vGuardarCat(); vRedesenhar(); } } } }
+  finally{ el.removeAttribute('src'); vDurAndando=false; if(n){ vGuardarCat(); vRedesenhar(); } }
+  // a lista pode ter sido relida no meio (outra pasta): o que ainda está sem duração entra numa nova volta
+  if(n&&vCat.cursos.some(c=>vPerm[c.pasta]==='granted'&&c.aulas.some(a=>a.vids.some(v=>!(v.dur>0)&&!vDurFalhou.has(v.id))))) setTimeout(vDuracoes,500); }
+async function vArquivo(c,rel){ const p=vPastaDe(c); if(!p) throw new Error('sem pasta'); const partes=c.cam.concat(rel.split('/'));
+  if(vSoltos[p.id]){ const f=vSoltos[p.id].get(partes.join('/')); if(!f) throw new Error('não achei'); return f; }
+  if(!p.h) throw new Error('sem pasta'); let d=p.h; for(let i=0;i<partes.length-1;i++) d=await d.getDirectoryHandle(partes[i]);
+  return (await d.getFileHandle(partes[partes.length-1])).getFile(); }
+async function vChecarPerm(){ for(const p of vPastas){ if(vSoltos[p.id]){ vPerm[p.id]='granted'; continue; } if(!p.h){ vPerm[p.id]='prompt'; continue; }
+  try{ vPerm[p.id]=await p.h.queryPermission({mode:'read'}); }catch(e){ vPerm[p.id]='prompt'; } } }
+async function vLiberar(p){ if(!p.h) return false; try{ vPerm[p.id]=await p.h.requestPermission({mode:'read'}); }catch(e){ vPerm[p.id]='prompt'; } return vPerm[p.id]==='granted'; }
+async function vEscolher(){
+  if(!VAPI){ const i=$('#v-input'); if(i) i.click(); else location.hash='#videoaulas'; return; }
+  let h; try{ h=await window.showDirectoryPicker({id:'videoaulas',mode:'read'}); }catch(e){ return; }
+  let p=null; for(const x of vPastas){ try{ if(x.h&&await x.h.isSameEntry(h)){ p=x; break; } }catch(e){} }
+  if(!p){ p={id:'p'+Date.now().toString(36),nome:h.name,h}; vPastas.push(p); await vSalvarPastas(); }
+  vPerm[p.id]='granted'; vMenuP=false; await vLerPasta(p); }
+function vEscolheuSoltos(files){
+  const fs=[...files].filter(f=>VEXT.test(f.name)||/\.pdf$/i.test(f.name)||/^mapa\.txt$/i.test(f.name)); if(!fs.length){ toast('Não achei vídeos nessa pasta.'); return; }
+  const raiz=(fs[0].webkitRelativePath||fs[0].name).split('/')[0], m=new Map();
+  fs.forEach(f=>m.set((f.webkitRelativePath||f.name).split('/').slice(1).join('/'),f));
+  let p=vPastas.find(x=>!x.h&&x.nome===raiz); if(!p){ p={id:'p'+Date.now().toString(36),nome:raiz,h:null}; vPastas.push(p); vSalvarPastas(); }
+  vSoltos[p.id]=m; vPerm[p.id]='granted'; vLerPasta(p); }
+// redesenha as páginas de lista (nunca o vídeo tocando, nem enquanto se digita num campo)
+function vRedesenhar(forcar){ const p=partesHash(); if(p[0]!=='videoaulas') return; if(!forcar&&p[1]==='v') return;
+  const a=document.activeElement; if(!forcar&&a&&a.matches&&a.matches('#vista input,#vista textarea,#vista select')) return; desenhar(true); }
+async function vIniciar(){
+  try{ vPastas=(await vGet('pastas'))||[]; vCat=(await vGet('catalogo'))||{cursos:[]}; }catch(e){ console.error(e); }
+  if(!vCat||!Array.isArray(vCat.cursos)) vCat={cursos:[]};
+  vIndexar(); await vChecarPerm(); vPronto=true; vRedesenhar(true);
+  for(const p of vPastas) if(vPerm[p.id]==='granted') await vLerPasta(p); }
+
+/* ---------- páginas ---------- */
+const vSel=(id,lista,val,rot)=>'<select class="sel" id="'+id+'" aria-label="'+rot+'">'+lista.map(([v,t])=>'<option value="'+v+'"'+(String(val)===String(v)?' selected':'')+'>'+t+'</option>').join('')+'</select>';
+function vSituacao(v){ const d=vDur(v), p=vProg(v.id);
+  if(p&&p[2]) return '<span class="pill ok">visto</span>';
+  if(p&&p[0]>5) return '<span class="v-prog" title="Parou em '+vHms(p[0])+'"><span class="barra"><i style="width:'+(d?Math.min(100,p[0]/d*100).toFixed(0):0)+'%"></i></span><span class="num mut">'+vHms(p[0])+'</span></span>';
+  return '<span class="mut">—</span>'; }
+// na linha, "Apostila grifada" vira "Grifada" (o leitor de tela ouve o nome inteiro)
+const vMatCurto=t=>{ const m=t.match(/^apostila\s+(\S.*)$/i); return m?m[1].charAt(0).toUpperCase()+m[1].slice(1):t; };
+function vMatsLinks(c,mats){ return mats.length?'<span class="v-mats">'+mats.map(m=>'<button class="lk" type="button" data-vacao="pdf" data-c="'+c.id+'" data-arq="'+esc(m.arq)+'"'+(vMatCurto(m.t)!==m.t?' aria-label="'+esc(m.t)+'"':'')+'>'+esc(vMatCurto(m.t))+'</button>').join('')+'</span>':'<span class="mut">—</span>'; }
+function vAvisos(){ let h='';
+  vPastas.forEach(p=>{
+    if(vLendo&&vLendo.id===p.id&&!vCat.cursos.some(c=>c.pasta===p.id)) h+='<div class="v-aviso"><span id="v-lendo">Lendo a pasta '+esc(p.nome)+'… '+fmt(vLendo.n)+' arquivos</span></div>';
+    else if(p.off) h+='<div class="v-aviso"><span>Não achei a pasta <b>'+esc(p.nome)+'</b>. O HD está ligado?</span><button class="btn btn-s sm" type="button" data-vacao="reler" data-p="'+p.id+'">Tentar de novo</button></div>';
+    else if(vPerm[p.id]!=='granted') h+=p.h?'<div class="v-aviso"><span>Para tocar os vídeos, o navegador precisa da sua licença para abrir a pasta <b>'+esc(p.nome)+'</b> de novo. Na janela que abrir, a opção de permitir em todas as visitas evita esta pergunta.</span><button class="btn btn-p sm" type="button" data-vacao="liberar" data-p="'+p.id+'">Liberar a pasta</button></div>'
+      :'<div class="v-aviso"><span>Neste navegador a pasta <b>'+esc(p.nome)+'</b> precisa ser escolhida a cada visita. No Chrome ou no Edge ela fica guardada.</span><button class="btn btn-p sm" type="button" data-vacao="escolher">Escolher a pasta</button></div>'; });
+  return h; }
+function vMenuPastas(){
+  if(!vPastas.length) return '';
+  const est_=p=>p.off?'HD desligado':vPerm[p.id]==='granted'?(vLendo&&vLendo.id===p.id?'lendo…':vCat.cursos.filter(c=>c.pasta===p.id).length+' cursos'):'esperando licença';
+  return '<div class="v-pastas"><button class="btn btn-s" type="button" data-vacao="menu-pastas" aria-expanded="'+vMenuP+'">Pastas</button>'+(vMenuP?'<div class="menu">'+
+    vPastas.map(p=>'<div class="lin"><b>'+esc(p.nome)+'</b><span class="mut">'+est_(p)+'</span></div><button type="button" data-vacao="reler" data-p="'+p.id+'">Ler de novo</button><button type="button" data-vacao="tirar" data-p="'+p.id+'">Tirar da lista</button>').join('<hr>')+
+    '<hr><button type="button" data-vacao="escolher">Adicionar outra pasta</button></div>':'')+'</div>'; }
+function vVazio(){
+  if(VCEL) return '<section class="card"><div class="vazio"><b>As videoaulas tocam no computador</b>Abra o Caderno no computador, no Chrome ou no Edge, com o HD ligado.'+(Object.keys(est.vnotas||{}).length?' <a href="#videoaulas/notas">Ver as anotações</a>':'')+'</div></section>';
+  return '<section class="card"><div class="vazio"><b>Nenhuma pasta de videoaulas ainda</b>Escolha a pasta do HD onde estão os cursos, por exemplo E:\\CONCURSO. Os vídeos continuam no HD; só o progresso e as anotações vão para a nuvem.'+
+    '<div style="margin-top:16px"><button class="btn btn-p" type="button" data-vacao="escolher">Escolher a pasta das videoaulas</button></div></div></section>'; }
+function vKpis(s,extra){
+  const vel=vVel(), hj=((est.tempoA||{})[hoje()]||{}).vid||0, f=vFalta(s), pc=vPc(s);
+  return '<section class="kpis'+(extra?'':' k4')+'" aria-label="Resumo">'+
+    '<div class="kpi"><p class="rot">Vídeos vistos</p><div class="v">'+fmt(s.vis)+'<small>de '+fmt(s.n)+(s.and?' · '+s.and+' pela metade':'')+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+pc+'%"></i></div><span class="num">'+pc+'%</span></div></div>'+
+    '<div class="kpi"><p class="rot">Tempo assistido</p><div class="v">'+vMin(s.ass)+'<small>de '+vMin(s.dur)+'</small></div><div class="rod"><span>'+(s.semDur?'falta ler a duração de '+fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos'):'contando só o que foi visto')+'</span></div></div>'+
+    '<div class="kpi"><p class="rot">Falta</p><div class="v">'+(s.dur?vMin(f/vel)+(vel!==1?'<small>em '+String(vel).replace('.',',')+'x</small>':''):'—')+'</div><div class="rod"><span>'+(!s.dur?'aparece quando a duração for lida':vel!==1?vMin(f)+' em velocidade normal':'em 1,5x: '+vMin(f/1.5))+'</span></div></div>'+
+    (extra?'<div class="kpi"><p class="rot">Vídeo hoje</p><div class="v">'+vMin(hj)+'</div><div class="rod"><span>entra no tempo de estudo do dia</span></div></div>':'')+
+    '<div class="kpi"><p class="rot">Anotações</p><div class="v">'+fmt(s.notas)+(s.comNota?'<small>em '+s.comNota+(s.comNota===1?' vídeo':' vídeos')+'</small>':'')+'</div><div class="rod">'+(s.notas?'<a href="#videoaulas/notas">Ver todas</a>':'<span>presas no minuto do vídeo</span>')+'</div></div></section>'; }
+function vBiblioteca(){
+  const todos=Object.values(vIdx).map(x=>x.v), s=vSoma(todos), cont=vContinuarGeral(), nc=vCat.cursos.length;
+  let h='<input type="file" id="v-input" webkitdirectory multiple hidden><div class="cab"><div><h1>Videoaulas</h1><p>'+(nc?nc+(nc===1?' curso':' cursos')+' · '+fmt(s.n)+' vídeos'+(s.dur?' · '+vMin(s.dur)+' de aula':'')+(vLendo?' · atualizando a lista…':''):'Os vídeos tocam direto do HD; aqui ficam o progresso e as anotações.')+'</p></div><div class="acoes">'+
+    (nc?'<input class="sel" id="v-filtro" type="search" placeholder="Buscar vídeo ou curso" aria-label="Buscar vídeo ou curso" value="'+esc(vFiltro)+'" style="width:240px">':'')+vMenuPastas()+
+    (cont?'<a class="btn btn-p" href="#videoaulas/v/'+cont.id+'" title="'+esc(vRotulo(cont)+': '+cont.t)+'">Continuar: '+esc(vCorta(cont.t,38))+'</a>':'')+'</div></div>';
+  h+=vAvisos();
+  if(!nc) return h+(vLendo?'':vVazio());
+  h+=vKpis(s,true);
+  if(vFiltro.trim()) return h+vBusca();
+  const and=todos.filter(v=>{ const p=vProg(v.id); return p&&!p[2]&&p[0]>5; }).sort((a,b)=>vProg(b.id)[3]-vProg(a.id)[3]).slice(0,5);
+  if(and.length) h+='<section class="card" style="margin-bottom:16px" aria-labelledby="h-vand"><div class="card-h"><h2 id="h-vand">Continuar assistindo</h2><span class="sub">'+and.length+(and.length===1?' vídeo pela metade':' vídeos pela metade')+'</span></div><div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Vídeo</th><th scope="col">Curso e aula</th><th scope="col">Onde parou</th><th scope="col">Última vez</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead><tbody>'+
+    and.map(v=>{ const x=vIdx[v.id], p=vProg(v.id), d=vDur(v); return '<tr tabindex="0" data-href="#videoaulas/v/'+v.id+'"><td class="t"><b style="font-weight:600">'+esc(v.t)+'</b></td><td class="tx2">'+esc(x.c.nome)+' · '+esc(x.a.rot)+'</td><td><span class="v-prog"><span class="barra"><i style="width:'+(d?Math.min(100,p[0]/d*100).toFixed(0):0)+'%"></i></span><span class="num mut">'+vHms(p[0])+(d?' de '+vHms(d):'')+'</span></span></td><td class="mut">'+quandoFoi(p[3])+'</td><td style="text-align:right"><a class="btn btn-s sm" href="#videoaulas/v/'+v.id+'">Continuar</a></td></tr>'; }).join('')+'</tbody></table></div></section>';
+  [...new Set(vCat.cursos.map(c=>c.grupo))].forEach(g=>{
+    const cs=vCat.cursos.filter(c=>c.grupo===g), sg=vSoma(cs.reduce((l,c)=>l.concat(vidsDe(c)),[])), kg=g, aberta=!vFechadas.has(kg);
+    h+='<section class="faixa" aria-label="'+esc(g)+'"><div class="faixa-h"><button class="seta" type="button" data-vtog="'+esc(kg)+'" aria-expanded="'+aberta+'" aria-label="Abrir ou recolher '+esc(g)+'">'+SETA+'</button>'+
+      '<h2>'+esc(g)+'</h2><span class="stats"><span><b class="num">'+cs.length+'</b> '+(cs.length===1?'curso':'cursos')+'</span><span><b class="num">'+fmt(sg.n)+'</b> vídeos</span><span>vistos <b class="num">'+vPc(sg)+'%</b></span>'+(sg.dur?'<span class="chip num">'+vMin(sg.dur)+'</span>':'')+'</span></div>';
+    if(aberta) h+='<div class="faixa-b tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Curso</th><th scope="col">Aulas</th><th scope="col">Vídeos vistos</th><th scope="col">Progresso</th><th scope="col">Duração</th><th scope="col">Falta</th><th scope="col">Anotações</th><th scope="col">Última vez</th></tr></thead><tbody>'+
+      cs.map(c=>{ const sc=vSoma(vidsDe(c)); return '<tr tabindex="0" data-href="#videoaulas/c/'+c.id+'"><td class="t"><a href="#videoaulas/c/'+c.id+'" style="color:var(--tx);font-weight:600">'+esc(c.nome)+'</a>'+(vCargo(c)?'<small class="mut" style="display:block">'+esc(vCargo(c))+'</small>':'')+'</td><td class="num">'+c.aulas.length+'</td><td class="num">'+sc.vis+' / '+sc.n+'</td><td style="min-width:140px">'+barraPc(vPc(sc))+'</td><td class="num">'+(sc.dur?vMin(sc.dur):'—')+'</td><td class="num">'+(sc.dur?vMin(vFalta(sc)):'—')+'</td><td class="num'+(sc.notas?'':' mut')+'">'+sc.notas+'</td><td class="mut">'+quandoFoi(sc.ult)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    h+='</section>'; });
+  return h; }
+function vBusca(){
+  const ws=semAc(vFiltro.trim()).split(/\s+/).filter(Boolean), res=[];
+  vCat.cursos.forEach(c=>c.aulas.forEach(a=>a.vids.forEach(v=>{ const t=semAc(v.t+' '+c.nome+' '+c.grupo+' '+a.rot+' '+a.topo); if(ws.every(w=>t.includes(w))) res.push(v); })));
+  const mx=150;
+  return '<section class="card"><div class="card-h"><h2>Busca</h2><span class="sub">'+fmt(res.length)+(res.length===1?' vídeo':' vídeos')+' com “'+esc(vFiltro.trim())+'”'+(res.length>mx?' · mostrando '+mx+'; escreva mais para afinar':'')+'</span></div>'+
+    (res.length?'<div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Vídeo</th><th scope="col">Curso e aula</th><th scope="col">Duração</th><th scope="col">Situação</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead><tbody>'+
+      res.slice(0,mx).map(v=>{ const x=vIdx[v.id], d=vDur(v); return '<tr tabindex="0" data-href="#videoaulas/v/'+v.id+'"><td class="t"><span class="v-n num">'+p2(v.n)+'</span>'+esc(v.t)+'</td><td class="tx2">'+esc(x.c.nome)+' · '+esc(x.a.rot)+'</td><td class="num">'+(d?vHms(d):'—')+'</td><td>'+vSituacao(v)+'</td><td style="text-align:right"><a class="btn btn-s sm" href="#videoaulas/v/'+v.id+'">'+(vVisto(v)?'Rever':vPos(v)>5?'Continuar':'Assistir')+'</a></td></tr>'; }).join('')+'</tbody></table></div>'
+      :'<div class="card-b"><div class="vazio"><b>Nada encontrado</b>Nenhum vídeo com essas palavras.</div></div>')+'</section>'; }
+function vCurso(id){
+  const c=vCur[id]; if(!c) return '<div class="cab"><div><h1>Curso não encontrado</h1><p>Ele pode ter saído da pasta.</p></div><div class="acoes"><a class="btn btn-p" href="#videoaulas">Voltar às videoaulas</a></div></div>';
+  const vids=vidsDe(c), s=vSoma(vids), cont=vContinuarDe(vids), cx=cont?vIdx[cont.id]:null, f=semAc(vFiltroC.trim()).split(/\s+/).filter(Boolean), filtrando=f.length||vSit!=='todos';
+  if(!vAbertas[c.id]) vAbertas[c.id]=new Set(cx?[cx.a.k]:c.aulas.length?[c.aulas[0].k]:[]);
+  const ab=vAbertas[c.id];
+  let h='<input type="file" id="v-input" webkitdirectory multiple hidden><div class="cab"><div><p class="mut" style="margin:0 0 6px">'+esc(c.grupo)+(vCargo(c)?' · '+esc(vCargo(c)):'')+'</p><h1>'+esc(c.nome)+'</h1><p>'+c.aulas.length+(c.aulas.length===1?' aula':' aulas')+' · '+fmt(s.n)+' vídeos'+(s.dur?' · '+vMin(s.dur):'')+'</p></div><div class="acoes">'+
+    '<input class="sel" id="v-filtro-c" type="search" placeholder="Filtrar vídeos" aria-label="Filtrar os vídeos deste curso" value="'+esc(vFiltroC)+'" style="width:200px">'+
+    vSel('v-sit',[['todos','Todos os vídeos'],['nao','Não vistos'],['and','Pela metade'],['vis','Vistos']],vSit,'Mostrar')+
+    '<button class="btn btn-s" type="button" data-vacao="aulas-todas">'+(ab.size===c.aulas.length?'Recolher tudo':'Abrir tudo')+'</button>'+
+    (cont?'<a class="btn btn-p" href="#videoaulas/v/'+cont.id+'">'+(s.vis||s.and?'Continuar':'Começar')+': '+esc(cx.a.rot)+', vídeo '+(cx.i+1)+'</a>':'')+'</div></div>';
+  h+=vAvisos()+vKpis(s,false);
+  const passa=v=>{ if(f.length&&!f.every(w=>semAc(v.t).includes(w))) return false; if(vSit==='todos') return true; const vis=vVisto(v), and=!vis&&vPos(v)>5; return vSit==='vis'?vis:vSit==='and'?and:!vis; };
+  let rows='';
+  c.aulas.forEach(a=>{ const vs=a.vids.filter(passa); if(filtrando&&!vs.length) return; const sa=vSoma(a.vids), aberta=filtrando||ab.has(a.k);
+    rows+='<tr class="g"><td class="t"><button class="seta" type="button" data-vtoga="'+c.id+'|'+esc(a.k)+'" aria-expanded="'+aberta+'" aria-label="Abrir ou recolher '+esc(a.rot)+'">'+SETA+'</button>'+esc(a.rot)+(a.topo?' <span class="mut" style="font-weight:400">· '+esc(a.topo)+'</span>':'')+'</td><td class="num">'+(sa.dur?vMin(sa.dur):'—')+'</td><td><span class="v-prog"><span class="barra"><i style="width:'+vPc(sa)+'%'+(sa.vis===sa.n?';background:var(--ok)':'')+'"></i></span><span class="num mut">'+sa.vis+' de '+sa.n+'</span></span></td><td>'+vMatsLinks(c,a.mats)+'</td><td></td></tr>';
+    if(aberta) vs.forEach(v=>{ const d=vDur(v); rows+='<tr class="a'+(cont&&cont.id===v.id?' prox':'')+'" tabindex="0" data-href="#videoaulas/v/'+v.id+'"><td class="t"><span class="v-n num">'+p2(v.n)+'</span>'+esc(v.t)+(vNotasDe(v.id).length?' <span class="chip">'+vNotasDe(v.id).length+(vNotasDe(v.id).length===1?' anotação':' anotações')+'</span>':'')+'</td><td class="num">'+(d?vHms(d):'—')+'</td><td>'+vSituacao(v)+'</td><td>'+vMatsLinks(c,v.mats)+'</td><td style="text-align:right"><a class="btn btn-s sm" href="#videoaulas/v/'+v.id+'">'+(vVisto(v)?'Rever':vPos(v)>5?'Continuar':'Assistir')+'</a></td></tr>'; }); });
+  h+='<section class="card"><div class="card-h"><h2>Aulas</h2><span class="sub">'+s.vis+' de '+s.n+' vídeos vistos</span>'+(c.mats.length?'<div class="dir"><span class="mut">Materiais do curso</span>'+vMatsLinks(c,c.mats)+'</div>':'')+'</div>'+
+    (rows?'<div class="tab-wrap"><table class="tab v-tab v-aulas"><thead><tr><th scope="col">Aula e vídeo</th><th scope="col">Duração</th><th scope="col">Situação</th><th scope="col">Materiais</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="card-b"><div class="vazio"><b>Nenhum vídeo com esse filtro</b>Troque o filtro ou apague a busca.</div></div>')+'</section>';
+  return h; }
+function vNotasPagina(){
+  const N=est.vnotas||{}, ws=semAc(vNotasF.trim()).split(/\s+/).filter(Boolean), linhas=[]; let total=0;
+  Object.entries(N).forEach(([id,g])=>{ const x=vIdx[id]; (g.n||[]).forEach(n=>{ total++; const ti=x?x.v.t:g.ti, cur=x?x.c.nome:g.c, au=x?x.a.rot:g.a;
+    if(ws.length&&!ws.every(w=>semAc(n.h+' '+ti+' '+cur+' '+au).includes(w))) return; linhas.push({id,n,ti,cur,au}); }); });
+  linhas.sort((a,b)=>b.n.t-a.n.t);
+  let h='<div class="cab"><div><h1>Anotações das videoaulas</h1><p>'+fmt(total)+(total===1?' anotação':' anotações')+' em '+Object.keys(N).length+(Object.keys(N).length===1?' vídeo':' vídeos')+'. Clique numa linha para abrir o vídeo naquele minuto.</p></div><div class="acoes">'+
+    '<input class="sel" id="vn-filtro" type="search" placeholder="Buscar nas anotações" aria-label="Buscar nas anotações" value="'+esc(vNotasF)+'" style="width:240px"><a class="btn btn-s" href="#videoaulas">Voltar às videoaulas</a></div></div>';
+  h+='<section class="card">'+(linhas.length?'<div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Vídeo</th><th scope="col">Minuto</th><th scope="col">Anotação</th></tr></thead><tbody>'+
+    linhas.map(l=>'<tr tabindex="0" data-href="#videoaulas/v/'+l.id+'/'+l.n.s+'"><td class="mut">'+quandoFoi(l.n.t)+'</td><td class="t"><b style="font-weight:600">'+esc(l.ti||'Vídeo')+'</b><small class="mut" style="display:block">'+esc(l.cur||'')+(l.au?' · '+esc(l.au):'')+'</small></td><td><span class="vn-min num">'+vHms(l.n.s)+'</span></td><td class="t vn-txt">'+esc(l.n.h).replace(/\n/g,'<br>')+'</td></tr>').join('')+'</tbody></table></div>'
+    :'<div class="card-b"><div class="vazio"><b>'+(total?'Nada encontrado':'Nenhuma anotação ainda')+'</b>'+(total?'Nenhuma anotação com essas palavras.':'No vídeo, aperte N para anotar no minuto em que ele está.')+'</div></div>')+'</section>';
+  return h; }
+
+/* ---------- player ---------- */
+function vListaAula(a,idAtual){ return a.vids.map(v=>{ const vis=vVisto(v), pos=vPos(v), d=vDur(v), at=v.id===idAtual;
+  return '<li><a class="vc'+(at?' atual':'')+(vis?' visto':'')+'" href="#videoaulas/v/'+v.id+'"'+(at?' aria-current="true"':'')+'><span class="vc-n num" aria-label="'+(vis?'visto':'vídeo '+v.n)+'">'+(vis?'✓':v.n)+'</span><span class="vc-t">'+esc(v.t)+
+    (!vis&&pos>5&&d?'<span class="barra"><i style="width:'+Math.min(100,pos/d*100).toFixed(0)+'%"></i></span>':'')+'</span><span class="vc-d num">'+(d?vHms(d):'')+'</span></a></li>'; }).join(''); }
+function vNotasLista(id){ const ns=vNotasDe(id);
+  if(!ns.length) return '<li class="vn-vazio mut">Nenhuma anotação neste vídeo. Cada anotação fica presa no minuto do vídeo; clicando no minuto, o vídeo volta até ali.</li>';
+  return ns.map((n,i)=>'<li class="vn" data-i="'+i+'"><button class="vn-min num" type="button" data-vacao="pular" data-s="'+n.s+'" title="Voltar o vídeo para '+vHms(n.s)+'">'+vHms(n.s)+'</button><div class="vn-txt">'+esc(n.h).replace(/\n/g,'<br>')+'</div>'+
+    '<span class="vn-ac"><button class="lk" type="button" data-vacao="nota-editar" data-i="'+i+'">Editar</button><button class="lk" type="button" data-vacao="nota-apagar" data-i="'+i+'">Apagar</button></span></li>').join(''); }
+function vMatsMenu(c,a,v){ const vm=v.mats, am=a.mats; if(!vm.length&&!am.length) return '';
+  const it=m=>'<button type="button" data-vacao="pdf" data-c="'+c.id+'" data-arq="'+esc(m.arq)+'">'+esc(m.t)+'</button>';
+  return '<div class="v-pastas vid-mats"><button class="btn btn-s sm" type="button" data-vacao="mats" aria-expanded="false">Materiais<span class="num mut">'+(vm.length+am.length)+'</span></button><div class="menu" id="vid-mats-menu" hidden>'+
+    (vm.length?'<div class="lin mut">Deste vídeo</div>'+vm.map(it).join(''):'')+(am.length?(vm.length?'<hr>':'')+'<div class="lin mut">Da '+esc(a.rot)+'</div>'+am.map(it).join(''):'')+'</div></div>'; }
+function vPlayer(id){
+  const x=vIdx[id]; if(!x) return '<div class="cab"><div><h1>Vídeo não encontrado</h1><p>A lista ainda não tem este vídeo neste computador. Escolha a pasta na página Videoaulas.</p></div><div class="acoes"><a class="btn btn-p" href="#videoaulas">Ir para as videoaulas</a></div></div>';
+  const {c,a,v,i}=x, d=vDur(v), vel=vVel(), ant=vVizinho(id,-1), prox=vVizinho(id,1), vis=vVisto(v), nn=vNotasDe(id).length;
+  const vels=[0.75,1,1.25,1.5,1.75,2,2.5];
+  return '<div class="vid-grid"><section class="vid-esq" aria-label="Vídeo">'+
+    '<div class="vid-tela"><video id="vid" controls playsinline preload="metadata"></video><div class="vid-sobre" id="vid-sobre" hidden></div></div>'+
+    '<div class="vid-info"><div class="vid-tit"><h1>'+esc(v.t)+'</h1><p class="mut"><a href="#videoaulas/c/'+c.id+'">'+esc(c.nome)+'</a> · '+esc(a.rot)+' · vídeo '+(i+1)+' de '+a.vids.length+(d?' · '+vHms(d):'')+'</p></div>'+
+    '<div class="vid-acoes"><a class="btn btn-s sm'+(ant?'':' off')+'" href="'+(ant?'#videoaulas/v/'+ant.v.id:'#videoaulas/c/'+c.id)+'"'+(ant?' aria-label="Vídeo anterior: '+esc(ant.v.t)+'"':' aria-disabled="true" tabindex="-1"')+'>Anterior</a>'+
+    '<a class="btn btn-s sm'+(prox?'':' off')+'" href="'+(prox?'#videoaulas/v/'+prox.v.id:'#videoaulas/c/'+c.id)+'"'+(prox?' aria-label="Próximo vídeo: '+esc(prox.v.t)+'"':' aria-disabled="true" tabindex="-1"')+'>Próximo</a>'+
+    '<select class="sel sm" id="vid-vel" aria-label="Velocidade">'+vels.map(x=>'<option value="'+x+'"'+(x===vel?' selected':'')+'>'+String(x).replace('.',',')+'x</option>').join('')+'</select>'+
+    vMatsMenu(c,a,v)+'<button class="btn btn-s sm v-visto" type="button" data-vacao="visto" aria-pressed="'+vis+'">'+(vis?'Visto':'Marcar como visto')+'</button></div></div>'+
+    '<div class="atalhos"><span><span class="kbd">K</span>pausa e volta</span><span><span class="kbd">J</span><span class="kbd">L</span>volta e avança 10 s</span><span><span class="kbd">N</span>anota no minuto</span><span><span class="kbd">F</span>tela cheia</span><span><span class="kbd">&lt;</span><span class="kbd">&gt;</span>velocidade</span><span>escrevendo: <span class="kbd">Alt K</span> pausa, <span class="kbd">Alt J</span><span class="kbd">Alt L</span> volta e avança</span></div></section>'+
+    '<aside class="card vid-lado" aria-label="Anotações e aulas"><div class="vid-abas"><div class="abas" role="tablist"><button class="aba" type="button" role="tab" data-aba="0" aria-selected="true">Anotações<span class="num" id="vn-cnt">'+(nn||'')+'</span></button><button class="aba" type="button" role="tab" data-aba="1" aria-selected="false">Aulas do curso</button></div></div>'+
+    '<div class="vid-painel" data-painel="0"><div class="vn-novo"><label for="vn-txt" id="vn-rot">Anotar no minuto 0:00</label><textarea id="vn-txt" rows="3" placeholder="Escreva e aperte Enter para guardar. Shift+Enter pula linha."></textarea><div class="vn-pe"><span class="mut"><span class="kbd">Alt T</span> pega o minuto de agora</span><button class="btn btn-p sm" type="button" data-vacao="nota-salvar">Guardar</button></div></div><ol class="vn-lista" id="vn-lista">'+vNotasLista(id)+'</ol></div>'+
+    '<div class="vid-painel" data-painel="1" hidden><select class="sel sm" id="vc-aula" aria-label="Escolher a aula" style="width:100%;margin-bottom:8px">'+c.aulas.map((au,ai)=>{ const sa=vSoma(au.vids); return '<option value="'+ai+'"'+(au===a?' selected':'')+'>'+esc(au.rot)+' · '+sa.vis+' de '+sa.n+' vistos</option>'; }).join('')+'</select><ol class="vc-lista" id="vc-lista">'+vListaAula(a,id)+'</ol></div></aside></div>'; }
+function vVizinho(id,d){ const x=vIdx[id]; if(!x) return null; const L=vidsDe(x.c), i=L.findIndex(v=>v.id===id), v=L[i+d]; return v?vIdx[v.id]:null; }
+function vSobre(txt,botoes){ const s=$('#vid-sobre'); if(!s) return; if(!txt){ s.hidden=true; s.innerHTML=''; return; } s.innerHTML='<span>'+txt+'</span>'+(botoes||''); s.hidden=false; }
+function vSessaoPos(id){ try{ const o=JSON.parse(sessionStorage.getItem('c2-vpos')); return o&&o.id===id?o.s:0; }catch(e){ return 0; } }
+async function vAbrir(id,s){
+  vSoltar(); const x=vIdx[id], el=$('#vid'); if(!x||!el) return;
+  const a={id,x,el,u:null,ult:Date.now(),ss:0,notaS:null,auto:null}; vAtual=a; document.title=x.v.t+' · Caderno';
+  const p=vPastaDe(x.c);
+  if(!p){ vSobre('A pasta deste vídeo saiu da lista. Escolha a pasta de novo na página Videoaulas.','<a class="btn btn-p sm" href="#videoaulas">Ir para as videoaulas</a>'); return; }
+  if(vPerm[p.id]!=='granted'){
+    const ativo=navigator.userActivation?navigator.userActivation.isActive:false, ok=p.h&&ativo?await vLiberar(p):false;
+    if(vAtual!==a) return;
+    if(!ok){ vSobre(p.h?'Para tocar o vídeo, o navegador precisa da sua licença para abrir a pasta '+esc(p.nome)+'.':'Neste navegador a pasta '+esc(p.nome)+' precisa ser escolhida de novo a cada visita.',
+      p.h?'<button class="btn btn-p sm" type="button" data-vacao="liberar-tocar" data-p="'+p.id+'">Liberar a pasta</button>':'<a class="btn btn-p sm" href="#videoaulas">Escolher a pasta</a>'); return; }
+    vLerPasta(p); }
+  let f; try{ f=await vArquivo(x.c,x.v.arq); }catch(e){ if(vAtual===a) vSobre('Não achei o vídeo no HD. Confira se o HD está ligado.','<button class="btn btn-s sm" type="button" data-vacao="tentar">Tentar de novo</button>'); return; }
+  if(vAtual!==a) return;
+  a.u=URL.createObjectURL(f); const vel=vVel();
+  el.addEventListener('loadedmetadata',()=>{ if(vAtual!==a) return; el.defaultPlaybackRate=vel; el.playbackRate=vel;
+    const pr=vProg(id); let ini=s;
+    if(ini==null){ const b=Math.max(pr&&!pr[2]?pr[0]:0,vSessaoPos(id)); if(b>5&&b<el.duration-10) ini=b; }
+    if(ini) el.currentTime=Math.min(ini,Math.max(0,el.duration-1));
+    if(!(x.v.dur>0)&&isFinite(el.duration)){ x.v.dur=Math.round(el.duration); vGuardarCat(); }
+    vRotNota();
+    el.play().then(()=>{ if(ini&&s==null) toast('Continuando de '+vHms(ini)+'.'); },()=>{ if(ini) toast('Parou em '+vHms(ini)+'. Aperte K ou o play para continuar.'); }); },{once:true});
+  el.addEventListener('timeupdate',()=>{ if(vAtual!==a) return; if(!el.paused) ultimoUso=Date.now(); vRotNota(); vSalvarPos(a,false);
+    const t=Date.now(); if(t-a.ss>4000){ a.ss=t; try{ sessionStorage.setItem('c2-vpos',JSON.stringify({id,s:Math.floor(el.currentTime)})); }catch(e){} } });
+  el.addEventListener('pause',()=>{ if(vAtual===a) vSalvarPos(a,true); });
+  el.addEventListener('seeked',()=>{ if(vAtual===a) vRotNota(); });
+  el.addEventListener('play',()=>{ if(vAtual===a){ clearInterval(a.auto); vSobre(null); } });
+  el.addEventListener('ended',()=>{ if(vAtual===a) vFim(a); });
+  el.addEventListener('ratechange',()=>{ const sl=$('#vid-vel'); if(sl&&vAtual===a&&!el.seeking) sl.value=String(el.playbackRate); });
+  el.addEventListener('error',()=>{ if(vAtual!==a||!el.getAttribute('src')) return; const ext=((x.v.arq.match(/\.(\w+)$/)||[])[1]||'').toLowerCase();
+    vSobre('O navegador não conseguiu abrir este vídeo'+(ext&&ext!=='mp4'?' (arquivo .'+esc(ext)+')':'')+'. Convertendo para mp4 ele passa a abrir.'); });
+  el.src=a.u; }
+function vSalvarPos(a,forcar){ if(!a||!a.el) return; const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
+  const P=est.vprog=est.vprog||{}, old=P[a.id]||[0,0,0,0], pos=Math.floor(el.currentTime||0), dur=Math.round(d), visto=old[2]||(pos>=dur*0.92?1:0);
+  if(old[0]===pos&&old[1]===dur&&old[2]===visto) return;
+  P[a.id]=[pos,dur,visto,agora]; salvar(); if(visto&&!old[2]) vMudouVisto(a.id); }
+function vSoltar(){ const a=vAtual; if(!a) return; vSalvarPos(a,true); vAtual=null; clearInterval(a.auto);
+  try{ a.el.pause(); a.el.removeAttribute('src'); a.el.load(); }catch(e){} if(a.u) URL.revokeObjectURL(a.u); }
+function vFim(a){ vSalvarPos(a,true); const nx=vVizinho(a.id,1);
+  if(!nx){ vSobre('Você chegou ao último vídeo deste curso.','<a class="btn btn-s sm" href="#videoaulas/c/'+a.x.c.id+'">Ver o curso</a>'); return; }
+  let n=5; const passo=()=>{ if(vAtual!==a){ clearInterval(a.auto); return; }
+    vSobre('Próximo vídeo em '+n+' s: '+esc(nx.v.t),'<a class="btn btn-p sm" href="#videoaulas/v/'+nx.v.id+'">Assistir agora</a><button class="btn btn-s sm" type="button" data-vacao="cancelar-auto">Cancelar</button>');
+    if(n--<=0){ clearInterval(a.auto); location.hash='#videoaulas/v/'+nx.v.id; } };
+  passo(); a.auto=setInterval(passo,1000); }
+function vMudouVisto(id){ const b=$('[data-vacao="visto"]'), vis=vVisto(vIdx[id].v); if(b){ b.setAttribute('aria-pressed',String(vis)); b.textContent=vis?'Visto':'Marcar como visto'; } vAtualizarLista(); }
+function vAtualizarLista(){ const a=vAtual, sl=$('#vc-aula'), l=$('#vc-lista'); if(!a||!sl||!l) return; const c=a.x.c, au=c.aulas[+sl.value]||a.x.a; l.innerHTML=vListaAula(au,a.id);
+  [...sl.options].forEach((o,i)=>{ const sa=vSoma(c.aulas[i].vids); o.textContent=c.aulas[i].rot+' · '+sa.vis+' de '+sa.n+' vistos'; }); }
+function vRotNota(){ const a=vAtual, r=$('#vn-rot'); if(!a||!r) return; const s=a.notaS!=null?a.notaS:Math.floor(a.el.currentTime||0); r.textContent=(a.notaS!=null?'Anotação no minuto ':'Anotar no minuto ')+vHms(s); }
+function vMarcarMinuto(){ const a=vAtual; if(!a) return; const t=$('#vn-txt'); if(!t) return; const aba=$('.vid-lado .aba[data-aba="0"]'); if(aba&&aba.getAttribute('aria-selected')!=='true') aba.click();
+  a.notaS=Math.floor(a.el.currentTime||0); vRotNota(); t.focus(); }
+function vGuardarNota(){ const a=vAtual, t=$('#vn-txt'); if(!a||!t) return; const h=t.value.trim(); if(!h){ t.focus(); return; }
+  const s=a.notaS!=null?a.notaS:Math.floor(a.el.currentTime||0), N=est.vnotas=est.vnotas||{}, g=N[a.id]=N[a.id]||{n:[]};
+  g.c=a.x.c.nome; g.a=a.x.a.rot; g.ti=a.x.v.t; g.n.push({s,h,t:Date.now()}); g.n.sort((x,y)=>x.s-y.s); salvar();
+  t.value=''; a.notaS=null; vRotNota(); vRefazerNotas(); }
+function vRefazerNotas(){ const a=vAtual; if(!a) return; const l=$('#vn-lista'), c=$('#vn-cnt'), n=vNotasDe(a.id).length; if(l) l.innerHTML=vNotasLista(a.id); if(c) c.textContent=n||''; }
+function vVelMudar(d){ const a=vAtual; if(!a) return; const vs=[0.75,1,1.25,1.5,1.75,2,2.5]; let i=vs.indexOf(vVel()); if(i<0) i=1; const v=vs[Math.max(0,Math.min(vs.length-1,i+d))]; vVelPor(v); toast('Velocidade '+String(v).replace('.',',')+'x'); }
+function vVelPor(v){ est.vcfg=Object.assign({},est.vcfg,{vel:v}); salvar(); const a=vAtual; if(a){ a.el.defaultPlaybackRate=v; a.el.playbackRate=v; } const sl=$('#vid-vel'); if(sl) sl.value=String(v); }
+function vPular(d){ const a=vAtual; if(!a||!a.el.duration) return; a.el.currentTime=Math.max(0,Math.min(a.el.duration-0.5,a.el.currentTime+d)); }
+function vTocar(){ const a=vAtual; if(!a||!a.el.getAttribute('src')) return; if(a.el.paused) a.el.play().catch(()=>{}); else a.el.pause(); }
+async function vAbrirPdf(c,arq){ const p=vPastaDe(c); if(!p) return;
+  if(vPerm[p.id]!=='granted'){ if(p.h&&await vLiberar(p)){ toast('Pasta liberada. Clique de novo no material.'); vLerPasta(p); } else toast(p.h?'O material fica na pasta do HD: libere a pasta para abrir.':'Escolha a pasta de novo para abrir o material.'); return; }
+  const w=window.open('','_blank'); if(!w){ toast('O navegador bloqueou a nova aba do material. Permita janelas deste site e clique de novo.'); return; }
+  try{ const f=await vArquivo(c,arq), u=URL.createObjectURL(f.type?f:new Blob([f],{type:'application/pdf'})); w.location.href=u; setTimeout(()=>URL.revokeObjectURL(u),120000); }
+  catch(e){ if(w) w.close(); toast('Não achei o arquivo. O HD está ligado?'); } }
+
+/* ---------- tela, trilha e eventos ---------- */
+TELAS.videoaulas={t:'Videoaulas',get compacto(){ return partesHash()[1]==='v'; },
+  trilha(p){ const L='<a href="#videoaulas">Videoaulas</a><span aria-hidden="true">›</span>';
+    if(p[0]==='c'&&vCur[p[1]]){ const c=vCur[p[1]]; return L+'<span>'+esc(c.grupo)+'</span><span aria-hidden="true">›</span><b>'+esc(c.nome)+'</b>'; }
+    if(p[0]==='v'&&vIdx[p[1]]){ const x=vIdx[p[1]]; return L+'<a href="#videoaulas/c/'+x.c.id+'">'+esc(x.c.nome)+'</a><span aria-hidden="true">›</span><b>'+esc(x.a.rot)+' · vídeo '+(x.i+1)+'</b>'; }
+    if(p[0]==='notas') return L+'<b>Anotações</b>';
+    return '<b>Videoaulas</b>'; },
+  depois(p){ if(p[0]==='v') vAbrir(p[1],p[2]!=null&&p[2]!==''&&!isNaN(+p[2])?+p[2]:null); },
+  r(p){ if(!vPronto) return '<div class="cab"><div><h1>Videoaulas</h1><p>Carregando…</p></div></div>';
+    if(p[0]==='c') return vCurso(p[1]); if(p[0]==='v') return vPlayer(p[1]); if(p[0]==='notas') return vNotasPagina(); return vBiblioteca(); } };
+window.addEventListener('hashchange',()=>{ if(!vNoPlayer()) vSoltar(); const p=partesHash(); if(p[0]!=='videoaulas'||p[1]!=='c') vFiltroC=''; vMenuP=false; });
+addEventListener('pagehide',()=>{ if(vAtual) vSalvarPos(vAtual,true); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&vAtual) vSalvarPos(vAtual,true); });
+document.addEventListener('click',e=>{
+  if(vMenuP&&!e.target.closest('.v-pastas')){ vMenuP=false; vRedesenhar(); }
+  const mm=$('#vid-mats-menu'); if(mm&&!mm.hidden&&!e.target.closest('.vid-mats')){ mm.hidden=true; const bb=$('[data-vacao="mats"]'); if(bb) bb.setAttribute('aria-expanded','false'); }
+  const b=e.target.closest&&e.target.closest('[data-vacao],[data-vtog],[data-vtoga]'); if(!b) return;
+  if(b.dataset.vtog!==undefined){ const k=b.dataset.vtog; if(vFechadas.has(k)) vFechadas.delete(k); else vFechadas.add(k); try{ localStorage.setItem('c2-vfechadas',JSON.stringify([...vFechadas])); }catch(x){} desenhar(true); return; }
+  if(b.dataset.vtoga!==undefined){ const [cid,k]=b.dataset.vtoga.split('|'), s=vAbertas[cid]=vAbertas[cid]||new Set(); if(s.has(k)) s.delete(k); else s.add(k); desenhar(true); return; }
+  const ac=b.dataset.vacao, p=vPastas.find(x=>x.id===b.dataset.p);
+  if(ac==='escolher'){ vEscolher(); return; }
+  if(ac==='menu-pastas'){ vMenuP=!vMenuP; desenhar(true); return; }
+  if(ac==='liberar'&&p){ vLiberar(p).then(ok=>{ if(ok) vLerPasta(p); else desenhar(true); }); return; }
+  if(ac==='liberar-tocar'&&p){ vLiberar(p).then(ok=>{ if(ok){ vLerPasta(p); const q=partesHash(); vAbrir(q[2],null); } }); return; }
+  if(ac==='tentar'){ const q=partesHash(); vAbrir(q[2],null); return; }
+  if(ac==='reler'&&p){ vMenuP=false; if(vPerm[p.id]==='granted'||vSoltos[p.id]) vLerPasta(p); else if(p.h) vLiberar(p).then(ok=>{ if(ok) vLerPasta(p); else desenhar(true); }); else vEscolher(); return; }
+  if(ac==='tirar'&&p){ vPastas=vPastas.filter(x=>x!==p); delete vSoltos[p.id]; vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id); vIndexar(); vSalvarPastas(); vPut('catalogo',vCat); vMenuP=false; desenhar(true); toast('Pasta tirada da lista. O progresso e as anotações continuam guardados.'); return; }
+  if(ac==='aulas-todas'){ const c=vCur[partesHash()[2]]; if(!c) return; const s=vAbertas[c.id]=vAbertas[c.id]||new Set(); if(s.size===c.aulas.length) s.clear(); else c.aulas.forEach(a=>s.add(a.k)); desenhar(true); return; }
+  if(ac==='pdf'){ e.preventDefault(); e.stopPropagation(); const c=vCur[b.dataset.c]; if(c) vAbrirPdf(c,b.dataset.arq); const mm2=$('#vid-mats-menu'); if(mm2) mm2.hidden=true; return; }
+  if(ac==='mats'){ const m=$('#vid-mats-menu'); if(m){ m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); } return; }
+  const a=vAtual; if(!a) return;
+  if(ac==='visto'){ const P=est.vprog=est.vprog||{}, old=P[a.id]||[Math.floor(a.el.currentTime||0),Math.round(a.el.duration||0)||0,0,0]; P[a.id]=[old[0],old[1],old[2]?0:1,Date.now()]; salvar(); vMudouVisto(a.id); return; }
+  if(ac==='cancelar-auto'){ clearInterval(a.auto); vSobre(null); return; }
+  if(ac==='pular'){ a.el.currentTime=+b.dataset.s||0; a.el.play().catch(()=>{}); return; }
+  if(ac==='nota-salvar'){ vGuardarNota(); return; }
+  if(ac==='nota-apagar'){ if(!b.dataset.conf){ b.dataset.conf='1'; b.textContent='Apagar mesmo?'; b.classList.add('bad'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.conf; b.textContent='Apagar'; b.classList.remove('bad'); } },4000); return; }
+    const g=(est.vnotas||{})[a.id]; if(g){ g.n.splice(+b.dataset.i,1); if(!g.n.length) delete est.vnotas[a.id]; salvar(); } vRefazerNotas(); return; }
+  if(ac==='nota-editar'){ const li=b.closest('.vn'), n=vNotasDe(a.id)[+b.dataset.i]; if(!li||!n) return;
+    li.innerHTML='<span class="vn-min num">'+vHms(n.s)+'</span><div><textarea class="vn-ed" rows="3" data-i="'+b.dataset.i+'" aria-label="Editar a anotação">'+esc(n.h)+'</textarea><div class="vn-pe" style="margin-top:6px"><span class="mut">Enter guarda · Esc cancela</span><span><button class="btn btn-g sm" type="button" data-vacao="nota-cancelar">Cancelar</button> <button class="btn btn-p sm" type="button" data-vacao="nota-ok" data-i="'+b.dataset.i+'">Guardar</button></span></div></div>';
+    const t=$('.vn-ed',li); t.focus(); t.setSelectionRange(t.value.length,t.value.length); return; }
+  if(ac==='nota-ok'){ vEditou(b.closest('.vn')); return; }
+  if(ac==='nota-cancelar'){ vRefazerNotas(); return; }
+});
+function vEditou(li){ const a=vAtual; if(!a||!li) return; const t=$('.vn-ed',li), g=(est.vnotas||{})[a.id]; if(!t||!g) return; const i=+t.dataset.i, h=t.value.trim();
+  if(h) g.n[i].h=h; else g.n.splice(i,1); if(!g.n.length) delete est.vnotas[a.id]; salvar(); vRefazerNotas(); }
+document.addEventListener('input',e=>{ const id=e.target.id;
+  if(id==='v-filtro'||id==='v-filtro-c'||id==='vn-filtro'){ if(id==='v-filtro') vFiltro=e.target.value; else if(id==='v-filtro-c') vFiltroC=e.target.value; else vNotasF=e.target.value;
+    desenhar(true); const i=$('#'+id); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } return; }
+  if(id==='vn-txt'&&vAtual){ if(vAtual.notaS==null&&e.target.value.trim()){ vAtual.notaS=Math.floor(vAtual.el.currentTime||0); vRotNota(); } else if(!e.target.value.trim()){ vAtual.notaS=null; vRotNota(); } } });
+document.addEventListener('change',e=>{ const id=e.target.id;
+  if(id==='v-sit'){ vSit=e.target.value; desenhar(true); return; }
+  if(id==='vid-vel'){ vVelPor(+e.target.value); return; }
+  if(id==='vc-aula'&&vAtual){ const l=$('#vc-lista'), au=vAtual.x.c.aulas[+e.target.value]; if(l&&au) l.innerHTML=vListaAula(au,vAtual.id); return; }
+  if(id==='v-input'&&e.target.files&&e.target.files.length){ vEscolheuSoltos(e.target.files); } });
+document.addEventListener('keydown',e=>{
+  if(!vAtual||!vNoPlayer()) return; const t=e.target&&e.target.nodeType===1?e.target:document.body, k=e.key||'', el=vAtual.el;
+  if(t.id==='vn-txt'&&k==='Enter'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey){ e.preventDefault(); vGuardarNota(); return; }
+  if(t.classList&&t.classList.contains('vn-ed')){ if(k==='Enter'&&!e.shiftKey){ e.preventDefault(); vEditou(t.closest('.vn')); return; } if(k==='Escape'){ e.preventDefault(); vRefazerNotas(); return; } }
+  if(e.altKey&&!e.ctrlKey&&!e.metaKey){ const kk=k.toLowerCase(); if(kk==='k'){ e.preventDefault(); vTocar(); } else if(kk==='j'){ e.preventDefault(); vPular(-10); } else if(kk==='l'){ e.preventDefault(); vPular(10); } else if(kk==='t'){ e.preventDefault(); vMarcarMinuto(); } return; }
+  if(e.ctrlKey||e.metaKey||t.matches('input,textarea,select,[contenteditable]')) return;
+  if(t===el&&(k===' '||k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown')) return;
+  if(t.matches('button,a')&&(k===' '||k==='Enter')) return;
+  if(k==='k'||k==='K'||k===' '){ e.preventDefault(); vTocar(); }
+  else if(k==='j'||k==='J') vPular(-10);
+  else if(k==='l'||k==='L') vPular(10);
+  else if(k==='ArrowLeft'){ e.preventDefault(); vPular(-5); }
+  else if(k==='ArrowRight'){ e.preventDefault(); vPular(5); }
+  else if(k==='f'||k==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else { const tela=$('.vid-tela'); (tela&&tela.requestFullscreen?tela:el).requestFullscreen().catch(()=>{}); } }
+  else if(k==='n'||k==='N'){ e.preventDefault(); vMarcarMinuto(); }
+  else if(k==='>'||k==='.'&&e.shiftKey) vVelMudar(1);
+  else if(k==='<'||k===','&&e.shiftKey) vVelMudar(-1);
+  else if(k==='m'||k==='M') el.muted=!el.muted;
+});
+vIniciar();
+// quem abriu direto em #videoaulas (o app desenhou antes desta tela existir)
+if(partesHash()[0]==='videoaulas') desenhar();
 
 /* =========================================================
    Leitor em voz alta (síntese de voz do próprio navegador)
