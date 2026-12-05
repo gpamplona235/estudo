@@ -703,20 +703,7 @@ a.gb:hover{background:var(--panel3)}
 .vid-abas .aba .num{margin-left:6px;color:var(--tx3);font-weight:500}
 .vid-painel{flex:1;min-height:0;overflow:auto;padding:12px}
 .vid-painel[hidden]{display:none}
-.vn-novo{display:grid;gap:6px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-.vn-novo label{font-size:var(--t1);font-weight:500;color:var(--tx3)}
-.vn-novo textarea,.vn textarea{width:100%;min-height:72px;resize:vertical;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);font:inherit;line-height:1.5}
-.vn-novo textarea:focus,.vn textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
-.vn-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:var(--t1)}
-.vn-lista,.vc-lista{list-style:none;margin:0;padding:0}
-.vn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
-.vn:last-child{border-bottom:0}
-.vn-min{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:0;border-radius:6px;background:var(--accs);color:var(--acc);font:inherit;font-size:var(--t1);font-weight:600;cursor:pointer;white-space:nowrap}
-.vn-txt{line-height:1.55;overflow-wrap:anywhere}
-.vn-ac{grid-column:2;display:flex;gap:14px;font-size:var(--t1);opacity:0;transition:opacity .12s}
-.vn:hover .vn-ac,.vn:focus-within .vn-ac{opacity:1}
-@media (hover:none){ .vn-ac{opacity:1} }
-.vn-vazio{padding:14px 4px;line-height:1.55}
+.vc-lista{list-style:none;margin:0;padding:0}
 .vc{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px;border-radius:8px;color:var(--tx2);text-decoration:none}
 .vc:hover{background:var(--panel2);color:var(--tx)}
 .vc.atual{background:var(--accs);color:var(--tx)}
@@ -726,6 +713,82 @@ a.gb:hover{background:var(--panel3)}
 .vc-t .barra{height:4px;margin-top:6px}
 .vc-d{padding-top:3px;font-size:var(--t1);color:var(--tx3)}
 @media (max-width:1180px){ .vid-grid{grid-template-columns:minmax(0,1fr)} .vid-lado{position:static;height:auto;max-height:none} .vid-tela{width:100%} }
+
+/* ---------- caderno do curso (05/12, 2ª versão das anotações): ao lado do vídeo e na página do caderno inteiro ---------- */
+.vid-grid.largo{grid-template-columns:minmax(0,1fr) minmax(460px,44%)}
+.vk-painel:not([hidden]){display:flex;flex-direction:column;padding:0;overflow:hidden}
+.vk-topo{display:flex;align-items:center;gap:4px;padding:10px 10px 8px 12px}
+.vk-topo .sel{flex:1;min-width:0}
+.vk{display:flex;flex-direction:column;min-height:0}
+.vk-p{flex:1}
+.vk-barra{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:6px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.vk-b{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:28px;height:30px;padding:0 4px;border:0;border-radius:7px;background:none;color:var(--tx2);font:inherit;font-size:15px;line-height:1;cursor:pointer;text-decoration:none;position:relative}
+.vk-b:hover{background:var(--panel3);color:var(--tx)}
+.vk-b[aria-pressed="true"]{background:var(--accs);color:var(--acc)}
+.vk-b .i{width:17px;height:17px}
+.vk-b>span{font-size:var(--t1);font-weight:600}
+.vk-b b{font-weight:800} .vk-b i{font-style:italic;font-weight:600} .vk-b u{font-weight:600}
+.vk-sep{width:1px;height:20px;margin:0 3px;background:var(--line2)}
+.vk-bloco{height:30px;padding:0 6px;font-size:var(--t2)}
+.vk-mg{position:relative;display:inline-flex}
+.vk-mg [data-vk="marca"]{padding-bottom:3px}
+.vk-mg [data-vk="marca-menu"]{min-width:16px;padding:0}
+.vk-mg [data-vk="marca-menu"] .i{width:14px;height:14px}
+.vk-cor{position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px}
+.vk-menu{top:34px;left:0;right:auto;min-width:200px}
+.vk-menu button{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--tx);font:inherit;cursor:pointer;text-align:left}
+.vk-menu button:hover{background:var(--panel2)}
+.vk-menu .vk-cor{position:static;width:14px;height:14px;border-radius:4px}
+.vk-menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.vk-ed{position:relative;flex:1;min-height:0;overflow:auto;padding:16px 18px 28px;font-size:17px;line-height:1.65;color:var(--tx);outline:none;overflow-wrap:anywhere}
+.vk-ed[contenteditable="false"]{opacity:.6}
+.vk-ed.vazio::before{content:attr(data-ph);position:absolute;left:18px;right:18px;top:16px;color:var(--tx3);pointer-events:none}
+.vk-ed>:first-child{margin-top:0}
+.vk-ed p,.vk-ed div{margin:0 0 6px}
+.vk-ed div>ul,.vk-ed div>ol{margin-bottom:0}
+.vk-ed h2{font-size:22px;font-weight:650;line-height:1.3;letter-spacing:-.01em;margin:22px 0 8px}
+.vk-ed h3{font-size:18px;font-weight:600;line-height:1.35;margin:18px 0 6px}
+.vk-ed ul,.vk-ed ol{margin:0 0 8px;padding-left:26px}
+.vk-ed li{margin:2px 0}
+.vk-ed li>ul,.vk-ed li>ol{margin:2px 0}
+.vk-ed blockquote{margin:8px 0 10px;padding:8px 14px;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;background:var(--accs)}
+.vk-ed hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
+.vk-ed b{font-weight:700}
+.vchip{display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 8px;margin:0 2px;border-radius:6px;background:var(--accs);color:var(--acc);font-size:13px;font-weight:600;line-height:1;vertical-align:1px;cursor:pointer;user-select:none;white-space:nowrap}
+.vchip::before{content:'';border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.vchip:hover{background:var(--accb);color:var(--onacc)}
+.vk-pe{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:var(--t1);color:var(--tx3)}
+.vk-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.vk-ind{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;padding:10px}
+.vk-indsel{display:none;width:100%}
+.vk-gr+.vk-gr{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.vk-grt{padding:2px 8px 6px;font-size:var(--t1);font-weight:600;color:var(--tx3)}
+.vk-ind ul{list-style:none;margin:0;padding:0}
+.vk-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 8px;border-radius:7px;color:var(--tx);text-decoration:none;line-height:1.35}
+.vk-it:hover{background:var(--panel2)}
+.vk-it.atual{background:var(--accs)}
+.vk-it .t{font-weight:500}
+.vk-it .m{font-size:var(--t1);color:var(--tx3);white-space:nowrap}
+.vk-it .tp{grid-column:1/-1;margin-top:1px;font-size:var(--t1);color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vk-it.vazia .t{color:var(--tx2);font-weight:400}
+.vk-res{padding:4px 8px 10px;font-size:var(--t1);color:var(--tx2)}
+.vk-nova{margin:6px 0 0 2px}
+.vk-pg{display:flex;flex-direction:column;min-height:calc(100vh - 190px)}
+.vk-pg .vk{flex:1}
+.vk-pg .vk-barra{position:sticky;top:54px;z-index:3;padding:6px 14px;border-top:0}
+.vk-pg .vk-ed{padding:22px 28px 48px}
+.vk-pg .vk-ed.vazio::before{left:28px;right:28px;top:22px}
+.vk-pgcab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.vk-pgt h2{font-size:var(--t5);font-weight:600;line-height:1.3}
+.vk-pgt p{margin-top:3px;font-size:var(--t1)}
+.vk-nome{flex:1;min-width:200px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);font:inherit;font-size:var(--t4);font-weight:600}
+.v-matbox{padding:2px 16px 14px;border-bottom:1px solid var(--line)}
+.v-matcab{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:var(--t1)}
+.v-matcab .sel{width:240px}
+.v-matlista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 20px;max-height:300px;overflow:auto;font-size:var(--t2)}
+.v-matlista .lk{text-align:left;overflow:hidden;text-overflow:ellipsis;padding:3px 0}
+@media (max-width:1180px){ .vid-grid.largo{grid-template-columns:minmax(0,1fr)} .vk-p .vk-ed{min-height:360px} }
+@media (max-width:900px){ .vk-grid{grid-template-columns:minmax(0,1fr)} .vk-ind{position:static;max-height:none} .vk-ind .vk-gr,.vk-ind .vk-res{display:none} .vk-indsel{display:block} .vk-pg .vk-ed{padding:16px 16px 32px} .vk-pg .vk-barra{top:0} }
 
 </style>
 </head>
@@ -960,6 +1023,7 @@ function escutar(){
     if(!copiaFeita){ copiaFeita=true; setTimeout(copiaDoDia,4000); }
     if(mudouLocal){
       vaiRecarregar=true; // o app ainda tem a versão antiga na memória: nada de gravar sozinho até recarregar
+      window.NUVEM_RECARREGA=true; // videoaulas (05/12): o caderno e a posição do vídeo não gravam a memória velha por cima
       setOrig.call(localStorage,CHAVE,JSON.stringify(local)); gravar(CHAVE_T,tempos);
       Object.entries(local).forEach(([k,v])=>foto[k]=JSON.stringify(v));
       Object.keys(foto).forEach(k=>{ if(!(k in local)) delete foto[k]; });
@@ -1119,7 +1183,7 @@ function enviar(){
     if(!e.length) mostrarSelo(juntou?'Protegi seu progresso: uma versão menor quase apagou a da nuvem; juntei as duas':'Progresso salvo na nuvem');
     else{ mostrarSelo('Não salvou '+e.length+' parte(s) ('+e[0]+'): tentarei de novo'); clearTimeout(timer); timer=setTimeout(enviar,15000); }
     // o app guarda o progresso na memória: recarrega para ele ver a versão juntada
-    if(juntou){ if(document.hidden) recarregar=true; else setTimeout(()=>location.reload(),2500); }
+    if(juntou){ window.NUVEM_RECARREGA=true; if(document.hidden) recarregar=true; else setTimeout(()=>location.reload(),2500); }
   });
 }
 
@@ -2804,17 +2868,22 @@ if(partesHash()[0]==='simulados') desenhar();
    - Catálogo (só neste computador, no IndexedDB): cursos › aulas › vídeos, relido a cada visita.
      Padrão das pastas baixadas do Estratégia: <curso>/mapa.txt (títulos de cada vídeo), Vídeo/Aula AA_NN_Vídeo_aula.mp4,
      PDF/Aula AA_NN_Slide.pdf (material do vídeo) e PDF/Aula AA_Apostila.pdf (material da aula).
-     Sem mapa.txt: pastas com nome de módulo (Aula, Módulo, número…) viram aulas; a pasta acima delas é o curso.
-   - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms]}, vnotas {id:{c,a,ti,n:[{s,h,t}]}},
-     vcfg {vel}. O id do vídeo é um hash de "<pasta do curso>|<caminho dentro dela>": não muda se a pasta escolhida mudar.
+     Exportação do Telegram (messages.html + video_files/): a ordem, o título e o módulo de cada vídeo vêm da legenda.
+     Sem mapa.txt nem Telegram: pastas com nome de módulo (Aula, Módulo, número…) viram aulas; a pasta acima delas é o curso.
+   - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms]}, vcfg {vel} e um caderno por curso
+     ('vcad-<id do curso>', ver "caderno do curso" abaixo). O id do vídeo é um hash de "<pasta do curso>|<caminho dentro dela>":
+     não muda se a pasta escolhida mudar. As anotações antigas por minuto (vnotas, 1ª versão) passam sozinhas para o caderno.
    - Tempo de vídeo tocando conta no tempo de estudo do dia (balde 'vid' do tempoA).
    ========================================================= */
-const VEXT=/\.(mp4|m4v|webm|mkv|mov|ogv)$/i, VPASTA=/^(v[ií]deos?|v[ií]deo ?aulas?|video_files|pdfs?|materia(l|is))$/i;
+const VEXT=/\.(mp4|m4v|webm|mkv|mov|ogv)$/i, VPASTA=/^(v[ií]deos?|v[ií]deo ?aulas?|video_files|pdfs?|materia(l|is))$/i, VTG=/^messages\d*\.html$/i;
 const VMOD=/^(\d|aula|m[oó]d|cap[ií]t|semana|parte|unidade|se[cç][aã]o|bloco|li[cç][aã]o|t[oó]pico|module|lesson|section|part|week|chapter)/i;
 const VAPI=typeof window.showDirectoryPicker==='function', VCEL=!VAPI&&matchMedia('(pointer:coarse)').matches;
 let vPastas=[], vCat={cursos:[]}, vPerm={}, vSoltos={}, vLendo=null, vPronto=false, vDurAndando=false, vDurFalhou=new Set();
 let vIdx={}, vCur={}, vAtual=null;
-let vFiltro='', vFiltroC='', vSit='todos', vNotasF='', vMenuP=false, vAbertas={};
+let vFiltro='', vFiltroC='', vSit='todos', vMenuP=false, vAbertas={}, vMatsAb=new Set(), vMatF='';
+// pode gravar no salve? Nada antes da 1ª sincronização com a nuvem (COMO-FUNCIONA, seção 6), nem depois que a nuvem
+// trouxe mudança de outro aparelho e a página vai recarregar (a memória está velha: gravar devolveria a versão antiga)
+const vPodeGravar=()=>!(window.NUVEM_ESPERA&&!window.NUVEM_PRONTA)&&!window.NUVEM_RECARREGA;
 let vFechadas; try{ vFechadas=new Set(JSON.parse(localStorage.getItem('c2-vfechadas'))||[]); }catch(e){ vFechadas=new Set(); }
 
 /* ---------- IndexedDB ---------- */
@@ -2836,16 +2905,15 @@ const vProg=id=>(est.vprog||{})[id];
 const vVisto=v=>{ const p=vProg(v.id); return !!(p&&p[2]); };
 const vPos=v=>{ const p=vProg(v.id); return p?p[0]:0; };
 function vDur(v){ const p=vProg(v.id); return v.dur>0?v.dur:(p&&p[1])||0; }
-const vNotasDe=id=>(((est.vnotas||{})[id]||{}).n)||[];
 const vidsDe=c=>c.aulas.reduce((l,a)=>l.concat(a.vids),[]);
 const vPastaDe=c=>vPastas.find(p=>p.id===c.pasta);
 const vVel=()=>(est.vcfg&&est.vcfg.vel)||1;
 const vNoPlayer=()=>{ const p=partesHash(); return p[0]==='videoaulas'&&p[1]==='v'; };
 const vTocando=()=>!!(vAtual&&vAtual.el&&!vAtual.el.paused&&vNoPlayer());
-function vSoma(vids){ const s={n:0,vis:0,and:0,dur:0,ass:0,semDur:0,ult:0,notas:0,comNota:0};
+function vSoma(vids){ const s={n:0,vis:0,and:0,dur:0,ass:0,semDur:0,ult:0};
   vids.forEach(v=>{ s.n++; const d=vDur(v), p=vProg(v.id); if(d) s.dur+=d; else s.semDur++;
     if(p&&p[2]){ s.vis++; s.ass+=d||p[0]; } else if(p&&p[0]>5){ s.and++; s.ass+=d?Math.min(p[0],d):p[0]; }
-    if(p&&p[3]>s.ult) s.ult=p[3]; const k=vNotasDe(v.id).length; if(k){ s.notas+=k; s.comNota++; } });
+    if(p&&p[3]>s.ult) s.ult=p[3]; });
   return s; }
 const vPc=s=>s.n?Math.round(s.vis/s.n*100):0;
 // quanto falta, no tempo real (com a velocidade escolhida)
@@ -2864,7 +2932,7 @@ const vCargo=c=>c.cargo&&!semAc(c.grupo).startsWith(semAc(c.cargo.split(/[\s(]/)
 async function vListar(dh,cam,out,st){
   for await(const [nome,h] of dh.entries()){
     if(h.kind==='directory'){ if(cam.length<10&&!/^(\$|\.)|^System Volume Information$/i.test(nome)) await vListar(h,cam.concat(nome),out,st); }
-    else if(VEXT.test(nome)||/\.pdf$/i.test(nome)||/^mapa\.txt$/i.test(nome)){ out.push({cam:cam.concat(nome),f:()=>h.getFile()}); if(++st.n%100===0){ const el=$('#v-lendo'); if(el) el.textContent='Lendo a pasta '+st.nome+'… '+fmt(st.n)+' arquivos'; } }
+    else if(VEXT.test(nome)||/\.pdf$/i.test(nome)||/^mapa\.txt$/i.test(nome)||VTG.test(nome)){ out.push({cam:cam.concat(nome),f:()=>h.getFile()}); if(++st.n%100===0){ const el=$('#v-lendo'); if(el) el.textContent='Lendo a pasta '+st.nome+'… '+fmt(st.n)+' arquivos'; } }
   }
 }
 async function vTexto(f){ const b=await (await f()).arrayBuffer(); let t=new TextDecoder('utf-8').decode(b); if(t.includes('\uFFFD')) t=new TextDecoder('windows-1252').decode(b); return t.replace(/^\uFEFF/,''); }
@@ -2875,12 +2943,37 @@ function vLerMapa(txt){ const r={curso:'',aulas:{}}; let a=null;
     else if(a&&(m=l.match(/^\s*(\d+)\s*>\s*(.+?)\s*$/))) a.v[+m[1]]=m[2]; });
   return r; }
 function vTitulo(nome){ return nome.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/^\s*\d+\s*[-.)]\s*/,'').replace(/\s+/g,' ').trim()||nome; }
-function vTopo(A){ const vis=[]; A.vids.forEach(v=>{ const h=v.t.split(/:| - | – /)[0].replace(/\(.*?\)/g,'').replace(/\bparte\s*\d+\b/i,'').replace(/^quest[õo]es\b.*/i,'').trim();
-  if(h&&!vis.some(x=>semAc(x)===semAc(h))) vis.push(h); }); return vis.length>3?vis.slice(0,3).join(' · ')+' e mais '+(vis.length-3):vis.join(' · '); }
-/* curso e aula de um arquivo: o curso é a pasta do mapa.txt; sem mapa, as pastas do fim com nome de módulo viram a aula
-   e a pasta antes delas é o curso. Pastas "Vídeo", "PDF", "video_files" não contam. */
-function vLugar(cam,mapas,raiz){ const J=c=>c.join('/');
-  for(let i=cam.length-1;i>=0;i--) if(mapas.has(J(cam.slice(0,i)))) return {curso:cam.slice(0,i),aula:null};
+const vLimpaTit=t=>t.replace(/^\s*\d+\s*[-.)]\s*/,'').replace(/\s+/g,' ').trim()||t;
+// os assuntos da aula, tirados dos títulos; título sem assunto ("Lesson 4", "Aula 2", "Exercícios") não conta
+function vTopo(A){ const vis=[]; A.vids.forEach(v=>{ const h=v.t.split(/:| - | – |\s*[｜|]\s*/)[0].replace(/\(.*?\)/g,'').replace(/\bparte\s*\d+\b/i,'').replace(/^quest[õo]es\b.*/i,'').trim();
+  if(h&&!/^(lesson|aula|v[ií]deo|class|exerc[ií]cios?|exercises?|module|m[oó]dulo|unit|unidade)\s*\d*$/i.test(h)&&!vis.some(x=>semAc(x)===semAc(h))) vis.push(h); });
+  return vis.length>3?vis.slice(0,3).join(' · ')+' e mais '+(vis.length-3):vis.join(' · '); }
+/* Exportação do Telegram (messages.html, messages2.html…): cada mensagem com vídeo traz na legenda o módulo e o título,
+   por exemplo "#F001 1. Aula / 1. Básico - Módulo 1｜34 Aulas / =1. Lesson 1". O título é a linha que começa com "=" (ou a
+   última); o módulo, a linha antes dele. Mensagem curta só de texto vale como módulo dos vídeos que vêm depois.
+   Devolve caminho do vídeo (dentro da pasta da exportação) → {sec, ord, n, t, dur}. */
+async function vLerTelegram(arqs){
+  const r=new Map(), secs=new Map(), cont=new Map(); let sec='';
+  arqs.sort((a,b)=>(+(a.nome.match(/\d+/)||[1])[0])-(+(b.nome.match(/\d+/)||[1])[0]));
+  const linhas=(doc,el)=>el?el.innerHTML.split(/<br\s*\/?>/i).map(h=>{ const d=doc.createElement('div'); d.innerHTML=h; return d.textContent.replace(/[​-‍﻿]/g,'').replace(/\s+/g,' ').trim(); }).filter(Boolean):[];
+  for(const a of arqs){ const doc=new DOMParser().parseFromString(await vTexto(a.f),'text/html');
+    doc.querySelectorAll('.message').forEach(m=>{
+      const lk=[...m.querySelectorAll('a[href]')].find(x=>VEXT.test(x.getAttribute('href').split(/[?#]/)[0])), L=linhas(doc,m.querySelector('.text'));
+      if(!lk){ if(L.length&&L.length<=2&&L.join(' ').length<=90&&!L[0].startsWith('#')) sec=L[L.length-1]; return; }
+      let arq=lk.getAttribute('href').split(/[?#]/)[0]; try{ arq=decodeURIComponent(arq); }catch(e){}
+      const uteis=L.map((l,i)=>[l,i]).filter(([l])=>!l.startsWith('#')), iT=L.findIndex(l=>l.startsWith('='));
+      const fimT=iT>=0?iT:uteis.length?uteis[uteis.length-1][1]:-1, t=fimT<0?'':L[fimT].replace(/^=+\s*/,'');
+      const ant=uteis.filter(([,i])=>i<fimT); if(ant.length) sec=ant[ant.length-1][0];
+      const du=m.querySelector('.video_duration'), dd=du?du.textContent.trim().split(':').reduce((s,x)=>s*60+(+x||0),0):0;
+      const S=sec||'Vídeos'; if(!secs.has(S)) secs.set(S,secs.size+1); cont.set(S,(cont.get(S)||0)+1);
+      r.set(arq.replace(/^\.\//,''),{sec:S,ord:secs.get(S),n:cont.get(S),t,dur:dd}); }); }
+  return r; }
+// "1. Básico - Módulo 1｜34 Aulas" vira "Básico - Módulo 1"
+const vSecRot=s=>s.replace(/\s*[｜|]\s*\d+\s*(aulas?|v[ií]deos?|lessons?)\s*$/i,'').replace(/^\d+\s*[.)-]\s*/,'').trim()||s;
+/* curso e aula de um arquivo: o curso é a pasta do mapa.txt ou da exportação do Telegram (raizes); sem isso, as pastas
+   do fim com nome de módulo viram a aula e a pasta antes delas é o curso. Pastas "Vídeo", "PDF", "video_files" não contam. */
+function vLugar(cam,raizes){ const J=c=>c.join('/');
+  for(let i=cam.length-1;i>=0;i--) if(raizes.has(J(cam.slice(0,i)))) return {curso:cam.slice(0,i),aula:null};
   const dirs=[]; cam.slice(0,-1).forEach((d,i)=>{ if(!VPASTA.test(d)) dirs.push(i); });
   let j=dirs.length; while(j>0&&VMOD.test(cam[dirs[j-1]])) j--;
   const mods=dirs.slice(j).map(i=>cam[i]);
@@ -2888,22 +2981,26 @@ function vLugar(cam,mapas,raiz){ const J=c=>c.join('/');
   if(j===0) return {curso:[],aula:mods.join(' › ')};
   return {curso:cam.slice(0,dirs[j-1]+1),aula:mods.length?mods.join(' › '):'Vídeos'}; }
 async function vMontar(p,ents){
-  const J=c=>c.join('/'), mapas=new Map(), grupos=new Map();
-  ents.forEach(e=>{ if(/^mapa\.txt$/i.test(e.cam[e.cam.length-1])) mapas.set(J(e.cam.slice(0,-1)),e); });
-  ents.forEach(e=>{ if(/^mapa\.txt$/i.test(e.cam[e.cam.length-1])) return; const L=vLugar(e.cam,mapas,p.nome), k=J(L.curso);
+  const J=c=>c.join('/'), mapas=new Map(), tgs=new Map(), raizes=new Set(), grupos=new Map();
+  ents.forEach(e=>{ const nome=e.cam[e.cam.length-1], k=J(e.cam.slice(0,-1));
+    if(/^mapa\.txt$/i.test(nome)){ mapas.set(k,e); raizes.add(k); }
+    else if(VTG.test(nome)){ if(!tgs.has(k)) tgs.set(k,[]); tgs.get(k).push({nome,f:e.f}); raizes.add(k); } });
+  ents.forEach(e=>{ const nome=e.cam[e.cam.length-1]; if(/^mapa\.txt$/i.test(nome)||VTG.test(nome)) return; const L=vLugar(e.cam,raizes), k=J(L.curso);
     if(!grupos.has(k)) grupos.set(k,{cam:L.curso,vids:[],pdfs:[]}); grupos.get(k)[VEXT.test(e.cam[e.cam.length-1])?'vids':'pdfs'].push({rel:e.cam.slice(L.curso.length),aula:L.aula}); });
   const cursos=[];
   for(const [k,g] of grupos){
     if(!g.vids.length) continue;
-    const me=mapas.get(k); let mapa=null; if(me){ try{ mapa=vLerMapa(await vTexto(me.f)); }catch(e){} }
+    const me=mapas.get(k); let mapa=null, tg=null; if(me){ try{ mapa=vLerMapa(await vTexto(me.f)); }catch(e){} }
+    if(tgs.has(k)){ try{ tg=await vLerTelegram(tgs.get(k)); }catch(e){ console.error(e); } }
     const pasta=(g.cam.length?g.cam[g.cam.length-1]:p.nome).replace(/-\d{8}T\d{6}Z-\d{3}$/,'');
     const base=(mapa&&mapa.curso)||pasta, mm=base.match(/^(.+?\))\s+(\S.*)$/);
     const c={id:vHash('c|'+pasta),k:pasta,nome:mm?mm[2]:base,cargo:mm?mm[1]:'',pasta:p.id,cam:g.cam,aulas:[],mats:[]};
     const aulas=new Map(), aula=(ch,rot,ord)=>{ if(!aulas.has(ch)) aulas.set(ch,{k:ch,rot,ord,vids:[],mats:[]}); return aulas.get(ch); };
-    g.vids.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)_(\d+)/i); let A,n=0,t='';
+    g.vids.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)_(\d+)/i), tv=tg&&tg.get(arq); let A,n=0,t='',dur=0;
       if(m){ const na=+m[1], ma=mapa&&mapa.aulas[na]; n=+m[2]; A=aula('a'+na,ma?ma.rot:'Aula '+p2(na),p2(na)); t=ma&&ma.v[n]; }
+      else if(tv){ A=aula('t'+tv.ord,vSecRot(tv.sec),String(tv.ord).padStart(4,'0')); n=tv.n; t=tv.t&&vLimpaTit(tv.t); dur=tv.dur||0; }
       else A=aula('d'+(au||''),au||'Vídeos',au||'');
-      A.vids.push({id:vHash(pasta+'|'+arq),n,t:t||vTitulo(nome),arq,dur:0,mats:[]}); });
+      A.vids.push({id:vHash(pasta+'|'+arq),n,t:t||vTitulo(nome),arq,dur,mats:[]}); });
     g.pdfs.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)(?:_(\d+))?_(.+)\.pdf$/i);
       const tipo=t=>{ t=t.replace(/_/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); return t.charAt(0).toUpperCase()+t.slice(1); };
       if(m&&aulas.has('a'+(+m[1]))){ const A=aulas.get('a'+(+m[1])), it={t:tipo(m[3]),arq};
@@ -2930,7 +3027,7 @@ async function vLerPasta(p){
     const cursos=await vMontar(p,ents), durs={};
     vCat.cursos.forEach(c=>c.aulas.forEach(a=>a.vids.forEach(v=>{ if(v.dur>0) durs[v.id]=v.dur; })));
     cursos.forEach(c=>c.aulas.forEach(a=>a.vids.forEach(v=>{ if(durs[v.id]) v.dur=durs[v.id]; })));
-    vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id).concat(cursos); vIndexar(); p.off=false;
+    vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id).concat(cursos); vIndexar(); vMigrarNotas(); p.off=false;
     await vPut('catalogo',vCat);
     if(novo) toast(cursos.length?'Pronto: '+cursos.length+(cursos.length===1?' curso':' cursos')+' e '+fmt(cursos.reduce((s,c)=>s+vidsDe(c).length,0))+' vídeos.':'Não achei vídeos nessa pasta.');
   }catch(e){ console.error(e); p.off=true; if(novo||e.name!=='NotFoundError') toast('Não consegui ler a pasta '+p.nome+'. O HD está ligado?'); }
@@ -2974,7 +3071,7 @@ function vRedesenhar(forcar){ const p=partesHash(); if(p[0]!=='videoaulas') retu
 async function vIniciar(){
   try{ vPastas=(await vGet('pastas'))||[]; vCat=(await vGet('catalogo'))||{cursos:[]}; }catch(e){ console.error(e); }
   if(!vCat||!Array.isArray(vCat.cursos)) vCat={cursos:[]};
-  vIndexar(); await vChecarPerm(); vPronto=true; vRedesenhar(true);
+  vIndexar(); vMigrarNotas(); await vChecarPerm(); vPronto=true; vRedesenhar(true);
   for(const p of vPastas) if(vPerm[p.id]==='granted') await vLerPasta(p); }
 
 /* ---------- páginas ---------- */
@@ -3000,17 +3097,21 @@ function vMenuPastas(){
     vPastas.map(p=>'<div class="lin"><b>'+esc(p.nome)+'</b><span class="mut">'+est_(p)+'</span></div><button type="button" data-vacao="reler" data-p="'+p.id+'">Ler de novo</button><button type="button" data-vacao="tirar" data-p="'+p.id+'">Tirar da lista</button>').join('<hr>')+
     '<hr><button type="button" data-vacao="escolher">Adicionar outra pasta</button></div>':'')+'</div>'; }
 function vVazio(){
-  if(VCEL) return '<section class="card"><div class="vazio"><b>As videoaulas tocam no computador</b>Abra o Caderno no computador, no Chrome ou no Edge, com o HD ligado.'+(Object.keys(est.vnotas||{}).length?' <a href="#videoaulas/notas">Ver as anotações</a>':'')+'</div></section>';
-  return '<section class="card"><div class="vazio"><b>Nenhuma pasta de videoaulas ainda</b>Escolha a pasta do HD onde estão os cursos, por exemplo E:\\CONCURSO. Os vídeos continuam no HD; só o progresso e as anotações vão para a nuvem.'+
+  if(VCEL) return '<section class="card"><div class="vazio"><b>As videoaulas tocam no computador</b>Abra o Caderno no computador, no Chrome ou no Edge, com o HD ligado.'+(vCadernosTodos().length?' <a href="#videoaulas/cadernos">Ver os cadernos das videoaulas</a>':'')+'</div></section>';
+  return '<section class="card"><div class="vazio"><b>Nenhuma pasta de videoaulas ainda</b>Escolha a pasta do HD onde estão os cursos, por exemplo E:\\CONCURSO. Os vídeos continuam no HD; só o progresso e os cadernos vão para a nuvem.'+
     '<div style="margin-top:16px"><button class="btn btn-p" type="button" data-vacao="escolher">Escolher a pasta das videoaulas</button></div></div></section>'; }
-function vKpis(s,extra){
+// extra: a biblioteca (5 caixas, todos os cadernos); sem extra: o curso (4 caixas, o caderno dele)
+function vKpis(s,extra,cid){
+  let cad;
+  if(extra){ const L=vCadernosTodos(); cad={n:L.reduce((t,x)=>t+vCadStats(x.id).n,0),em:L.filter(x=>vCadStats(x.id).n).length,href:'#videoaulas/cadernos'}; }
+  else cad=Object.assign(vCadStats(cid),{href:'#videoaulas/caderno/'+cid});
   const vel=vVel(), hj=((est.tempoA||{})[hoje()]||{}).vid||0, f=vFalta(s), pc=vPc(s);
   return '<section class="kpis'+(extra?'':' k4')+'" aria-label="Resumo">'+
     '<div class="kpi"><p class="rot">Vídeos vistos</p><div class="v">'+fmt(s.vis)+'<small>de '+fmt(s.n)+(s.and?' · '+s.and+' pela metade':'')+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+pc+'%"></i></div><span class="num">'+pc+'%</span></div></div>'+
     '<div class="kpi"><p class="rot">Tempo assistido</p><div class="v">'+vMin(s.ass)+'<small>de '+vMin(s.dur)+'</small></div><div class="rod"><span>'+(s.semDur?'falta ler a duração de '+fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos'):'contando só o que foi visto')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Falta</p><div class="v">'+(s.dur?vMin(f/vel)+(vel!==1?'<small>em '+String(vel).replace('.',',')+'x</small>':''):'—')+'</div><div class="rod"><span>'+(!s.dur?'aparece quando a duração for lida':vel!==1?vMin(f)+' em velocidade normal':'em 1,5x: '+vMin(f/1.5))+'</span></div></div>'+
     (extra?'<div class="kpi"><p class="rot">Vídeo hoje</p><div class="v">'+vMin(hj)+'</div><div class="rod"><span>entra no tempo de estudo do dia</span></div></div>':'')+
-    '<div class="kpi"><p class="rot">Anotações</p><div class="v">'+fmt(s.notas)+(s.comNota?'<small>em '+s.comNota+(s.comNota===1?' vídeo':' vídeos')+'</small>':'')+'</div><div class="rod">'+(s.notas?'<a href="#videoaulas/notas">Ver todas</a>':'<span>presas no minuto do vídeo</span>')+'</div></div></section>'; }
+    '<div class="kpi"><p class="rot">'+(extra?'Cadernos':'Caderno do curso')+'</p><div class="v">'+fmt(cad.n)+'<small>'+(cad.n===1?'página escrita':'páginas escritas')+(extra&&cad.em?' em '+cad.em+(cad.em===1?' curso':' cursos'):'')+(!extra&&cad.w?' · '+fmt(cad.w)+' palavras':'')+'</small></div><div class="rod"><a href="'+cad.href+'">'+(extra?'Abrir os cadernos':'Abrir o caderno')+'</a></div></div></section>'; }
 function vBiblioteca(){
   const todos=Object.values(vIdx).map(x=>x.v), s=vSoma(todos), cont=vContinuarGeral(), nc=vCat.cursos.length;
   let h='<input type="file" id="v-input" webkitdirectory multiple hidden><div class="cab"><div><h1>Videoaulas</h1><p>'+(nc?nc+(nc===1?' curso':' cursos')+' · '+fmt(s.n)+' vídeos'+(s.dur?' · '+vMin(s.dur)+' de aula':'')+(vLendo?' · atualizando a lista…':''):'Os vídeos tocam direto do HD; aqui ficam o progresso e as anotações.')+'</p></div><div class="acoes">'+
@@ -3027,8 +3128,8 @@ function vBiblioteca(){
     const cs=vCat.cursos.filter(c=>c.grupo===g), sg=vSoma(cs.reduce((l,c)=>l.concat(vidsDe(c)),[])), kg=g, aberta=!vFechadas.has(kg);
     h+='<section class="faixa" aria-label="'+esc(g)+'"><div class="faixa-h"><button class="seta" type="button" data-vtog="'+esc(kg)+'" aria-expanded="'+aberta+'" aria-label="Abrir ou recolher '+esc(g)+'">'+SETA+'</button>'+
       '<h2>'+esc(g)+'</h2><span class="stats"><span><b class="num">'+cs.length+'</b> '+(cs.length===1?'curso':'cursos')+'</span><span><b class="num">'+fmt(sg.n)+'</b> vídeos</span><span>vistos <b class="num">'+vPc(sg)+'%</b></span>'+(sg.dur?'<span class="chip num">'+vMin(sg.dur)+'</span>':'')+'</span></div>';
-    if(aberta) h+='<div class="faixa-b tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Curso</th><th scope="col">Aulas</th><th scope="col">Vídeos vistos</th><th scope="col">Progresso</th><th scope="col">Duração</th><th scope="col">Falta</th><th scope="col">Anotações</th><th scope="col">Última vez</th></tr></thead><tbody>'+
-      cs.map(c=>{ const sc=vSoma(vidsDe(c)); return '<tr tabindex="0" data-href="#videoaulas/c/'+c.id+'"><td class="t"><a href="#videoaulas/c/'+c.id+'" style="color:var(--tx);font-weight:600">'+esc(c.nome)+'</a>'+(vCargo(c)?'<small class="mut" style="display:block">'+esc(vCargo(c))+'</small>':'')+'</td><td class="num">'+c.aulas.length+'</td><td class="num">'+sc.vis+' / '+sc.n+'</td><td style="min-width:140px">'+barraPc(vPc(sc))+'</td><td class="num">'+(sc.dur?vMin(sc.dur):'—')+'</td><td class="num">'+(sc.dur?vMin(vFalta(sc)):'—')+'</td><td class="num'+(sc.notas?'':' mut')+'">'+sc.notas+'</td><td class="mut">'+quandoFoi(sc.ult)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    if(aberta) h+='<div class="faixa-b tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Curso</th><th scope="col">Aulas</th><th scope="col">Vídeos vistos</th><th scope="col">Progresso</th><th scope="col">Duração</th><th scope="col">Falta</th><th scope="col">Caderno</th><th scope="col">Última vez</th></tr></thead><tbody>'+
+      cs.map(c=>{ const sc=vSoma(vidsDe(c)), kc=vCadStats(c.id); return '<tr tabindex="0" data-href="#videoaulas/c/'+c.id+'"><td class="t"><a href="#videoaulas/c/'+c.id+'" style="color:var(--tx);font-weight:600">'+esc(c.nome)+'</a>'+(vCargo(c)?'<small class="mut" style="display:block">'+esc(vCargo(c))+'</small>':'')+'</td><td class="num">'+c.aulas.length+'</td><td class="num">'+sc.vis+' / '+sc.n+'</td><td style="min-width:140px">'+barraPc(vPc(sc))+'</td><td class="num">'+(sc.dur?vMin(sc.dur):'—')+'</td><td class="num">'+(sc.dur?vMin(vFalta(sc)):'—')+'</td><td class="num'+(kc.n?'':' mut')+'">'+(kc.n?kc.n+(kc.n===1?' página':' páginas'):'—')+'</td><td class="mut">'+quandoFoi(Math.max(sc.ult,kc.t))+'</td></tr>'; }).join('')+'</tbody></table></div>';
     h+='</section>'; });
   return h; }
 function vBusca(){
@@ -3048,62 +3149,57 @@ function vCurso(id){
     '<input class="sel" id="v-filtro-c" type="search" placeholder="Filtrar vídeos" aria-label="Filtrar os vídeos deste curso" value="'+esc(vFiltroC)+'" style="width:200px">'+
     vSel('v-sit',[['todos','Todos os vídeos'],['nao','Não vistos'],['and','Pela metade'],['vis','Vistos']],vSit,'Mostrar')+
     '<button class="btn btn-s" type="button" data-vacao="aulas-todas">'+(ab.size===c.aulas.length?'Recolher tudo':'Abrir tudo')+'</button>'+
+    '<a class="btn btn-s" href="#videoaulas/caderno/'+c.id+'">Caderno do curso</a>'+
     (cont?'<a class="btn btn-p" href="#videoaulas/v/'+cont.id+'">'+(s.vis||s.and?'Continuar':'Começar')+': '+esc(cx.a.rot)+', vídeo '+(cx.i+1)+'</a>':'')+'</div></div>';
-  h+=vAvisos()+vKpis(s,false);
+  h+=vAvisos()+vKpis(s,false,c.id);
+  const cad=vCadDe(c.id);
   const passa=v=>{ if(f.length&&!f.every(w=>semAc(v.t).includes(w))) return false; if(vSit==='todos') return true; const vis=vVisto(v), and=!vis&&vPos(v)>5; return vSit==='vis'?vis:vSit==='and'?and:!vis; };
   let rows='';
   c.aulas.forEach(a=>{ const vs=a.vids.filter(passa); if(filtrando&&!vs.length) return; const sa=vSoma(a.vids), aberta=filtrando||ab.has(a.k);
-    rows+='<tr class="g"><td class="t"><button class="seta" type="button" data-vtoga="'+c.id+'|'+esc(a.k)+'" aria-expanded="'+aberta+'" aria-label="Abrir ou recolher '+esc(a.rot)+'">'+SETA+'</button>'+esc(a.rot)+(a.topo?' <span class="mut" style="font-weight:400">· '+esc(a.topo)+'</span>':'')+'</td><td class="num">'+(sa.dur?vMin(sa.dur):'—')+'</td><td><span class="v-prog"><span class="barra"><i style="width:'+vPc(sa)+'%'+(sa.vis===sa.n?';background:var(--ok)':'')+'"></i></span><span class="num mut">'+sa.vis+' de '+sa.n+'</span></span></td><td>'+vMatsLinks(c,a.mats)+'</td><td></td></tr>';
-    if(aberta) vs.forEach(v=>{ const d=vDur(v); rows+='<tr class="a'+(cont&&cont.id===v.id?' prox':'')+'" tabindex="0" data-href="#videoaulas/v/'+v.id+'"><td class="t"><span class="v-n num">'+p2(v.n)+'</span>'+esc(v.t)+(vNotasDe(v.id).length?' <span class="chip">'+vNotasDe(v.id).length+(vNotasDe(v.id).length===1?' anotação':' anotações')+'</span>':'')+'</td><td class="num">'+(d?vHms(d):'—')+'</td><td>'+vSituacao(v)+'</td><td>'+vMatsLinks(c,v.mats)+'</td><td style="text-align:right"><a class="btn btn-s sm" href="#videoaulas/v/'+v.id+'">'+(vVisto(v)?'Rever':vPos(v)>5?'Continuar':'Assistir')+'</a></td></tr>'; }); });
-  h+='<section class="card"><div class="card-h"><h2>Aulas</h2><span class="sub">'+s.vis+' de '+s.n+' vídeos vistos</span>'+(c.mats.length?'<div class="dir"><span class="mut">Materiais do curso</span>'+vMatsLinks(c,c.mats)+'</div>':'')+'</div>'+
+    rows+='<tr class="g"><td class="t"><button class="seta" type="button" data-vtoga="'+c.id+'|'+esc(a.k)+'" aria-expanded="'+aberta+'" aria-label="Abrir ou recolher '+esc(a.rot)+'">'+SETA+'</button>'+esc(a.rot)+(a.topo?' <span class="mut" style="font-weight:400">· '+esc(a.topo)+'</span>':'')+'</td><td class="num">'+(sa.dur?vMin(sa.dur):'—')+'</td><td><span class="v-prog"><span class="barra"><i style="width:'+vPc(sa)+'%'+(sa.vis===sa.n?';background:var(--ok)':'')+'"></i></span><span class="num mut">'+sa.vis+' de '+sa.n+'</span></span></td><td>'+vMatsLinks(c,a.mats)+'</td><td style="text-align:right">'+
+      (cad&&cad.p['a:'+a.k]&&cad.p['a:'+a.k].h?'<a class="lk" href="#videoaulas/caderno/'+c.id+'/'+encodeURIComponent('a:'+a.k)+'" style="font-weight:500">Caderno da aula</a>':'')+'</td></tr>';
+    if(aberta) vs.forEach(v=>{ const d=vDur(v); rows+='<tr class="a'+(cont&&cont.id===v.id?' prox':'')+'" tabindex="0" data-href="#videoaulas/v/'+v.id+'"><td class="t"><span class="v-n num">'+p2(v.n)+'</span>'+esc(v.t)+'</td><td class="num">'+(d?vHms(d):'—')+'</td><td>'+vSituacao(v)+'</td><td>'+vMatsLinks(c,v.mats)+'</td><td style="text-align:right"><a class="btn btn-s sm" href="#videoaulas/v/'+v.id+'">'+(vVisto(v)?'Rever':vPos(v)>5?'Continuar':'Assistir')+'</a></td></tr>'; }); });
+  // poucos materiais do curso: na linha do título; muitos (uma pasta de PDFs inteira): botão que abre a lista, com filtro
+  const muitos=c.mats.length>5, mab=muitos&&vMatsAb.has(c.id);
+  let mbox='';
+  if(mab){ const fm=semAc(vMatF.trim()).split(/\s+/).filter(Boolean), ms=c.mats.filter(m=>fm.every(w=>semAc(m.t).includes(w))).sort((x,y)=>vCmp(x.t,y.t));
+    mbox='<div class="v-matbox"><div class="v-matcab"><input class="sel sm" id="v-mfiltro" type="search" placeholder="Filtrar materiais" aria-label="Filtrar os materiais do curso" value="'+esc(vMatF)+'"><span class="mut">'+fmt(ms.length)+' de '+fmt(c.mats.length)+' arquivos</span></div>'+
+      '<div class="v-matlista">'+ms.map(m=>'<button class="lk" type="button" data-vacao="pdf" data-c="'+c.id+'" data-arq="'+esc(m.arq)+'" title="'+esc(m.t)+'">'+esc(m.t)+'</button>').join('')+'</div></div>'; }
+  h+='<section class="card"><div class="card-h"><h2>Aulas</h2><span class="sub">'+s.vis+' de '+s.n+' vídeos vistos</span>'+
+    (muitos?'<div class="dir"><button class="btn btn-s sm" type="button" data-vacao="mats-curso" data-c="'+c.id+'" aria-expanded="'+mab+'">Materiais do curso<span class="num mut">'+fmt(c.mats.length)+'</span></button></div>'
+      :c.mats.length?'<div class="dir"><span class="mut">Materiais do curso</span>'+vMatsLinks(c,c.mats)+'</div>':'')+'</div>'+mbox+
     (rows?'<div class="tab-wrap"><table class="tab v-tab v-aulas"><thead><tr><th scope="col">Aula e vídeo</th><th scope="col">Duração</th><th scope="col">Situação</th><th scope="col">Materiais</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       :'<div class="card-b"><div class="vazio"><b>Nenhum vídeo com esse filtro</b>Troque o filtro ou apague a busca.</div></div>')+'</section>';
   return h; }
-function vNotasPagina(){
-  const N=est.vnotas||{}, ws=semAc(vNotasF.trim()).split(/\s+/).filter(Boolean), linhas=[]; let total=0;
-  Object.entries(N).forEach(([id,g])=>{ const x=vIdx[id]; (g.n||[]).forEach(n=>{ total++; const ti=x?x.v.t:g.ti, cur=x?x.c.nome:g.c, au=x?x.a.rot:g.a;
-    if(ws.length&&!ws.every(w=>semAc(n.h+' '+ti+' '+cur+' '+au).includes(w))) return; linhas.push({id,n,ti,cur,au}); }); });
-  linhas.sort((a,b)=>b.n.t-a.n.t);
-  let h='<div class="cab"><div><h1>Anotações das videoaulas</h1><p>'+fmt(total)+(total===1?' anotação':' anotações')+' em '+Object.keys(N).length+(Object.keys(N).length===1?' vídeo':' vídeos')+'. Clique numa linha para abrir o vídeo naquele minuto.</p></div><div class="acoes">'+
-    '<input class="sel" id="vn-filtro" type="search" placeholder="Buscar nas anotações" aria-label="Buscar nas anotações" value="'+esc(vNotasF)+'" style="width:240px"><a class="btn btn-s" href="#videoaulas">Voltar às videoaulas</a></div></div>';
-  h+='<section class="card">'+(linhas.length?'<div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Quando</th><th scope="col">Vídeo</th><th scope="col">Minuto</th><th scope="col">Anotação</th></tr></thead><tbody>'+
-    linhas.map(l=>'<tr tabindex="0" data-href="#videoaulas/v/'+l.id+'/'+l.n.s+'"><td class="mut">'+quandoFoi(l.n.t)+'</td><td class="t"><b style="font-weight:600">'+esc(l.ti||'Vídeo')+'</b><small class="mut" style="display:block">'+esc(l.cur||'')+(l.au?' · '+esc(l.au):'')+'</small></td><td><span class="vn-min num">'+vHms(l.n.s)+'</span></td><td class="t vn-txt">'+esc(l.n.h).replace(/\n/g,'<br>')+'</td></tr>').join('')+'</tbody></table></div>'
-    :'<div class="card-b"><div class="vazio"><b>'+(total?'Nada encontrado':'Nenhuma anotação ainda')+'</b>'+(total?'Nenhuma anotação com essas palavras.':'No vídeo, aperte N para anotar no minuto em que ele está.')+'</div></div>')+'</section>';
-  return h; }
-
 /* ---------- player ---------- */
 function vListaAula(a,idAtual){ return a.vids.map(v=>{ const vis=vVisto(v), pos=vPos(v), d=vDur(v), at=v.id===idAtual;
   return '<li><a class="vc'+(at?' atual':'')+(vis?' visto':'')+'" href="#videoaulas/v/'+v.id+'"'+(at?' aria-current="true"':'')+'><span class="vc-n num" aria-label="'+(vis?'visto':'vídeo '+v.n)+'">'+(vis?'✓':v.n)+'</span><span class="vc-t">'+esc(v.t)+
     (!vis&&pos>5&&d?'<span class="barra"><i style="width:'+Math.min(100,pos/d*100).toFixed(0)+'%"></i></span>':'')+'</span><span class="vc-d num">'+(d?vHms(d):'')+'</span></a></li>'; }).join(''); }
-function vNotasLista(id){ const ns=vNotasDe(id);
-  if(!ns.length) return '<li class="vn-vazio mut">Nenhuma anotação neste vídeo. Cada anotação fica presa no minuto do vídeo; clicando no minuto, o vídeo volta até ali.</li>';
-  return ns.map((n,i)=>'<li class="vn" data-i="'+i+'"><button class="vn-min num" type="button" data-vacao="pular" data-s="'+n.s+'" title="Voltar o vídeo para '+vHms(n.s)+'">'+vHms(n.s)+'</button><div class="vn-txt">'+esc(n.h).replace(/\n/g,'<br>')+'</div>'+
-    '<span class="vn-ac"><button class="lk" type="button" data-vacao="nota-editar" data-i="'+i+'">Editar</button><button class="lk" type="button" data-vacao="nota-apagar" data-i="'+i+'">Apagar</button></span></li>').join(''); }
 function vMatsMenu(c,a,v){ const vm=v.mats, am=a.mats; if(!vm.length&&!am.length) return '';
   const it=m=>'<button type="button" data-vacao="pdf" data-c="'+c.id+'" data-arq="'+esc(m.arq)+'">'+esc(m.t)+'</button>';
   return '<div class="v-pastas vid-mats"><button class="btn btn-s sm" type="button" data-vacao="mats" aria-expanded="false">Materiais<span class="num mut">'+(vm.length+am.length)+'</span></button><div class="menu" id="vid-mats-menu" hidden>'+
     (vm.length?'<div class="lin mut">Deste vídeo</div>'+vm.map(it).join(''):'')+(am.length?(vm.length?'<hr>':'')+'<div class="lin mut">Da '+esc(a.rot)+'</div>'+am.map(it).join(''):'')+'</div></div>'; }
 function vPlayer(id){
   const x=vIdx[id]; if(!x) return '<div class="cab"><div><h1>Vídeo não encontrado</h1><p>A lista ainda não tem este vídeo neste computador. Escolha a pasta na página Videoaulas.</p></div><div class="acoes"><a class="btn btn-p" href="#videoaulas">Ir para as videoaulas</a></div></div>';
-  const {c,a,v,i}=x, d=vDur(v), vel=vVel(), ant=vVizinho(id,-1), prox=vVizinho(id,1), vis=vVisto(v), nn=vNotasDe(id).length;
+  const {c,a,v,i}=x, d=vDur(v), vel=vVel(), ant=vVizinho(id,-1), prox=vVizinho(id,1), vis=vVisto(v);
   const vels=[0.75,1,1.25,1.5,1.75,2,2.5];
-  return '<div class="vid-grid"><section class="vid-esq" aria-label="Vídeo">'+
+  return '<div class="vid-grid'+(vLargo?' largo':'')+'"><section class="vid-esq" aria-label="Vídeo">'+
     '<div class="vid-tela"><video id="vid" controls playsinline preload="metadata"></video><div class="vid-sobre" id="vid-sobre" hidden></div></div>'+
     '<div class="vid-info"><div class="vid-tit"><h1>'+esc(v.t)+'</h1><p class="mut"><a href="#videoaulas/c/'+c.id+'">'+esc(c.nome)+'</a> · '+esc(a.rot)+' · vídeo '+(i+1)+' de '+a.vids.length+(d?' · '+vHms(d):'')+'</p></div>'+
     '<div class="vid-acoes"><a class="btn btn-s sm'+(ant?'':' off')+'" href="'+(ant?'#videoaulas/v/'+ant.v.id:'#videoaulas/c/'+c.id)+'"'+(ant?' aria-label="Vídeo anterior: '+esc(ant.v.t)+'"':' aria-disabled="true" tabindex="-1"')+'>Anterior</a>'+
     '<a class="btn btn-s sm'+(prox?'':' off')+'" href="'+(prox?'#videoaulas/v/'+prox.v.id:'#videoaulas/c/'+c.id)+'"'+(prox?' aria-label="Próximo vídeo: '+esc(prox.v.t)+'"':' aria-disabled="true" tabindex="-1"')+'>Próximo</a>'+
     '<select class="sel sm" id="vid-vel" aria-label="Velocidade">'+vels.map(x=>'<option value="'+x+'"'+(x===vel?' selected':'')+'>'+String(x).replace('.',',')+'x</option>').join('')+'</select>'+
     vMatsMenu(c,a,v)+'<button class="btn btn-s sm v-visto" type="button" data-vacao="visto" aria-pressed="'+vis+'">'+(vis?'Visto':'Marcar como visto')+'</button></div></div>'+
-    '<div class="atalhos"><span><span class="kbd">K</span>pausa e volta</span><span><span class="kbd">J</span><span class="kbd">L</span>volta e avança 10 s</span><span><span class="kbd">N</span>anota no minuto</span><span><span class="kbd">F</span>tela cheia</span><span><span class="kbd">&lt;</span><span class="kbd">&gt;</span>velocidade</span><span>escrevendo: <span class="kbd">Alt K</span> pausa, <span class="kbd">Alt J</span><span class="kbd">Alt L</span> volta e avança</span></div></section>'+
-    '<aside class="card vid-lado" aria-label="Anotações e aulas"><div class="vid-abas"><div class="abas" role="tablist"><button class="aba" type="button" role="tab" data-aba="0" aria-selected="true">Anotações<span class="num" id="vn-cnt">'+(nn||'')+'</span></button><button class="aba" type="button" role="tab" data-aba="1" aria-selected="false">Aulas do curso</button></div></div>'+
-    '<div class="vid-painel" data-painel="0"><div class="vn-novo"><label for="vn-txt" id="vn-rot">Anotar no minuto 0:00</label><textarea id="vn-txt" rows="3" placeholder="Escreva e aperte Enter para guardar. Shift+Enter pula linha."></textarea><div class="vn-pe"><span class="mut"><span class="kbd">Alt T</span> pega o minuto de agora</span><button class="btn btn-p sm" type="button" data-vacao="nota-salvar">Guardar</button></div></div><ol class="vn-lista" id="vn-lista">'+vNotasLista(id)+'</ol></div>'+
+    '<div class="atalhos"><span><span class="kbd">K</span>pausa e volta</span><span><span class="kbd">J</span><span class="kbd">L</span>volta e avança 10 s</span><span><span class="kbd">N</span>marca o minuto no caderno</span><span><span class="kbd">F</span>tela cheia</span><span><span class="kbd">&lt;</span><span class="kbd">&gt;</span>velocidade</span><span>escrevendo no caderno: <span class="kbd">Alt K</span> pausa, <span class="kbd">Alt J</span><span class="kbd">Alt L</span> volta e avança, <span class="kbd">Alt T</span> marca o minuto, <span class="kbd">Esc</span> sai do caderno</span></div></section>'+
+    '<aside class="card vid-lado" aria-label="Caderno e aulas"><div class="vid-abas"><div class="abas" role="tablist"><button class="aba" type="button" role="tab" data-aba="0" aria-selected="true">Caderno</button><button class="aba" type="button" role="tab" data-aba="1" aria-selected="false">Aulas do curso</button></div></div>'+
+    '<div class="vid-painel vk-painel" data-painel="0" id="vk-painel">'+vPainelCaderno(c,a)+'</div>'+
     '<div class="vid-painel" data-painel="1" hidden><select class="sel sm" id="vc-aula" aria-label="Escolher a aula" style="width:100%;margin-bottom:8px">'+c.aulas.map((au,ai)=>{ const sa=vSoma(au.vids); return '<option value="'+ai+'"'+(au===a?' selected':'')+'>'+esc(au.rot)+' · '+sa.vis+' de '+sa.n+' vistos</option>'; }).join('')+'</select><ol class="vc-lista" id="vc-lista">'+vListaAula(a,id)+'</ol></div></aside></div>'; }
 function vVizinho(id,d){ const x=vIdx[id]; if(!x) return null; const L=vidsDe(x.c), i=L.findIndex(v=>v.id===id), v=L[i+d]; return v?vIdx[v.id]:null; }
 function vSobre(txt,botoes){ const s=$('#vid-sobre'); if(!s) return; if(!txt){ s.hidden=true; s.innerHTML=''; return; } s.innerHTML='<span>'+txt+'</span>'+(botoes||''); s.hidden=false; }
 function vSessaoPos(id){ try{ const o=JSON.parse(sessionStorage.getItem('c2-vpos')); return o&&o.id===id?o.s:0; }catch(e){ return 0; } }
 async function vAbrir(id,s){
   vSoltar(); const x=vIdx[id], el=$('#vid'); if(!x||!el) return;
-  const a={id,x,el,u:null,ult:Date.now(),ss:0,notaS:null,auto:null}; vAtual=a; document.title=x.v.t+' · Caderno';
+  const a={id,x,el,u:null,ult:Date.now(),ss:0,auto:null}; vAtual=a; document.title=x.v.t+' · Caderno';
   const p=vPastaDe(x.c);
   if(!p){ vSobre('A pasta deste vídeo saiu da lista. Escolha a pasta de novo na página Videoaulas.','<a class="btn btn-p sm" href="#videoaulas">Ir para as videoaulas</a>'); return; }
   if(vPerm[p.id]!=='granted'){
@@ -3120,23 +3216,24 @@ async function vAbrir(id,s){
     if(ini==null){ const b=Math.max(pr&&!pr[2]?pr[0]:0,vSessaoPos(id)); if(b>5&&b<el.duration-10) ini=b; }
     if(ini) el.currentTime=Math.min(ini,Math.max(0,el.duration-1));
     if(!(x.v.dur>0)&&isFinite(el.duration)){ x.v.dur=Math.round(el.duration); vGuardarCat(); }
-    vRotNota();
     el.play().then(()=>{ if(ini&&s==null) toast('Continuando de '+vHms(ini)+'.'); },()=>{ if(ini) toast('Parou em '+vHms(ini)+'. Aperte K ou o play para continuar.'); }); },{once:true});
-  el.addEventListener('timeupdate',()=>{ if(vAtual!==a) return; if(!el.paused) ultimoUso=Date.now(); vRotNota(); vSalvarPos(a,false);
+  el.addEventListener('timeupdate',()=>{ if(vAtual!==a) return; if(!el.paused) ultimoUso=Date.now(); vSalvarPos(a,false);
     const t=Date.now(); if(t-a.ss>4000){ a.ss=t; try{ sessionStorage.setItem('c2-vpos',JSON.stringify({id,s:Math.floor(el.currentTime)})); }catch(e){} } });
   el.addEventListener('pause',()=>{ if(vAtual===a) vSalvarPos(a,true); });
-  el.addEventListener('seeked',()=>{ if(vAtual===a) vRotNota(); });
   el.addEventListener('play',()=>{ if(vAtual===a){ clearInterval(a.auto); vSobre(null); } });
   el.addEventListener('ended',()=>{ if(vAtual===a) vFim(a); });
   el.addEventListener('ratechange',()=>{ const sl=$('#vid-vel'); if(sl&&vAtual===a&&!el.seeking) sl.value=String(el.playbackRate); });
   el.addEventListener('error',()=>{ if(vAtual!==a||!el.getAttribute('src')) return; const ext=((x.v.arq.match(/\.(\w+)$/)||[])[1]||'').toLowerCase();
     vSobre('O navegador não conseguiu abrir este vídeo'+(ext&&ext!=='mp4'?' (arquivo .'+esc(ext)+')':'')+'. Convertendo para mp4 ele passa a abrir.'); });
   el.src=a.u; }
-function vSalvarPos(a,forcar){ if(!a||!a.el) return; if(window.NUVEM_ESPERA&&!window.NUVEM_PRONTA) return; // nada no salve antes da 1ª sincronização (COMO-FUNCIONA, seção 6) const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
+function vSalvarPos(a,forcar){ if(!a||!a.el||!vPodeGravar()) return;
+  const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
   const P=est.vprog=est.vprog||{}, old=P[a.id]||[0,0,0,0], pos=Math.floor(el.currentTime||0), dur=Math.round(d), visto=old[2]||(pos>=dur*0.92?1:0);
   if(old[0]===pos&&old[1]===dur&&old[2]===visto) return;
   P[a.id]=[pos,dur,visto,agora]; salvar(); if(visto&&!old[2]) vMudouVisto(a.id); }
-function vSoltar(){ const a=vAtual; if(!a) return; vSalvarPos(a,true); vAtual=null; clearInterval(a.auto);
+// solta o vídeo que estava tocando. Um erro ao gravar a posição nunca pode impedir o próximo vídeo de abrir
+// (05/12: um erro aqui deixava o 2º vídeo preto, parado em 0:00)
+function vSoltar(){ const a=vAtual; if(!a) return; vAtual=null; clearInterval(a.auto); try{ vSalvarPos(a,true); }catch(e){ console.error(e); }
   try{ a.el.pause(); a.el.removeAttribute('src'); a.el.load(); }catch(e){} if(a.u) URL.revokeObjectURL(a.u); }
 function vFim(a){ vSalvarPos(a,true); const nx=vVizinho(a.id,1);
   if(!nx){ vSobre('Você chegou ao último vídeo deste curso.','<a class="btn btn-s sm" href="#videoaulas/c/'+a.x.c.id+'">Ver o curso</a>'); return; }
@@ -3147,14 +3244,6 @@ function vFim(a){ vSalvarPos(a,true); const nx=vVizinho(a.id,1);
 function vMudouVisto(id){ const b=$('[data-vacao="visto"]'), vis=vVisto(vIdx[id].v); if(b){ b.setAttribute('aria-pressed',String(vis)); b.textContent=vis?'Visto':'Marcar como visto'; } vAtualizarLista(); }
 function vAtualizarLista(){ const a=vAtual, sl=$('#vc-aula'), l=$('#vc-lista'); if(!a||!sl||!l) return; const c=a.x.c, au=c.aulas[+sl.value]||a.x.a; l.innerHTML=vListaAula(au,a.id);
   [...sl.options].forEach((o,i)=>{ const sa=vSoma(c.aulas[i].vids); o.textContent=c.aulas[i].rot+' · '+sa.vis+' de '+sa.n+' vistos'; }); }
-function vRotNota(){ const a=vAtual, r=$('#vn-rot'); if(!a||!r) return; const s=a.notaS!=null?a.notaS:Math.floor(a.el.currentTime||0); r.textContent=(a.notaS!=null?'Anotação no minuto ':'Anotar no minuto ')+vHms(s); }
-function vMarcarMinuto(){ const a=vAtual; if(!a) return; const t=$('#vn-txt'); if(!t) return; const aba=$('.vid-lado .aba[data-aba="0"]'); if(aba&&aba.getAttribute('aria-selected')!=='true') aba.click();
-  a.notaS=Math.floor(a.el.currentTime||0); vRotNota(); t.focus(); }
-function vGuardarNota(){ const a=vAtual, t=$('#vn-txt'); if(!a||!t) return; const h=t.value.trim(); if(!h){ t.focus(); return; }
-  const s=a.notaS!=null?a.notaS:Math.floor(a.el.currentTime||0), N=est.vnotas=est.vnotas||{}, g=N[a.id]=N[a.id]||{n:[]};
-  g.c=a.x.c.nome; g.a=a.x.a.rot; g.ti=a.x.v.t; g.n.push({s,h,t:Date.now()}); g.n.sort((x,y)=>x.s-y.s); salvar();
-  t.value=''; a.notaS=null; vRotNota(); vRefazerNotas(); }
-function vRefazerNotas(){ const a=vAtual; if(!a) return; const l=$('#vn-lista'), c=$('#vn-cnt'), n=vNotasDe(a.id).length; if(l) l.innerHTML=vNotasLista(a.id); if(c) c.textContent=n||''; }
 function vVelMudar(d){ const a=vAtual; if(!a) return; const vs=[0.75,1,1.25,1.5,1.75,2,2.5]; let i=vs.indexOf(vVel()); if(i<0) i=1; const v=vs[Math.max(0,Math.min(vs.length-1,i+d))]; vVelPor(v); toast('Velocidade '+String(v).replace('.',',')+'x'); }
 function vVelPor(v){ est.vcfg=Object.assign({},est.vcfg,{vel:v}); salvar(); const a=vAtual; if(a){ a.el.defaultPlaybackRate=v; a.el.playbackRate=v; } const sl=$('#vid-vel'); if(sl) sl.value=String(v); }
 function vPular(d){ const a=vAtual; if(!a||!a.el.duration) return; a.el.currentTime=Math.max(0,Math.min(a.el.duration-0.5,a.el.currentTime+d)); }
@@ -3165,22 +3254,282 @@ async function vAbrirPdf(c,arq){ const p=vPastaDe(c); if(!p) return;
   try{ const f=await vArquivo(c,arq), u=URL.createObjectURL(f.type?f:new Blob([f],{type:'application/pdf'})); w.location.href=u; setTimeout(()=>URL.revokeObjectURL(u),120000); }
   catch(e){ if(w) w.close(); toast('Não achei o arquivo. O HD está ligado?'); } }
 
+/* ---------- caderno do curso (05/12, 2ª versão das anotações) ----------
+   Pedido dele: as anotações por minuto, presas a um vídeo, eram limitadas ("pouco recurso de edição"); o caderno tem de
+   ser organizado por curso e aula e seguir de um vídeo para o outro ("iniciar a anotação em um vídeo e continuar em outro").
+   Modelo: caderno › página, como o OneNote, com as marcas de minuto dos cadernos de vídeo. Um caderno por curso; uma página
+   por aula (todos os vídeos da aula escrevem nela), "Geral do curso" e páginas extras que ele cria. No vídeo, o caderno
+   fica ao lado e abre na página da aula; se ele escolher outra página, ela continua escolhida nos vídeos seguintes.
+   - Salve: parte 'vcad-<id do curso>' (uma parte por curso: cada gravação manda para a nuvem só o caderno que mudou)
+     {c: nome do curso, g: grupo, p: {<página>: {n: nome, h: html, w: palavras, t: quando ms, o: ordem}}, x: [páginas extras]}.
+     Páginas: 'geral', 'a:<chave da aula>' e 'x:<id>'. Página de aula que fica vazia sai do salve; a extra fica até ele apagar.
+   - O html passa sempre por vLimpar: parágrafo, título, subtítulo, destaque, listas, negrito, itálico, sublinhado, tachado,
+     marca-texto de 4 cores, linha e a marca de minuto (span.vchip data-v=<id do vídeo> data-s=<segundos>), que leva o
+     vídeo até aquele ponto. Colar de outro lugar também passa por ela.
+   - Grava 1,2 s depois da última tecla, ao trocar de página ou de vídeo e ao sair da página. */
+const VCAD='vcad-';
+const VMARCAS=[['Amarelo','250,204,21'],['Verde','74,222,128'],['Rosa','244,114,182'],['Azul','96,165,250']];
+let vEd=null, vEstT=0, vPagEsc={}, vCadF='', vCadBG='', vMarca=0, vFocarNome=false, vLargo=false;
+try{ vLargo=localStorage.getItem('c2-vklargo')==='1'; }catch(e){}
+const vCadDe=cid=>{ const o=est[VCAD+cid]; return o&&o.p?o:null; };
+function vCadGarante(c){ const k=VCAD+c.id; let o=est[k]; if(!o||!o.p) o=est[k]={p:{},x:[]}; o.c=c.nome; o.g=c.grupo; if(!Array.isArray(o.x)) o.x=[]; return o; }
+function vCadernosTodos(){ return Object.keys(est).filter(k=>k.startsWith(VCAD)&&est[k]&&est[k].p).map(k=>({id:k.slice(VCAD.length),o:est[k]})); }
+function vCadStats(cid){ const o=vCadDe(cid), s={n:0,w:0,t:0}; if(!o) return s; Object.values(o.p).forEach(pg=>{ if(!pg) return; if(pg.h){ s.n++; s.w+=pg.w||0; } if(pg.t>s.t) s.t=pg.t; }); return s; }
+const vCadHref=(cid,pk)=>'#videoaulas/caderno/'+cid+(pk?'/'+encodeURIComponent(pk):'');
+const vPal=t=>(String(t||'').match(/[\p{L}\p{N}]+/gu)||[]).length;
+const vPalRot=w=>w?fmt(w)+(w===1?' palavra':' palavras'):'';
+const vCorpo=h=>new DOMParser().parseFromString('<!doctype html><body>'+(h||'')+'</body>','text/html').body;
+// texto corrido da página (busca e contagem de palavras): blocos separados por espaço, sem as marcas de minuto
+function vTextoPag(h){ const b=vCorpo(h); b.querySelectorAll('.vchip').forEach(x=>x.remove()); b.querySelectorAll('p,h2,h3,li,blockquote').forEach(x=>x.append(' '));
+  b.querySelectorAll('br').forEach(x=>x.replaceWith(' ')); return b.textContent.replace(/\s+/g,' ').trim(); }
+// as páginas, na ordem: Geral, uma por aula, as que sobraram (aula que saiu da pasta; no celular, sem a lista dos vídeos) e as extras
+function vPags(c,o){
+  const L=[{k:'geral',n:'Geral do curso',tipo:'g'}];
+  if(c) c.aulas.forEach((a,ai)=>L.push({k:'a:'+a.k,n:a.rot,tipo:'a',a,ai}));
+  if(o){ const x=o.x||[];
+    Object.keys(o.p).filter(k=>k!=='geral'&&!x.includes(k)&&!L.some(y=>y.k===k)).sort((a,b)=>(o.p[a].o||0)-(o.p[b].o||0)).forEach(k=>L.push({k,n:o.p[k].n||'Página',tipo:'v'}));
+    x.forEach(k=>{ if(o.p[k]) L.push({k,n:o.p[k].n||'Página sem nome',tipo:'x'}); }); }
+  return L; }
+
+/* limpeza do html: só o que a barra do caderno faz; o resto vira texto */
+const VBLOCO={P:'p',DIV:'p',H1:'h2',H2:'h2',H3:'h3',H4:'h3',H5:'h3',H6:'h3',BLOCKQUOTE:'blockquote',UL:'ul',OL:'ol',LI:'li'};
+const VINL={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',S:'s',STRIKE:'s',DEL:'s'};
+const VFORA=/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|EMBED|SVG|MATH|IMG|PICTURE|VIDEO|AUDIO|CANVAS|HEAD|TITLE|META|LINK|NOSCRIPT|SELECT|TEXTAREA|BUTTON|INPUT|FORM)$/;
+function vCorMarca(bg){ const m=String(bg||'').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/); if(!m) return null; const it=VMARCAS.find(x=>x[1]===m[1]+','+m[2]+','+m[3]); return it?it[1]:null; }
+function vLimpar(html){
+  const out=document.createElement('div');
+  const anda=(de,para)=>{ de.childNodes.forEach(n=>{
+    if(n.nodeType===3){ para.appendChild(document.createTextNode(n.nodeValue)); return; }
+    if(n.nodeType!==1||VFORA.test(n.tagName)) return;
+    const tg=n.tagName;
+    if(tg==='BR'||tg==='HR'){ para.appendChild(document.createElement(tg.toLowerCase())); return; }
+    if(n.classList.contains('vchip')){ const v=String(n.dataset.v||'').replace(/[^a-z0-9]/gi,'').slice(0,24); if(!v) return;
+      const s=document.createElement('span'); s.className='vchip'; s.setAttribute('contenteditable','false'); s.dataset.v=v; s.dataset.s=String(Math.max(0,parseInt(n.dataset.s,10)||0));
+      if(n.title) s.title=n.title.slice(0,300); s.textContent=n.textContent.trim().slice(0,90); para.appendChild(s); return; }
+    let alvo=para, t2=VBLOCO[tg]||VINL[tg];
+    if(tg==='DIV'&&n.querySelector('p,div,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,hr')) t2=null; // div que só embrulha blocos some
+    if(t2){ const e=document.createElement(t2); para.appendChild(e); alvo=e; }
+    const fw=n.style?n.style.fontWeight:''; if(!t2&&(fw==='bold'||+fw>=600)){ const e=document.createElement('b'); alvo.appendChild(e); alvo=e; }
+    const cor=vCorMarca(n.style&&n.style.backgroundColor); if(cor){ const e=document.createElement('span'); e.style.backgroundColor='rgba('+cor+',.38)'; alvo.appendChild(e); alvo=e; }
+    anda(n,alvo); }); };
+  anda(vCorpo(html),out);
+  // na raiz, só blocos: texto e marcas soltos (o editor do Chrome deixa alguns) entram num parágrafo; parágrafo vazio sai
+  let run=null;
+  [...out.childNodes].forEach(n=>{ if(n.nodeType===3||!/^(P|H2|H3|UL|OL|LI|BLOCKQUOTE|HR)$/.test(n.tagName)){
+      if(!run&&n.nodeType===3&&!n.nodeValue.trim()){ n.remove(); return; } if(!run){ run=document.createElement('p'); out.insertBefore(run,n); } run.appendChild(n); }
+    else run=null; });
+  out.querySelectorAll('p').forEach(x=>{ if(!x.childNodes.length) x.remove(); });
+  return out.innerHTML.replace(/(<p><br><\/p>){3,}/g,'<p><br></p><p><br></p>'); }
+/* no editor os parágrafos são div: o Chrome põe a lista dentro do bloco do cursor, e lista dentro de <p> não existe em html
+   (some ao recarregar); dentro de <div> vale, e vLimpar tira o div de volta ao gravar */
+const vParaEditor=h=>vLimpar(h).replace(/<p>/g,'<div>').replace(/<\/p>/g,'</div>');
+
+/* gravar uma página */
+function vPagGravar(cid,pk,h,w){
+  const c=vCur[cid], o0=vCadDe(cid), velho=o0&&o0.p[pk], extra=!!(o0&&(o0.x||[]).includes(pk)), vazio=!w&&!/class="vchip"|<hr>|<li>/.test(h);
+  if(vazio&&!velho&&!extra) return;
+  const o=c?vCadGarante(c):o0; if(!o) return;
+  const it=vPags(c,o).find(x=>x.k===pk), nome=it?it.n:(velho&&velho.n)||'Página', ord=it&&it.tipo==='a'?it.ai+1:(velho&&velho.o)||0;
+  if(vazio&&!extra) delete o.p[pk];
+  else { const hh=vazio?'':h; if(velho&&velho.h===hh&&velho.n===nome) return; o.p[pk]={n:nome,h:hh,w,t:Date.now(),o:ord}; }
+  if(!Object.keys(o.p).length&&!o.x.length) delete est[VCAD+cid];
+  salvar(); }
+// as anotações da 1ª versão (uma lista por vídeo, presa no minuto) entram no fim da página da aula, com o título do vídeo
+function vMigrarNotas(){ const N=est.vnotas; if(!N||!vPodeGravar()) return; let mudou=false;
+  Object.keys(N).forEach(id=>{ const x=vIdx[id], g=N[id]; if(!x||!g||!Array.isArray(g.n)) return;
+    const o=vCadGarante(x.c), pk='a:'+x.a.k, pg=o.p[pk]||{n:x.a.rot,h:'',w:0,t:0,o:x.ai+1};
+    pg.h=(pg.h||'')+'<h3>'+esc('Vídeo '+(x.i+1)+': '+x.v.t)+'</h3>'+g.n.map(n=>'<p>'+vChip(x,n.s,pk)+' '+esc(n.h).replace(/\n/g,'<br>')+'</p>').join('');
+    pg.w=vPal(vTextoPag(pg.h)); pg.t=Math.max(pg.t||0,...g.n.map(n=>n.t||0)); o.p[pk]=pg; delete N[id]; mudou=true; });
+  if(!Object.keys(N).length){ delete est.vnotas; mudou=true; }
+  if(mudou) salvar(); }
+
+/* a marca de minuto: "vídeo 3 · 12:40" (na página de outra aula, com o nome da aula na frente) */
+function vChip(x,s,pk){ const mesma=pk==='a:'+x.a.k;
+  return '<span class="vchip" data-v="'+x.v.id+'" data-s="'+s+'" title="'+esc(x.v.t)+' · '+vHms(s)+'">'+esc((mesma?'':vCorta(x.a.rot,26)+' · ')+'vídeo '+(x.i+1)+' · '+vHms(s))+'</span>'; }
+// põe a marca no cursor. Entra sem contenteditable="false" e ganha o atributo depois: com ele, o Chrome tirava a marca de
+// dentro do parágrafo e deixava o cursor antes do espaço (testado 05/12)
+function vPorChip(x,s){ const E=vEd; document.execCommand('insertHTML',false,vChip(x,s,E.pk)+'&nbsp;'); E.el.querySelectorAll('.vchip:not([contenteditable])').forEach(c=>c.setAttribute('contenteditable','false')); }
+function vIrChip(ch){ const id=ch.dataset.v, s=+ch.dataset.s||0;
+  if(vAtual&&vAtual.id===id){ vAtual.el.currentTime=s; vAtual.el.play().catch(()=>{}); return; }
+  if(!vIdx[id]){ toast(VCEL?'O vídeo abre no computador, com o HD ligado.':'Este vídeo não está na lista deste computador.'); return; }
+  location.hash='#videoaulas/v/'+id+'/'+s; }
+
+/* a barra e o editor */
+const VI={
+  des:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', ref:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+  ul:'<circle cx="5" cy="7" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="17" r="1" fill="currentColor"/><path d="M9.5 7H20M9.5 12H20M9.5 17H20"/>',
+  ol:'<path d="M4 4.5h1.5V9M4 9h3M4 14c.3-.6.9-1 1.6-1 .8 0 1.4.5 1.4 1.2 0 1.3-3 2-3 3.8h3M10.5 7H20M10.5 12H20M10.5 17H20"/>',
+  in:'<path d="M11 6h9M11 12h9M11 18h9M4 9l3 3-3 3"/>', out:'<path d="M11 6h9M11 12h9M11 18h9M7 9l-3 3 3 3"/>',
+  hr:'<path d="M3 12h18"/><path d="M7 6.5h10M7 17.5h10" opacity=".45"/>',
+  lim:'<path d="M5 5h11M10.5 5 8 19M5 19h6M15 13l6 6M21 13l-6 6"/>',
+  marca:'<path d="m14.5 4.5 5 5L11 18H6v-5z"/><path d="M4 21h16" opacity=".45"/>',
+  largo:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/>',
+  abrir:'<path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' };
+const vIco=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+VI[k]+'</svg>';
+const vB=(ac,rot,cont,atalho,extra)=>'<button class="vk-b" type="button" data-vk="'+ac+'" aria-label="'+rot+'" title="'+rot+(atalho?' ('+atalho+')':'')+'"'+(extra||'')+'>'+cont+'</button>';
+function vBarra(player){
+  const m=VMARCAS[vMarca];
+  return '<div class="vk-barra" role="toolbar" aria-label="Formatação do caderno">'+
+    vB('undo','Desfazer',vIco('des'),'Ctrl+Z')+vB('redo','Refazer',vIco('ref'),'Ctrl+Y')+'<span class="vk-sep"></span>'+
+    '<select class="sel sm vk-bloco" data-vk="bloco" aria-label="Tipo de texto" title="Tipo de texto (# e espaço: título; ## e espaço: subtítulo; &gt; e espaço: destaque)"><option value="div">Texto</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="blockquote">Destaque</option></select>'+
+    vB('bold','Negrito','<b>N</b>','Ctrl+B',' aria-pressed="false"')+vB('italic','Itálico','<i>I</i>','Ctrl+I',' aria-pressed="false"')+vB('underline','Sublinhado','<u>S</u>','Ctrl+U',' aria-pressed="false"')+
+    '<span class="vk-mg">'+vB('marca','Marca-texto '+m[0].toLowerCase(),vIco('marca')+'<i class="vk-cor" style="background:rgb('+m[1]+')"></i>')+
+      vB('marca-menu','Escolher a cor do marca-texto','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>','',' aria-expanded="false" aria-haspopup="true"')+
+      '<div class="menu vk-menu" hidden>'+VMARCAS.map((x,i)=>'<button type="button" data-vk="cor" data-i="'+i+'"><i class="vk-cor" style="background:rgb('+x[1]+')"></i>'+x[0]+'</button>').join('')+'<hr><button type="button" data-vk="tira-marca">Tirar o marca-texto</button></div></span>'+
+    '<span class="vk-sep"></span>'+vB('insertUnorderedList','Lista com pontos',vIco('ul'),'- e espaço')+vB('insertOrderedList','Lista numerada',vIco('ol'),'1. e espaço')+
+    vB('outdent','Diminuir o recuo',vIco('out'),'Shift+Tab')+vB('indent','Aumentar o recuo',vIco('in'),'Tab')+vB('insertHorizontalRule','Linha divisória',vIco('hr'))+vB('removeFormat','Limpar a formatação',vIco('lim'))+
+    (player?'<span class="vk-sep"></span>'+vB('minuto','Marcar o minuto do vídeo','<svg class="i" aria-hidden="true"><use href="#i-relogio"/></svg><span>Minuto</span>','N')+vB('video','Pôr o título do vídeo na página','<svg class="i" aria-hidden="true"><use href="#i-video"/></svg><span>Vídeo</span>'):'')+
+  '</div>'; }
+function vEditorHtml(cid,pk,player){
+  const o=vCadDe(cid), pg=o&&o.p[pk], pode=vPodeGravar();
+  return '<div class="vk'+(player?' vk-p':'')+'" data-cid="'+cid+'" data-pk="'+esc(pk)+'">'+vBarra(player)+
+    '<div class="vk-ed" id="vk-ed" contenteditable="'+(pode?'true':'false')+'" role="textbox" aria-multiline="true" aria-label="Página do caderno" spellcheck="true" data-ph="'+
+      (player?'Escreva aqui. A página é da aula inteira: o próximo vídeo continua nela. Aperte N para marcar o minuto.':'Escreva aqui.')+'">'+(pg&&pg.h?vParaEditor(pg.h):'<div><br></div>')+'</div>'+
+    '<div class="vk-pe"><span id="vk-st">'+(pode?(pg&&pg.t?'Guardado '+quandoFoi(pg.t):'Guarda sozinho enquanto você escreve'):'Sincronizando com a nuvem…')+'</span><span class="num" id="vk-w">'+vPalRot(pg&&pg.h?pg.w:0)+'</span></div></div>'; }
+// no vídeo: a página da aula do vídeo, ou a que ele escolheu neste curso
+function vPainelCaderno(c,a){ const pk=vPagEsc[c.id]||('a:'+a.k), o=vCadDe(c.id), L=vPags(c,o);
+  const op=x=>{ const pg=o&&o.p[x.k]; return '<option value="'+esc(x.k)+'"'+(x.k===pk?' selected':'')+'>'+esc(x.n)+(pg&&pg.h?' · '+vPalRot(pg.w||0):'')+'</option>'; };
+  const gr=(t,xs)=>xs.length?'<optgroup label="'+t+'">'+xs.map(op).join('')+'</optgroup>':'';
+  return '<div class="vk-topo"><select class="sel sm" id="vk-pag" aria-label="Página do caderno">'+gr('Curso',L.filter(x=>x.tipo==='g'))+gr('Aulas',L.filter(x=>x.tipo==='a'||x.tipo==='v'))+gr('Páginas extras',L.filter(x=>x.tipo==='x'))+'</select>'+
+    '<button class="vk-b" type="button" data-vacao="largo" aria-pressed="'+vLargo+'" aria-label="Caderno largo" title="Caderno largo (o vídeo fica menor)">'+vIco('largo')+'</button>'+
+    '<a class="vk-b" href="'+vCadHref(c.id,pk)+'" aria-label="Abrir o caderno inteiro" title="Abrir o caderno inteiro">'+vIco('abrir')+'</a></div>'+vEditorHtml(c.id,pk,true); }
+
+/* o editor na tela: um por vez (vEd) */
+function vEdLigar(){ const el=$('#vk-ed'); if(!el){ vEd=null; return; } if(vEd&&vEd.el===el) return;
+  vEd={cid:el.closest('.vk').dataset.cid,pk:el.closest('.vk').dataset.pk,el,box:el.closest('.vk'),t:null,sujo:false,rng:null};
+  try{ document.execCommand('defaultParagraphSeparator',false,'div'); }catch(e){}
+  vEdVazio(); }
+function vEdVazio(){ const E=vEd; if(E) E.el.classList.toggle('vazio',!E.el.textContent.trim()&&!E.el.querySelector('.vchip,hr,li')); }
+function vEdStatus(t,w){ const E=vEd; if(!E) return; const s=$('#vk-st',E.box), n=$('#vk-w',E.box); if(s) s.textContent=t; if(n&&w!=null) n.textContent=vPalRot(w); }
+function vEdMudou(){ const E=vEd; if(!E) return; E.sujo=true; vEdVazio(); vEdStatus('Guardando…'); clearTimeout(E.t); E.t=setTimeout(()=>vEdGuardar(E),1200); }
+function vEdGuardar(E){ E=E||vEd; if(!E||!E.sujo) return; clearTimeout(E.t);
+  if(!vPodeGravar()){ if(E===vEd){ vEdStatus('Esperando a nuvem para guardar…'); E.t=setTimeout(()=>vEdGuardar(E),2000); } return; }
+  const h=vLimpar(E.el.innerHTML), w=vPal(vTextoPag(h)); vPagGravar(E.cid,E.pk,h,w); E.sujo=false;
+  if(E===vEd) vEdStatus('Guardado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),w); }
+const vEdFlush=()=>{ if(vEd&&vEd.sujo) vEdGuardar(vEd); };
+// põe o cursor no editor: onde ele estava (fim=false) ou no fim da página
+function vEdFoco(fim){ const E=vEd; if(!E) return false; if(E.el.contentEditable!=='true'){ toast('Espere a nuvem sincronizar para escrever.'); return false; }
+  if(document.activeElement!==E.el) E.el.focus({preventScroll:true});
+  const s=getSelection(); let r=E.rng;
+  if(fim||!r||!E.el.contains(r.startContainer)){ r=document.createRange(); r.selectNodeContents(E.el.lastElementChild||E.el); r.collapse(false); }
+  s.removeAllRanges(); s.addRange(r); return true; }
+function vBlocoDe(n,raiz){ while(n&&n!==raiz){ if(n.nodeType===1&&/^(P|H2|H3|LI|BLOCKQUOTE|DIV)$/.test(n.tagName)) return n; n=n.parentNode; } return raiz; }
+// linha nova no fim do bloco do cursor, se ele já tiver texto
+function vLinhaNova(){ const E=vEd, s=getSelection(), b=vBlocoDe(s.anchorNode,E.el); if(!b||b===E.el) return;
+  const r=document.createRange(); r.selectNodeContents(b); r.collapse(false); s.removeAllRanges(); s.addRange(r);
+  if(b.textContent.trim()||b.querySelector('.vchip')) document.execCommand('insertParagraph'); }
+// marca o minuto do vídeo: escrevendo, no ponto do cursor; vindo do atalho N (fora do caderno), numa linha nova
+function vInserirMinuto(){ const a=vAtual, E=vEd; if(!a||!E) return; const escrevendo=document.activeElement===E.el;
+  if(!vEdFoco(false)) return; if(!escrevendo) vLinhaNova();
+  vPorChip(a.x,Math.floor(a.el.currentTime||0)); vEdMudou(); }
+// título do vídeo (subtítulo) e, embaixo, uma linha que começa no minuto de agora
+function vInserirVideo(){ const a=vAtual, E=vEd; if(!a||!E||!vEdFoco(false)) return; vLinhaNova();
+  document.execCommand('formatBlock',false,'h3'); document.execCommand('insertText',false,'Vídeo '+(a.x.i+1)+': '+a.x.v.t);
+  document.execCommand('insertParagraph'); vPorChip(a.x,Math.floor(a.el.currentTime||0)); vEdMudou(); }
+// atalhos de escrita: "- " ou "* " lista, "1. " lista numerada, "# " título, "## " subtítulo, "> " destaque
+function vAtalhoMd(e){ const E=vEd, s=getSelection(); if(!s.isCollapsed||!s.rangeCount) return false;
+  const b=vBlocoDe(s.anchorNode,E.el); if(!b||b===E.el||!/^(P|DIV)$/.test(b.tagName)) return false;
+  const r=document.createRange(); r.setStart(b,0); r.setEnd(s.anchorNode,s.anchorOffset); const t=r.toString();
+  const m={'-':'ul','*':'ul','•':'ul','1.':'ol','#':'h2','##':'h3','>':'blockquote'}[t]; if(!m) return false;
+  e.preventDefault(); for(let i=0;i<t.length;i++) s.modify('extend','backward','character'); document.execCommand('delete');
+  if(m==='ul') document.execCommand('insertUnorderedList'); else if(m==='ol') document.execCommand('insertOrderedList'); else document.execCommand('formatBlock',false,m);
+  vEdMudou(); vEdEstado(); return true; }
+function vEdEstado(){ const E=vEd; if(!E) return;
+  ['bold','italic','underline'].forEach(c=>{ const b=$('[data-vk="'+c+'"]',E.box); if(b) b.setAttribute('aria-pressed',String(document.queryCommandState(c))); });
+  const sl=$('.vk-bloco',E.box); if(sl&&document.activeElement!==sl){ let v=String(document.queryCommandValue('formatBlock')||'p').toLowerCase(); if(!['h2','h3','blockquote'].includes(v)) v='div'; sl.value=v; } }
+function vCmd(b){ const E=vEd; if(!E) return; const ac=b.dataset.vk, menu=$('.vk-menu',E.box), mb=$('[data-vk="marca-menu"]',E.box);
+  if(ac==='marca-menu'){ menu.hidden=!menu.hidden; mb.setAttribute('aria-expanded',String(!menu.hidden)); return; }
+  if(menu&&!menu.hidden){ menu.hidden=true; mb.setAttribute('aria-expanded','false'); }
+  if(ac==='minuto'){ vInserirMinuto(); return; } if(ac==='video'){ vInserirVideo(); return; }
+  if(!vEdFoco(false)) return;
+  if(ac==='cor'){ vMarca=+b.dataset.i||0; const m=VMARCAS[vMarca], bm=$('[data-vk="marca"]',E.box); if(bm){ bm.setAttribute('aria-label','Marca-texto '+m[0].toLowerCase()); bm.title='Marca-texto '+m[0].toLowerCase(); $('.vk-cor',bm).style.background='rgb('+m[1]+')'; } }
+  if(ac==='cor'||ac==='marca'||ac==='tira-marca'){ document.execCommand('styleWithCSS',false,true); document.execCommand('hiliteColor',false,ac==='tira-marca'?'transparent':'rgba('+VMARCAS[vMarca][1]+',.38)'); document.execCommand('styleWithCSS',false,false); }
+  else if(ac==='bloco') document.execCommand('formatBlock',false,b.value);
+  else document.execCommand(ac,false,null);
+  vEdMudou(); vEdEstado(); }
+
+/* página do caderno inteiro: as páginas à esquerda, a página escolhida à direita */
+function vCadernoPag(cid,pkPed){
+  const c=vCur[cid], o=vCadDe(cid);
+  if(!c&&!o) return '<div class="cab"><div><h1>Caderno não encontrado</h1><p>O curso pode ter saído da pasta deste computador.</p></div><div class="acoes"><a class="btn btn-p" href="#videoaulas/cadernos">Ver os cadernos</a></div></div>';
+  const L=vPags(c,o), st=vCadStats(cid), nome=c?c.nome:o.c, grupo=c?c.grupo:o.g;
+  let pk=pkPed&&L.some(x=>x.k===pkPed)?pkPed:null;
+  if(!pk&&o){ let t=0; L.forEach(x=>{ const pg=o.p[x.k]; if(pg&&pg.h&&pg.t>t){ t=pg.t; pk=x.k; } }); } // sem página no endereço: a última escrita
+  if(!pk) pk=(L.find(x=>x.tipo==='a')||L[0]).k;
+  const it=L.find(x=>x.k===pk), pg=o&&o.p[pk], ws=semAc(vCadF.trim()).split(/\s+/).filter(Boolean), achou={};
+  if(ws.length) L.forEach(x=>{ const p=o&&o.p[x.k], t=semAc(x.n+' '+(p&&p.h?vTextoPag(p.h):'')); achou[x.k]=ws.every(w=>t.includes(w)); });
+  const vis=L.filter(x=>!ws.length||achou[x.k]), nAchou=ws.length?vis.length:0;
+  const item=x=>{ const p=o&&o.p[x.k], tem=p&&p.h; return '<li><a class="vk-it'+(x.k===pk?' atual':'')+(tem?'':' vazia')+'" href="'+vCadHref(cid,x.k)+'"'+(x.k===pk?' aria-current="page"':'')+'><span class="t">'+esc(x.n)+'</span><span class="m num">'+(tem?vPalRot(p.w||0)||'marcas':'vazia')+'</span>'+(x.a&&x.a.topo?'<span class="tp">'+esc(x.a.topo)+'</span>':'')+'</a></li>'; };
+  const grupoL=(tit,xs,botao)=>xs.length||botao?'<div class="vk-gr"><p class="vk-grt">'+tit+'</p>'+(xs.length?'<ul>'+xs.map(item).join('')+'</ul>':'')+(botao||'')+'</div>':'';
+  let h='<div class="cab"><div><p class="mut" style="margin:0 0 6px">'+esc(grupo||'')+'</p><h1>Caderno: '+esc(nome)+'</h1><p>'+
+    (st.n?st.n+(st.n===1?' página escrita':' páginas escritas')+' · '+vPalRot(st.w)+' · última edição '+quandoFoi(st.t):'Uma página para cada aula. Os vídeos da mesma aula escrevem na mesma página.')+'</p></div><div class="acoes">'+
+    '<input class="sel" id="vk-busca" type="search" placeholder="Buscar neste caderno" aria-label="Buscar neste caderno" value="'+esc(vCadF)+'" style="width:220px">'+
+    (c?'<a class="btn btn-s" href="#videoaulas/c/'+c.id+'">Ver o curso</a>':'')+'<a class="btn btn-s" href="#videoaulas/cadernos">Todos os cadernos</a></div></div>';
+  let ph='<div class="vk-pgcab">';
+  if(it.tipo==='x') ph+='<input class="vk-nome" id="vk-nome" value="'+esc(it.n)+'" aria-label="Nome da página" maxlength="80"><button class="btn btn-g sm" type="button" data-vacao="cad-apagar" data-c="'+cid+'" data-k="'+esc(pk)+'">Apagar página</button>';
+  else { ph+='<div class="vk-pgt"><h2>'+esc(it.n)+'</h2><p class="mut">'+(it.tipo==='g'?'O que vale para o curso inteiro':it.tipo==='a'?(it.a.topo?esc(it.a.topo)+' · ':'')+'aula '+(it.ai+1)+' de '+c.aulas.length+' · '+it.a.vids.length+(it.a.vids.length===1?' vídeo':' vídeos'):c?'Esta aula não está mais na pasta do HD':'Página da aula')+(pg&&pg.t?' · editada '+quandoFoi(pg.t):'')+'</p></div>';
+    if(it.tipo==='a'){ const cv=vContinuarDe(it.a.vids)||it.a.vids[0]; if(cv) ph+='<a class="btn btn-s sm" href="#videoaulas/v/'+cv.id+'">'+(it.a.vids.some(v=>vVisto(v)||vPos(v)>5)?'Continuar a aula':'Assistir à aula')+'</a>'; } }
+  ph+='</div>';
+  h+='<div class="vk-grid"><nav class="card vk-ind" aria-label="Páginas do caderno">'+
+    '<select class="sel vk-indsel" id="vk-indsel" aria-label="Página do caderno">'+L.map(x=>'<option value="'+esc(x.k)+'"'+(x.k===pk?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'+
+    (ws.length?'<p class="vk-res">'+(nAchou?nAchou+(nAchou===1?' página tem':' páginas têm')+' “'+esc(vCadF.trim())+'”':'Nenhuma página tem “'+esc(vCadF.trim())+'”')+'</p>':'')+
+    grupoL('Curso',vis.filter(x=>x.tipo==='g'))+grupoL('Aulas',vis.filter(x=>x.tipo==='a'||x.tipo==='v'))+
+    grupoL('Páginas extras',vis.filter(x=>x.tipo==='x'),'<button class="btn btn-g sm vk-nova" type="button" data-vacao="cad-nova" data-c="'+cid+'">+ Nova página</button>')+'</nav>'+
+    '<section class="card vk-pg" aria-label="'+esc(it.n)+'">'+ph+vEditorHtml(cid,pk,false)+'</section></div>';
+  return h; }
+// lista de todos os cadernos, com busca em todas as páginas
+function vCadernosPag(){
+  const ids=[...new Set(vCat.cursos.map(c=>c.id).concat(vCadernosTodos().map(x=>x.id)))];
+  const ls=ids.map(id=>{ const c=vCur[id], o=vCadDe(id); return {id,c,o,st:vCadStats(id),nome:c?c.nome:o.c,grupo:c?c.grupo:o.g,total:vPags(c,o).length}; })
+    .sort((a,b)=>(b.st.t-a.st.t)||vCmp(a.grupo||'',b.grupo||'')||vCmp(a.nome,b.nome));
+  const tot=ls.reduce((s,x)=>s+x.st.n,0), ws=semAc(vCadBG.trim()).split(/\s+/).filter(Boolean);
+  let h='<div class="cab"><div><h1>Cadernos das videoaulas</h1><p>Um caderno por curso, com uma página para cada aula'+(tot?' · '+tot+(tot===1?' página escrita':' páginas escritas'):'')+'.</p></div><div class="acoes">'+
+    '<input class="sel" id="vk-bg" type="search" placeholder="Buscar em todos os cadernos" aria-label="Buscar em todos os cadernos" value="'+esc(vCadBG)+'" style="width:260px"><a class="btn btn-s" href="#videoaulas">Voltar às videoaulas</a></div></div>';
+  if(ws.length){ const res=[];
+    ls.forEach(x=>{ if(!x.o) return; vPags(x.c,x.o).forEach(pp=>{ const pg=x.o.p[pp.k]; if(!pg||!pg.h) return; const t=vTextoPag(pg.h), s=semAc(t);
+      if(!ws.every(w=>s.includes(w)||semAc(pp.n+' '+x.nome).includes(w))) return; const i=Math.max(0,s.indexOf(ws[0]));
+      res.push({x,pp,pg,tr:(i>60?'…':'')+t.slice(Math.max(0,i-60),i+140)+(t.length>i+140?'…':'')}); }); });
+    return h+'<section class="card"><div class="card-h"><h2>Busca</h2><span class="sub">'+res.length+(res.length===1?' página':' páginas')+' com “'+esc(vCadBG.trim())+'”</span></div>'+
+      (res.length?'<div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Página</th><th scope="col">Trecho</th><th scope="col">Última edição</th></tr></thead><tbody>'+
+        res.map(r=>'<tr tabindex="0" data-href="'+vCadHref(r.x.id,r.pp.k)+'"><td class="t" style="min-width:220px"><b style="font-weight:600">'+esc(r.pp.n)+'</b><small class="mut" style="display:block">'+esc(r.x.nome)+'</small></td><td class="t tx2">'+esc(r.tr)+'</td><td class="mut">'+quandoFoi(r.pg.t)+'</td></tr>').join('')+'</tbody></table></div>'
+        :'<div class="card-b"><div class="vazio"><b>Nada encontrado</b>Nenhuma página com essas palavras.</div></div>')+'</section>'; }
+  if(!ls.length) return h+'<section class="card"><div class="vazio"><b>Nenhum caderno ainda</b>Escolha a pasta das videoaulas: cada curso ganha um caderno, com uma página para cada aula.</div></section>';
+  return h+'<section class="card"><div class="tab-wrap"><table class="tab clica v-tab"><thead><tr><th scope="col">Curso</th><th scope="col">Páginas escritas</th><th scope="col">Palavras</th><th scope="col">Última edição</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead><tbody>'+
+    ls.map(x=>'<tr tabindex="0" data-href="'+vCadHref(x.id)+'"><td class="t"><a href="'+vCadHref(x.id)+'" style="color:var(--tx);font-weight:600">'+esc(x.nome)+'</a><small class="mut" style="display:block">'+esc(x.grupo||'')+'</small></td>'+
+      '<td class="num'+(x.st.n?'':' mut')+'">'+x.st.n+' de '+x.total+'</td><td class="num'+(x.st.w?'':' mut')+'">'+fmt(x.st.w)+'</td><td class="mut">'+quandoFoi(x.st.t)+'</td><td style="text-align:right"><a class="btn btn-s sm" href="'+vCadHref(x.id)+'">Abrir</a></td></tr>').join('')+'</tbody></table></div></section>'; }
+
 /* ---------- tela, trilha e eventos ---------- */
 TELAS.videoaulas={t:'Videoaulas',get compacto(){ return partesHash()[1]==='v'; },
   trilha(p){ const L='<a href="#videoaulas">Videoaulas</a><span aria-hidden="true">›</span>';
     if(p[0]==='c'&&vCur[p[1]]){ const c=vCur[p[1]]; return L+'<span>'+esc(c.grupo)+'</span><span aria-hidden="true">›</span><b>'+esc(c.nome)+'</b>'; }
     if(p[0]==='v'&&vIdx[p[1]]){ const x=vIdx[p[1]]; return L+'<a href="#videoaulas/c/'+x.c.id+'">'+esc(x.c.nome)+'</a><span aria-hidden="true">›</span><b>'+esc(x.a.rot)+' · vídeo '+(x.i+1)+'</b>'; }
-    if(p[0]==='notas') return L+'<b>Anotações</b>';
+    if(p[0]==='caderno'){ const c=vCur[p[1]], o=vCadDe(p[1]); return L+'<a href="#videoaulas/cadernos">Cadernos</a><span aria-hidden="true">›</span><b>'+esc(c?c.nome:o?o.c:'Caderno')+'</b>'; }
+    if(p[0]==='cadernos'||p[0]==='notas') return L+'<b>Cadernos</b>';
     return '<b>Videoaulas</b>'; },
-  depois(p){ if(p[0]==='v') vAbrir(p[1],p[2]!=null&&p[2]!==''&&!isNaN(+p[2])?+p[2]:null); },
-  r(p){ if(!vPronto) return '<div class="cab"><div><h1>Videoaulas</h1><p>Carregando…</p></div></div>';
-    if(p[0]==='c') return vCurso(p[1]); if(p[0]==='v') return vPlayer(p[1]); if(p[0]==='notas') return vNotasPagina(); return vBiblioteca(); } };
-window.addEventListener('hashchange',()=>{ if(!vNoPlayer()) vSoltar(); const p=partesHash(); if(p[0]!=='videoaulas'||p[1]!=='c') vFiltroC=''; vMenuP=false; });
-addEventListener('pagehide',()=>{ if(vAtual) vSalvarPos(vAtual,true); });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&vAtual) vSalvarPos(vAtual,true); });
+  depois(p){ if(p[0]==='v') vAbrir(p[1],p[2]!=null&&p[2]!==''&&!isNaN(+p[2])?+p[2]:null); vEdLigar();
+    if(vFocarNome){ vFocarNome=false; const n=$('#vk-nome'); if(n){ n.focus(); n.select(); } } },
+  // antes de desenhar de novo, o que foi escrito no caderno vai para o salve (senão a página nova leria a versão velha)
+  r(p){ vEdFlush(); if(!vPronto) return '<div class="cab"><div><h1>Videoaulas</h1><p>Carregando…</p></div></div>';
+    if(p[0]==='c') return vCurso(p[1]); if(p[0]==='v') return vPlayer(p[1]); if(p[0]==='caderno') return vCadernoPag(p[1],p[2]);
+    if(p[0]==='cadernos'||p[0]==='notas') return vCadernosPag(); return vBiblioteca(); } };
+window.addEventListener('hashchange',()=>{ if(!vNoPlayer()) vSoltar(); vEdFlush(); const p=partesHash();
+  if(p[0]!=='videoaulas'||p[1]!=='c'){ vFiltroC=''; vMatF=''; } if(p[0]!=='videoaulas'||p[1]!=='caderno') vCadF=''; if(p[0]!=='videoaulas') vEd=null; vMenuP=false; });
+addEventListener('pagehide',()=>{ if(vAtual) vSalvarPos(vAtual,true); vEdFlush(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) return; if(vAtual) vSalvarPos(vAtual,true); vEdFlush(); });
+addEventListener('nuvem-pronta',()=>{ vMigrarNotas(); if(vEd&&vEd.el.contentEditable!=='true'){ vEd.el.contentEditable='true'; vEdStatus('Guarda sozinho enquanto você escreve'); } });
+// os botões da barra não tiram o cursor do caderno
+document.addEventListener('mousedown',e=>{ if(e.target.closest&&e.target.closest('.vk-barra .vk-b,.vk-menu button')) e.preventDefault(); });
+document.addEventListener('selectionchange',()=>{ const E=vEd; if(!E) return; const s=getSelection();
+  if(s.rangeCount&&E.el.contains(s.anchorNode)){ E.rng=s.getRangeAt(0).cloneRange(); if(!vEstT) vEstT=requestAnimationFrame(()=>{ vEstT=0; vEdEstado(); }); } });
+document.addEventListener('paste',e=>{ const E=vEd; if(!E||!E.el.contains(e.target)) return; const cd=e.clipboardData; if(!cd) return; e.preventDefault();
+  const h=cd.getData('text/html'); if(h) document.execCommand('insertHTML',false,vParaEditor(h)); else document.execCommand('insertText',false,cd.getData('text/plain')); vEdMudou(); });
+document.addEventListener('drop',e=>{ const E=vEd; if(E&&E.el.contains(e.target)&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length) e.preventDefault(); });
 document.addEventListener('click',e=>{
   if(vMenuP&&!e.target.closest('.v-pastas')){ vMenuP=false; vRedesenhar(); }
   const mm=$('#vid-mats-menu'); if(mm&&!mm.hidden&&!e.target.closest('.vid-mats')){ mm.hidden=true; const bb=$('[data-vacao="mats"]'); if(bb) bb.setAttribute('aria-expanded','false'); }
+  const km=$('.vk-menu'); if(km&&!km.hidden&&!e.target.closest('.vk-mg')){ km.hidden=true; const kb=$('[data-vk="marca-menu"]'); if(kb) kb.setAttribute('aria-expanded','false'); }
+  const ch=e.target.closest&&e.target.closest('.vchip'); if(ch&&ch.closest('#vista')){ e.preventDefault(); vIrChip(ch); return; }
+  const kb=e.target.closest&&e.target.closest('button[data-vk]'); if(kb){ vCmd(kb); return; }
   const b=e.target.closest&&e.target.closest('[data-vacao],[data-vtog],[data-vtoga]'); if(!b) return;
   if(b.dataset.vtog!==undefined){ const k=b.dataset.vtog; if(vFechadas.has(k)) vFechadas.delete(k); else vFechadas.add(k); try{ localStorage.setItem('c2-vfechadas',JSON.stringify([...vFechadas])); }catch(x){} desenhar(true); return; }
   if(b.dataset.vtoga!==undefined){ const [cid,k]=b.dataset.vtoga.split('|'), s=vAbertas[cid]=vAbertas[cid]||new Set(); if(s.has(k)) s.delete(k); else s.add(k); desenhar(true); return; }
@@ -3191,40 +3540,47 @@ document.addEventListener('click',e=>{
   if(ac==='liberar-tocar'&&p){ vLiberar(p).then(ok=>{ if(ok){ vLerPasta(p); const q=partesHash(); vAbrir(q[2],null); } }); return; }
   if(ac==='tentar'){ const q=partesHash(); vAbrir(q[2],null); return; }
   if(ac==='reler'&&p){ vMenuP=false; if(vPerm[p.id]==='granted'||vSoltos[p.id]) vLerPasta(p); else if(p.h) vLiberar(p).then(ok=>{ if(ok) vLerPasta(p); else desenhar(true); }); else vEscolher(); return; }
-  if(ac==='tirar'&&p){ vPastas=vPastas.filter(x=>x!==p); delete vSoltos[p.id]; vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id); vIndexar(); vSalvarPastas(); vPut('catalogo',vCat); vMenuP=false; desenhar(true); toast('Pasta tirada da lista. O progresso e as anotações continuam guardados.'); return; }
+  if(ac==='tirar'&&p){ vPastas=vPastas.filter(x=>x!==p); delete vSoltos[p.id]; vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id); vIndexar(); vSalvarPastas(); vPut('catalogo',vCat); vMenuP=false; desenhar(true); toast('Pasta tirada da lista. O progresso e os cadernos continuam guardados.'); return; }
   if(ac==='aulas-todas'){ const c=vCur[partesHash()[2]]; if(!c) return; const s=vAbertas[c.id]=vAbertas[c.id]||new Set(); if(s.size===c.aulas.length) s.clear(); else c.aulas.forEach(a=>s.add(a.k)); desenhar(true); return; }
+  if(ac==='mats-curso'){ const id=b.dataset.c; if(vMatsAb.has(id)) vMatsAb.delete(id); else vMatsAb.add(id); desenhar(true); return; }
   if(ac==='pdf'){ e.preventDefault(); e.stopPropagation(); const c=vCur[b.dataset.c]; if(c) vAbrirPdf(c,b.dataset.arq); const mm2=$('#vid-mats-menu'); if(mm2) mm2.hidden=true; return; }
   if(ac==='mats'){ const m=$('#vid-mats-menu'); if(m){ m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); } return; }
+  if(ac==='largo'){ vLargo=!vLargo; try{ localStorage.setItem('c2-vklargo',vLargo?'1':'0'); }catch(x){} const g=$('.vid-grid'); if(g) g.classList.toggle('largo',vLargo); b.setAttribute('aria-pressed',String(vLargo)); return; }
+  if(ac==='cad-nova'){ if(!vPodeGravar()){ toast('Espere a nuvem sincronizar.'); return; } const c=vCur[b.dataset.c], o=c?vCadGarante(c):vCadDe(b.dataset.c); if(!o) return;
+    const k='x:'+Date.now().toString(36); o.p[k]={n:'Página nova',h:'',w:0,t:Date.now(),o:0}; o.x.push(k); salvar(); vFocarNome=true; location.hash=vCadHref(b.dataset.c,k); return; }
+  if(ac==='cad-apagar'){ if(!b.dataset.conf){ b.dataset.conf='1'; b.textContent='Apagar mesmo? A página e o que está nela somem'; b.classList.add('bad'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.conf; b.textContent='Apagar página'; b.classList.remove('bad'); } },5000); return; }
+    const o=vCadDe(b.dataset.c), k=b.dataset.k; if(!o||!vPodeGravar()) return; if(vEd&&vEd.pk===k){ vEd.sujo=false; clearTimeout(vEd.t); }
+    delete o.p[k]; o.x=o.x.filter(x=>x!==k); if(!Object.keys(o.p).length&&!o.x.length) delete est[VCAD+b.dataset.c]; salvar(); toast('Página apagada.'); location.hash=vCadHref(b.dataset.c); return; }
   const a=vAtual; if(!a) return;
   if(ac==='visto'){ const P=est.vprog=est.vprog||{}, old=P[a.id]||[Math.floor(a.el.currentTime||0),Math.round(a.el.duration||0)||0,0,0]; P[a.id]=[old[0],old[1],old[2]?0:1,Date.now()]; salvar(); vMudouVisto(a.id); return; }
   if(ac==='cancelar-auto'){ clearInterval(a.auto); vSobre(null); return; }
-  if(ac==='pular'){ a.el.currentTime=+b.dataset.s||0; a.el.play().catch(()=>{}); return; }
-  if(ac==='nota-salvar'){ vGuardarNota(); return; }
-  if(ac==='nota-apagar'){ if(!b.dataset.conf){ b.dataset.conf='1'; b.textContent='Apagar mesmo?'; b.classList.add('bad'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.conf; b.textContent='Apagar'; b.classList.remove('bad'); } },4000); return; }
-    const g=(est.vnotas||{})[a.id]; if(g){ g.n.splice(+b.dataset.i,1); if(!g.n.length) delete est.vnotas[a.id]; salvar(); } vRefazerNotas(); return; }
-  if(ac==='nota-editar'){ const li=b.closest('.vn'), n=vNotasDe(a.id)[+b.dataset.i]; if(!li||!n) return;
-    li.innerHTML='<span class="vn-min num">'+vHms(n.s)+'</span><div><textarea class="vn-ed" rows="3" data-i="'+b.dataset.i+'" aria-label="Editar a anotação">'+esc(n.h)+'</textarea><div class="vn-pe" style="margin-top:6px"><span class="mut">Enter guarda · Esc cancela</span><span><button class="btn btn-g sm" type="button" data-vacao="nota-cancelar">Cancelar</button> <button class="btn btn-p sm" type="button" data-vacao="nota-ok" data-i="'+b.dataset.i+'">Guardar</button></span></div></div>';
-    const t=$('.vn-ed',li); t.focus(); t.setSelectionRange(t.value.length,t.value.length); return; }
-  if(ac==='nota-ok'){ vEditou(b.closest('.vn')); return; }
-  if(ac==='nota-cancelar'){ vRefazerNotas(); return; }
 });
-function vEditou(li){ const a=vAtual; if(!a||!li) return; const t=$('.vn-ed',li), g=(est.vnotas||{})[a.id]; if(!t||!g) return; const i=+t.dataset.i, h=t.value.trim();
-  if(h) g.n[i].h=h; else g.n.splice(i,1); if(!g.n.length) delete est.vnotas[a.id]; salvar(); vRefazerNotas(); }
-document.addEventListener('input',e=>{ const id=e.target.id;
-  if(id==='v-filtro'||id==='v-filtro-c'||id==='vn-filtro'){ if(id==='v-filtro') vFiltro=e.target.value; else if(id==='v-filtro-c') vFiltroC=e.target.value; else vNotasF=e.target.value;
-    desenhar(true); const i=$('#'+id); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } return; }
-  if(id==='vn-txt'&&vAtual){ if(vAtual.notaS==null&&e.target.value.trim()){ vAtual.notaS=Math.floor(vAtual.el.currentTime||0); vRotNota(); } else if(!e.target.value.trim()){ vAtual.notaS=null; vRotNota(); } } });
+const vReFiltro=(id,v)=>{ desenhar(true); const i=$('#'+id); if(i){ i.focus(); i.setSelectionRange(v.length,v.length); } };
+document.addEventListener('input',e=>{ const id=e.target.id, v=e.target.value;
+  if(vEd&&e.target===vEd.el){ vEdMudou(); return; }
+  if(id==='v-filtro'){ vFiltro=v; vReFiltro(id,v); } else if(id==='v-filtro-c'){ vFiltroC=v; vReFiltro(id,v); } else if(id==='v-mfiltro'){ vMatF=v; vReFiltro(id,v); }
+  else if(id==='vk-busca'){ vCadF=v; vReFiltro(id,v); } else if(id==='vk-bg'){ vCadBG=v; vReFiltro(id,v); } });
 document.addEventListener('change',e=>{ const id=e.target.id;
+  if(e.target.matches('select[data-vk]')){ vCmd(e.target); return; }
   if(id==='v-sit'){ vSit=e.target.value; desenhar(true); return; }
   if(id==='vid-vel'){ vVelPor(+e.target.value); return; }
   if(id==='vc-aula'&&vAtual){ const l=$('#vc-lista'), au=vAtual.x.c.aulas[+e.target.value]; if(l&&au) l.innerHTML=vListaAula(au,vAtual.id); return; }
+  if(id==='vk-pag'&&vAtual){ vEdFlush(); const c=vAtual.x.c, a=vAtual.x.a, pk=e.target.value; if(pk==='a:'+a.k) delete vPagEsc[c.id]; else vPagEsc[c.id]=pk;
+    const pn=$('#vk-painel'); if(pn){ pn.innerHTML=vPainelCaderno(c,a); vEdLigar(); } return; }
+  if(id==='vk-indsel'){ const cid=partesHash()[2]; location.hash=vCadHref(cid,e.target.value); return; }
+  if(id==='vk-nome'){ const q=partesHash(), o=vCadDe(q[2]), k=q[3]; if(!o||!o.p[k]||!vPodeGravar()) return; vEdFlush(); o.p[k].n=e.target.value.trim()||'Página sem nome'; o.p[k].t=Date.now(); salvar(); desenhar(true); return; }
   if(id==='v-input'&&e.target.files&&e.target.files.length){ vEscolheuSoltos(e.target.files); } });
 document.addEventListener('keydown',e=>{
-  if(!vAtual||!vNoPlayer()) return; const t=e.target&&e.target.nodeType===1?e.target:document.body, k=e.key||'', el=vAtual.el;
-  if(t.id==='vn-txt'&&k==='Enter'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey){ e.preventDefault(); vGuardarNota(); return; }
-  if(t.classList&&t.classList.contains('vn-ed')){ if(k==='Enter'&&!e.shiftKey){ e.preventDefault(); vEditou(t.closest('.vn')); return; } if(k==='Escape'){ e.preventDefault(); vRefazerNotas(); return; } }
-  if(e.altKey&&!e.ctrlKey&&!e.metaKey){ const kk=k.toLowerCase(); if(kk==='k'){ e.preventDefault(); vTocar(); } else if(kk==='j'){ e.preventDefault(); vPular(-10); } else if(kk==='l'){ e.preventDefault(); vPular(10); } else if(kk==='t'){ e.preventDefault(); vMarcarMinuto(); } return; }
-  if(e.ctrlKey||e.metaKey||t.matches('input,textarea,select,[contenteditable]')) return;
+  const t=e.target&&e.target.nodeType===1?e.target:document.body, k=e.key||'';
+  if(vEd&&t===vEd.el){
+    if(k===' '&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&vAtalhoMd(e)) return;
+    if(k==='Tab'&&!e.ctrlKey&&!e.altKey){ const n=getSelection().anchorNode, el=n&&(n.nodeType===1?n:n.parentElement); if(el&&el.closest('li')){ e.preventDefault(); document.execCommand(e.shiftKey?'outdent':'indent'); vEdMudou(); return; } }
+    if(k==='Escape'){ e.preventDefault(); vEd.el.blur(); return; } // sai do caderno: as teclas K, J, L, N voltam a comandar o vídeo
+  }
+  if(t.id==='vk-nome'&&k==='Enter'){ e.preventDefault(); t.blur(); return; }
+  if(!vAtual||!vNoPlayer()) return; const el=vAtual.el;
+  if(e.altKey&&!e.ctrlKey&&!e.metaKey){ const kk=k.toLowerCase(); if(kk==='k'){ e.preventDefault(); vTocar(); } else if(kk==='j'){ e.preventDefault(); vPular(-10); } else if(kk==='l'){ e.preventDefault(); vPular(10); } else if(kk==='t'){ e.preventDefault(); vInserirMinuto(); } return; }
+  if(e.ctrlKey||e.metaKey||t.matches('input,textarea,select,[contenteditable="true"]')) return;
   if(t===el&&(k===' '||k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown')) return;
   if(t.matches('button,a')&&(k===' '||k==='Enter')) return;
   if(k==='k'||k==='K'||k===' '){ e.preventDefault(); vTocar(); }
@@ -3233,7 +3589,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='ArrowLeft'){ e.preventDefault(); vPular(-5); }
   else if(k==='ArrowRight'){ e.preventDefault(); vPular(5); }
   else if(k==='f'||k==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else { const tela=$('.vid-tela'); (tela&&tela.requestFullscreen?tela:el).requestFullscreen().catch(()=>{}); } }
-  else if(k==='n'||k==='N'){ e.preventDefault(); vMarcarMinuto(); }
+  else if(k==='n'||k==='N'){ e.preventDefault(); vInserirMinuto(); }
   else if(k==='>'||k==='.'&&e.shiftKey) vVelMudar(1);
   else if(k==='<'||k===','&&e.shiftKey) vVelMudar(-1);
   else if(k==='m'||k==='M') el.muted=!el.muted;
