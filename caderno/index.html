@@ -3132,7 +3132,7 @@ async function vAbrir(id,s){
   el.addEventListener('error',()=>{ if(vAtual!==a||!el.getAttribute('src')) return; const ext=((x.v.arq.match(/\.(\w+)$/)||[])[1]||'').toLowerCase();
     vSobre('O navegador não conseguiu abrir este vídeo'+(ext&&ext!=='mp4'?' (arquivo .'+esc(ext)+')':'')+'. Convertendo para mp4 ele passa a abrir.'); });
   el.src=a.u; }
-function vSalvarPos(a,forcar){ if(!a||!a.el) return; const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
+function vSalvarPos(a,forcar){ if(!a||!a.el) return; if(window.NUVEM_ESPERA&&!window.NUVEM_PRONTA) return; // nada no salve antes da 1ª sincronização (COMO-FUNCIONA, seção 6) const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
   const P=est.vprog=est.vprog||{}, old=P[a.id]||[0,0,0,0], pos=Math.floor(el.currentTime||0), dur=Math.round(d), visto=old[2]||(pos>=dur*0.92?1:0);
   if(old[0]===pos&&old[1]===dur&&old[2]===visto) return;
   P[a.id]=[pos,dur,visto,agora]; salvar(); if(visto&&!old[2]) vMudouVisto(a.id); }
