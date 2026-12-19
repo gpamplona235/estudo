@@ -2736,13 +2736,16 @@ function atualizarContadores(){
 }
 
 /* ---------- tempo de estudo: conta só com a aba visível, numa tela de estudo e com uso nos últimos 2 minutos
-   (05/12: videoaula tocando também conta, no balde 'vid'; o vídeo tocando vale como uso) ---------- */
+   (05/12: videoaula tocando também conta, no balde 'vid'; o vídeo tocando vale como uso).
+   19/12: o vídeo tocando NÃO valia como uso (o teste dos 2 minutos vinha antes): só contava o tempo em que ele mexia no
+   mouse. Agora, com vídeo tocando, conta até 90 minutos depois do último toque (dorme com a reprodução automática? para). ---------- */
 let ultimoUso=Date.now(), acumulado=0, acumB={};
 function baldeAgora(){ const p=partesHash(); if(p[0]==='videoaulas') return 'vid'; if(p[0]==='aula') return aulaInfo(p[1])?p[1]:'sem'; if(p[0]==='revisao') return 'rev'; if(p[0]==='treino'&&sessao){ if(sessao.modo==='rev') return 'rev'; const q=Q(sessao.ks[sessao.i]); return q?q.au:'sem'; } return 'sem'; }
 ['mousemove','keydown','scroll','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{ ultimoUso=Date.now(); },{passive:true}));
 setInterval(()=>{
-  if(document.hidden||Date.now()-ultimoUso>120000) return;
-  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)&&!(v==='videoaulas'&&vTocando())) return; // vídeo tocando conta (05/12)
+  const vid=vTocando(), parado=Date.now()-ultimoUso;
+  if(vid?parado>90*60000:(document.hidden||parado>120000)) return;
+  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)&&!(v==='videoaulas'&&vid)) return; // vídeo tocando conta (05/12)
   acumulado+=20; const bb=baldeAgora(); acumB[bb]=(acumB[bb]||0)+20;
   if(acumulado>=60){ est.tempo=est.tempo||{}; const h=hoje(); est.tempo[h]=(est.tempo[h]||0)+acumulado; acumulado=0; const dias=Object.keys(est.tempo).sort(); while(dias.length>400) delete est.tempo[dias.shift()];
     est.tempoA=est.tempoA||{}; const ta=est.tempoA[h]=est.tempoA[h]||{}; Object.entries(acumB).forEach(([k,v])=>{ ta[k]=(ta[k]||0)+v; }); acumB={}; const da=Object.keys(est.tempoA).sort(); while(da.length>400) delete est.tempoA[da.shift()]; salvar(); }
