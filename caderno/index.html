@@ -4356,6 +4356,12 @@ if(partesHash()[0]==='cadernos') desenhar();
      PDF/Aula AA_NN_Slide.pdf (material do vídeo) e PDF/Aula AA_Apostila.pdf (material da aula).
      Exportação do Telegram (messages.html + video_files/): a ordem, o título e o módulo de cada vídeo vêm da legenda.
      Sem mapa.txt nem Telegram: pastas com nome de módulo (Aula, Módulo, número…) viram aulas; a pasta acima delas é o curso.
+     Formato novo do Estratégia (19/12, mapa.json "concursos_v3"): <curso>/NN - <tópico do edital>/Aula AA_NNN_Vídeo_aula.mp4,
+     Aula AA_NNN_Slide.pdf e "N. <tópico>.pdf" (a apostila do tópico). Cada pasta de tópico vira uma aula; AA recomeça em cada
+     tópico. Título do vídeo: o do mapa.json; vídeo fora da lista do mapa leva o nome da aula AA daquele tópico.
+   - Pasta no Google Drive (modo Transmitir): ler a duração busca pedaços de cada vídeo na internet e ocupa o disco. Duas
+     leituras lentas (mais de 1,2 s) marcam a pasta como "nuvem" e a duração passa a vir só quando o vídeo abre.
+     No Windows, caminho com mais de 260 letras não abre: o curso do Drive entra por uma junção curta (C:\PC-MG).
    - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms]} e vcfg {vel}. O id do vídeo é um hash de
      "<pasta do curso>|<caminho dentro dela>": não muda se a pasta escolhida mudar.
    - Ao lado do vídeo fica o caderno aberto (cadernos.js, 09/12): a área Cadernos é própria, em árvore, e ele mesmo cria os
@@ -4366,7 +4372,7 @@ if(partesHash()[0]==='cadernos') desenhar();
 const VEXT=/\.(mp4|m4v|webm|mkv|mov|ogv)$/i, VPASTA=/^(v[ií]deos?|v[ií]deo ?aulas?|video_files|pdfs?|materia(l|is))$/i, VTG=/^messages\d*\.html$/i;
 const VMOD=/^(\d|aula|m[oó]d|cap[ií]t|semana|parte|unidade|se[cç][aã]o|bloco|li[cç][aã]o|t[oó]pico|module|lesson|section|part|week|chapter)/i;
 const VAPI=typeof window.showDirectoryPicker==='function', VCEL=!VAPI&&matchMedia('(pointer:coarse)').matches;
-let vPastas=[], vCat={cursos:[]}, vPerm={}, vSoltos={}, vLendo=null, vPronto=false, vDurAndando=false, vDurFalhou=new Set();
+let vPastas=[], vCat={cursos:[]}, vPerm={}, vSoltos={}, vLendo=null, vPronto=false, vDurAndando=false, vDurFalhou=new Set(), vLentas={};
 let vIdx={}, vCur={}, vAtual=null;
 let vFiltro='', vFiltroC='', vSit='todos', vMenuP=false, vAbertas={}, vMatsAb=new Set(), vMatF='';
 // pode gravar no salve? Nada antes da 1ª sincronização com a nuvem (COMO-FUNCIONA, seção 6), nem depois que a nuvem
@@ -4379,7 +4385,8 @@ let vDb=null;
 function vIdb(){ if(vDb) return Promise.resolve(vDb); return new Promise((ok,erro)=>{ const r=indexedDB.open('caderno2-videos',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>{ vDb=r.result; ok(vDb); }; r.onerror=()=>erro(r.error); }); }
 function vGet(k){ return vIdb().then(db=>new Promise((ok,erro)=>{ const r=db.transaction('kv').objectStore('kv').get(k); r.onsuccess=()=>ok(r.result); r.onerror=()=>erro(r.error); })); }
 function vPut(k,v){ return vIdb().then(db=>new Promise((ok,erro)=>{ const t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=()=>ok(); t.onerror=()=>erro(t.error); })); }
-const vSalvarPastas=()=>vPut('pastas',vPastas.map(p=>({id:p.id,nome:p.nome,h:p.h||null}))).catch(e=>console.error(e));
+const vSalvarPastas=()=>vPut('pastas',vPastas.map(p=>Object.assign({id:p.id,nome:p.nome,h:p.h||null},p.nuvem?{nuvem:1}:{}))).catch(e=>console.error(e));
+const vOnde=p=>p&&p.nuvem?'O Google Drive está aberto?':'O HD está ligado?';
 let vTCat=null; const vGuardarCat=()=>{ clearTimeout(vTCat); vTCat=setTimeout(()=>vPut('catalogo',vCat).catch(e=>console.error(e)),1500); };
 
 /* ---------- ajudantes ---------- */
@@ -4420,7 +4427,7 @@ const vCargo=c=>c.cargo&&!semAc(c.grupo).startsWith(semAc(c.cargo.split(/[\s(]/)
 async function vListar(dh,cam,out,st){
   for await(const [nome,h] of dh.entries()){
     if(h.kind==='directory'){ if(cam.length<10&&!/^(\$|\.)|^System Volume Information$/i.test(nome)) await vListar(h,cam.concat(nome),out,st); }
-    else if(VEXT.test(nome)||/\.pdf$/i.test(nome)||/^mapa\.txt$/i.test(nome)||VTG.test(nome)){ out.push({cam:cam.concat(nome),f:()=>h.getFile()}); if(++st.n%100===0){ const el=$('#v-lendo'); if(el) el.textContent='Lendo a pasta '+st.nome+'… '+fmt(st.n)+' arquivos'; } }
+    else if(VEXT.test(nome)||/\.pdf$/i.test(nome)||/^mapa\.(txt|json)$/i.test(nome)||VTG.test(nome)){ out.push({cam:cam.concat(nome),f:()=>h.getFile()}); if(++st.n%100===0){ const el=$('#v-lendo'); if(el) el.textContent='Lendo a pasta '+st.nome+'… '+fmt(st.n)+' arquivos'; } }
   }
 }
 async function vTexto(f){ const b=await (await f()).arrayBuffer(); let t=new TextDecoder('utf-8').decode(b); if(t.includes('\uFFFD')) t=new TextDecoder('windows-1252').decode(b); return t.replace(/^\uFEFF/,''); }
@@ -4430,11 +4437,47 @@ function vLerMapa(txt){ const r={curso:'',aulas:{}}; let a=null;
     else if((m=l.match(/^\s*Aula:\s*(.+?)\s*>\s*(.+?)\s*$/i))){ const n=(m[1].match(/\d+/)||[''])[0]; a=r.aulas[+n]={rot:m[2],v:{}}; }
     else if(a&&(m=l.match(/^\s*(\d+)\s*>\s*(.+?)\s*$/))) a.v[+m[1]]=m[2]; });
   return r; }
+/* mapa.json (formato novo): aulas[] com conteudo (o tópico do edital), ordem (AA, recomeça em cada tópico), aula_nome e
+   videos[] {arquivo_nome, titulo}. Devolve {curso, tops:[{ed, ch, aulas:{AA:nome}, v:{arquivo:titulo}}]} na ordem do mapa. */
+const vChaveT=t=>semAc(String(t)).replace(/[^a-z0-9]/g,'');
+const vChaveA=n=>String(n).normalize('NFC').toLowerCase();
+function vLerMapaJson(txt){ const j=JSON.parse(txt); if(!j||!Array.isArray(j.aulas)) return null;
+  const r={curso:String((j.curso&&j.curso.nome)||'').trim(),tops:[]}; let T=null, uo=0;
+  j.aulas.forEach(a=>{ if(!a) return; const ed=String(a.conteudo||'').replace(/\s+/g,' ').trim(), o=+a.ordem||0;
+    // tópico novo quando o conteudo muda ou a ordem recomeça (o mesmo conteudo pode vir duas vezes, em pastas diferentes)
+    if(!T||T.ed!==ed||(o&&o<=uo)){ T={ed,ch:vChaveT(ed),aulas:{},v:{}}; r.tops.push(T); } uo=o; if(o&&a.aula_nome) T.aulas[o]=String(a.aula_nome).replace(/\s+/g,' ').trim();
+    (a.videos||[]).forEach(v=>{ if(v&&v.arquivo_nome&&v.titulo) T.v[vChaveA(v.arquivo_nome)]=String(v.titulo).replace(/\s+/g,' ').trim(); }); });
+  return r.tops.length?r:null; }
+// pasta "NN - texto do tópico" (o nome vem cortado, com ":" e "/" trocados e às vezes com " (1)" no fim) → índice do tópico no mapa, ou -1. Dois tópicos
+// com o mesmo começo: fica o de posição mais perto de NN que ainda não tem pasta.
+function vAcharTop(mj,pasta,usados){ const m=pasta.match(/^(\d+)\s*-\s*(.*)$/), num=m?+m[1]-1:-1, ch=vChaveT((m?m[2]:pasta).replace(/\s*\(\d+\)$/,'')).slice(0,40);
+  if(!ch) return -1; let melhor=-1, dist=Infinity;
+  mj.tops.forEach((T,i)=>{ if(!T.ch.startsWith(ch)) return; const d=(usados.has(i)?1e4:0)+(num>=0?Math.abs(i-num):0); if(d<dist){ dist=d; melhor=i; } });
+  return melhor; }
+// frases do texto do edital ("art. 5º" não corta: a frase seguinte começa com maiúscula)
+const vFrases=t=>String(t).replace(/\s+/g,' ').trim().split(/\.\s+(?=[A-ZÀ-Ý])/).map(x=>x.replace(/[\s.;:,]+$/,'')).filter(Boolean);
+// rótulo do tópico: a primeira frase do edital; comprida, corta nos dois-pontos, no ponto e vírgula ou na última vírgula
+function vRotTop(t){ let r=vFrases(t)[0]||'';
+  if(r.length>90){ const c=[':',';'].map(x=>r.indexOf(x)).find(i=>i>=15&&i<=90), v=r.lastIndexOf(',',90); r=c?r.slice(0,c):v>=30?r.slice(0,v):r; }
+  return vCorta(r,90); }
+// dois tópicos do mesmo curso com o mesmo rótulo: vale o que vem depois da primeira frase; ainda igual, número no fim
+function vRotUnicos(aulas){ const grupos=()=>{ const m=new Map(); aulas.forEach(A=>{ if(A.ed===undefined) return; if(!m.has(A.rot)) m.set(A.rot,[]); m.get(A.rot).push(A); }); return [...m.values()].filter(l=>l.length>1); };
+  grupos().forEach(l=>l.forEach(A=>{ const fr=vFrases(A.ed); A.rot=vCorta(fr.length>1?fr.slice(1).join('. '):fr[0]||A.rot,90); }));
+  grupos().forEach(l=>l.forEach((A,i)=>{ A.rot+=' ('+(i+1)+')'; })); }
+// títulos de um tópico: sem o começo que a maioria repete ("Redes de Computadores - ") e com as partes numeradas quando a
+// mesma aula tem vários vídeos de título igual
+function vArrumarTits(A){ const vs=A.vids, pre=t=>{ const i=t.indexOf(' - '); return i>0?t.slice(0,i+3):''; }, cont=new Map();
+  vs.forEach(v=>{ const p=pre(v.t); if(p) cont.set(p,(cont.get(p)||0)+1); });
+  let p0='', mx=0; cont.forEach((n,p)=>{ if(n>mx){ mx=n; p0=p; } });
+  if(p0&&mx>=2&&mx>=vs.length*.6) vs.forEach(v=>{ if(v.t.startsWith(p0)&&v.t.length>p0.length) v.t=v.t.slice(p0.length); });
+  const gr=new Map(); vs.forEach(v=>{ const k=v.g+'|'+v.t; if(!gr.has(k)) gr.set(k,[]); gr.get(k).push(v); });
+  gr.forEach(l=>{ if(l.length>1) l.forEach((v,i)=>{ v.t+=' (parte '+(i+1)+' de '+l.length+')'; }); });
+  vs.forEach(v=>{ delete v.g; }); }
 function vTitulo(nome){ return nome.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/^\s*\d+\s*[-.)]\s*/,'').replace(/\s+/g,' ').trim()||nome; }
 const vLimpaTit=t=>t.replace(/^\s*\d+\s*[-.)]\s*/,'').replace(/\s+/g,' ').trim()||t;
 // os assuntos da aula, tirados dos títulos; título sem assunto ("Lesson 4", "Aula 2", "Exercícios") não conta
 function vTopo(A){ const vis=[]; A.vids.forEach(v=>{ const h=v.t.split(/:| - | – |\s*[｜|]\s*/)[0].replace(/\(.*?\)/g,'').replace(/\bparte\s*\d+\b/i,'').replace(/^quest[õo]es\b.*/i,'').trim();
-  if(h&&!/^(lesson|aula|v[ií]deo|class|exerc[ií]cios?|exercises?|module|m[oó]dulo|unit|unidade)\s*\d*$/i.test(h)&&!vis.some(x=>semAc(x)===semAc(h))) vis.push(h); });
+  if(h&&!/^(lesson|aula|v[ií]deo|class|exerc[ií]cios?|exercises?|module|m[oó]dulo|unit|unidade)\s*\d*$/i.test(h)&&!/^apresenta[cç][aã]o\b/i.test(h)&&!vis.some(x=>semAc(x)===semAc(h))) vis.push(h); });
   return vis.length>3?vis.slice(0,3).join(' · ')+' e mais '+(vis.length-3):vis.join(' · '); }
 /* Exportação do Telegram (messages.html, messages2.html…): cada mensagem com vídeo traz na legenda o módulo e o título,
    por exemplo "#F001 1. Aula / 1. Básico - Módulo 1｜34 Aulas / =1. Lesson 1". O título é a linha que começa com "=" (ou a
@@ -4469,33 +4512,50 @@ function vLugar(cam,raizes){ const J=c=>c.join('/');
   if(j===0) return {curso:[],aula:mods.join(' › ')};
   return {curso:cam.slice(0,dirs[j-1]+1),aula:mods.length?mods.join(' › '):'Vídeos'}; }
 async function vMontar(p,ents){
-  const J=c=>c.join('/'), mapas=new Map(), tgs=new Map(), raizes=new Set(), grupos=new Map();
+  const J=c=>c.join('/'), mapas=new Map(), jsons=new Map(), tgs=new Map(), raizes=new Set(), grupos=new Map();
   ents.forEach(e=>{ const nome=e.cam[e.cam.length-1], k=J(e.cam.slice(0,-1));
     if(/^mapa\.txt$/i.test(nome)){ mapas.set(k,e); raizes.add(k); }
+    else if(/^mapa\.json$/i.test(nome)){ jsons.set(k,e); raizes.add(k); }
     else if(VTG.test(nome)){ if(!tgs.has(k)) tgs.set(k,[]); tgs.get(k).push({nome,f:e.f}); raizes.add(k); } });
-  ents.forEach(e=>{ const nome=e.cam[e.cam.length-1]; if(/^mapa\.txt$/i.test(nome)||VTG.test(nome)) return; const L=vLugar(e.cam,raizes), k=J(L.curso);
+  ents.forEach(e=>{ const nome=e.cam[e.cam.length-1]; if(/^mapa\.(txt|json)$/i.test(nome)||VTG.test(nome)) return; const L=vLugar(e.cam,raizes), k=J(L.curso);
     if(!grupos.has(k)) grupos.set(k,{cam:L.curso,vids:[],pdfs:[]}); grupos.get(k)[VEXT.test(e.cam[e.cam.length-1])?'vids':'pdfs'].push({rel:e.cam.slice(L.curso.length),aula:L.aula}); });
   const cursos=[];
   for(const [k,g] of grupos){
     if(!g.vids.length) continue;
-    const me=mapas.get(k); let mapa=null, tg=null; if(me){ try{ mapa=vLerMapa(await vTexto(me.f)); }catch(e){} }
+    const me=mapas.get(k), je=jsons.get(k); let mapa=null, mj=null, tg=null;
+    if(je){ try{ mj=vLerMapaJson(await vTexto(je.f)); }catch(e){ console.error(e); } }
+    if(me&&!mj){ try{ mapa=vLerMapa(await vTexto(me.f)); }catch(e){} }
     if(tgs.has(k)){ try{ tg=await vLerTelegram(tgs.get(k)); }catch(e){ console.error(e); } }
     const pasta=(g.cam.length?g.cam[g.cam.length-1]:p.nome).replace(/-\d{8}T\d{6}Z-\d{3}$/,'');
-    const base=(mapa&&mapa.curso)||pasta, mm=base.match(/^(.+?\))\s+(\S.*)$/);
+    const base=(mj&&mj.curso)||(mapa&&mapa.curso)||pasta, mm=mj?null:base.match(/^(.+?\))\s+(\S.*)$/);
     const c={id:vHash('c|'+pasta),k:pasta,nome:mm?mm[2]:base,cargo:mm?mm[1]:'',pasta:p.id,cam:g.cam,aulas:[],mats:[]};
     const aulas=new Map(), aula=(ch,rot,ord)=>{ if(!aulas.has(ch)) aulas.set(ch,{k:ch,rot,ord,vids:[],mats:[]}); return aulas.get(ch); };
-    g.vids.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)_(\d+)/i), tv=tg&&tg.get(arq); let A,n=0,t='',dur=0;
-      if(m){ const na=+m[1], ma=mapa&&mapa.aulas[na]; n=+m[2]; A=aula('a'+na,ma?ma.rot:'Aula '+p2(na),p2(na)); t=ma&&ma.v[n]; }
+    // formato novo: pasta de tópico → tópico do mapa (resolvido na ordem das pastas, para o desempate de vAcharTop)
+    const noTop=rel=>mj&&rel.length>=2&&!VPASTA.test(rel[0]), tops=new Map(), usados=new Set();
+    if(mj) [...new Set(g.vids.concat(g.pdfs).filter(x=>noTop(x.rel)).map(x=>x.rel[0]))].sort(vCmp).forEach(pt=>{ const i=vAcharTop(mj,pt,usados); if(i>=0) usados.add(i); tops.set(pt,i); });
+    const topDe=pt=>{ const i=tops.has(pt)?tops.get(pt):-1; return i>=0?mj.tops[i]:null; };
+    g.vids.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)_(\d+)/i), tv=tg&&tg.get(arq); let A,n=0,t='',dur=0,ga=0;
+      if(noTop(rel)){ const pt=rel[0], T=topDe(pt), mn=pt.match(/^(\d+)\s*-\s*/);
+        A=aula('e'+pt,T?vRotTop(T.ed):vLimpaTit(pt),mn?p2(+mn[1]):pt); if(T) A.ed=T.ed;
+        if(m) ga=+m[1]; t=T&&(T.v[vChaveA(nome)]||(m&&T.aulas[ga]))||''; }
+      else if(m){ const na=+m[1], ma=mapa&&mapa.aulas[na]; n=+m[2]; A=aula('a'+na,ma?ma.rot:'Aula '+p2(na),p2(na)); t=ma&&ma.v[n]; }
       else if(tv){ A=aula('t'+tv.ord,vSecRot(tv.sec),String(tv.ord).padStart(4,'0')); n=tv.n; t=tv.t&&vLimpaTit(tv.t); dur=tv.dur||0; }
       else A=aula('d'+(au||''),au||'Vídeos',au||'');
-      A.vids.push({id:vHash(pasta+'|'+arq),n,t:t||vTitulo(nome),arq,dur,mats:[]}); });
+      const vo={id:vHash(pasta+'|'+arq),n,t:t||vTitulo(nome),arq,dur,mats:[]}; if(A.ed!==undefined) vo.g=ga; A.vids.push(vo); });
     g.pdfs.forEach(({rel,aula:au})=>{ const nome=rel[rel.length-1], arq=rel.join('/'), m=nome.match(/^Aula\s*(\d+)(?:_(\d+))?_(.+)\.pdf$/i);
       const tipo=t=>{ t=t.replace(/_/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); return t.charAt(0).toUpperCase()+t.slice(1); };
+      if(noTop(rel)){ const pt=rel[0], A=aulas.get('e'+pt), T=topDe(pt), ms=nome.match(/^Aula\s*(\d+)_(\d+)_(.+)\.pdf$/i);
+        if(ms&&A){ const pre=vChaveA('Aula '+ms[1]+'_'+ms[2]+'_'), v=A.vids.find(x=>vChaveA(x.arq.split('/').pop()).startsWith(pre)), it={t:tipo(ms[3]),arq};
+          if(v) v.mats.push(it); else A.mats.push({t:it.t+' · '+((T&&T.aulas[+ms[1]])||'aula '+(+ms[1])),arq}); }
+        else if(/^\d+\.\s/.test(nome)){ const rot=T?vRotTop(T.ed):vLimpaTit(pt);
+          if(A) A.mats.push({t:A.mats.some(x=>x.t==='Apostila')?'Apostila '+vTitulo(nome):'Apostila',arq}); else c.mats.push({t:'Apostila '+rot,arq}); }
+        else (A?A.mats:c.mats).push({t:vTitulo(nome),arq});
+        return; }
       if(m&&aulas.has('a'+(+m[1]))){ const A=aulas.get('a'+(+m[1])), it={t:tipo(m[3]),arq};
         if(m[2]){ const v=A.vids.find(x=>x.n===+m[2]); if(v) v.mats.push(it); else A.mats.push({t:it.t+' do vídeo '+(+m[2]),arq}); } else A.mats.push(it); }
       else { const A=aulas.get('d'+(au||'')); (A?A.mats:c.mats).push({t:vTitulo(nome),arq}); } });
-    c.aulas=[...aulas.values()].sort((a,b)=>vCmp(a.ord,b.ord));
-    c.aulas.forEach(A=>{ A.vids.sort((a,b)=>(a.n||0)-(b.n||0)||vCmp(a.arq,b.arq)); A.vids.forEach((v,i)=>{ if(!v.n) v.n=i+1; v.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)); });
+    c.aulas=[...aulas.values()].sort((a,b)=>vCmp(a.ord,b.ord)); if(mj) vRotUnicos(c.aulas);
+    c.aulas.forEach(A=>{ A.vids.sort((a,b)=>(a.n||0)-(b.n||0)||vCmp(a.arq,b.arq)); if(A.ed!==undefined) vArrumarTits(A); A.vids.forEach((v,i)=>{ if(!v.n) v.n=i+1; v.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)); });
       A.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)||vCmp(a.t,b.t)); A.topo=vTopo(A); });
     cursos.push(c); }
   // grupo (concurso): a primeira pasta depois do caminho comum a todos os cursos desta pasta
@@ -4518,22 +4578,25 @@ async function vLerPasta(p){
     vCat.cursos=vCat.cursos.filter(c=>c.pasta!==p.id).concat(cursos); vIndexar(); vMigrarNotas(); p.off=false;
     await vPut('catalogo',vCat);
     if(novo) toast(cursos.length?'Pronto: '+cursos.length+(cursos.length===1?' curso':' cursos')+' e '+fmt(cursos.reduce((s,c)=>s+vidsDe(c).length,0))+' vídeos.':'Não achei vídeos nessa pasta.');
-  }catch(e){ console.error(e); p.off=true; if(novo||e.name!=='NotFoundError') toast('Não consegui ler a pasta '+p.nome+'. O HD está ligado?'); }
+  }catch(e){ console.error(e); p.off=true; if(novo||e.name!=='NotFoundError') toast('Não consegui ler a pasta '+p.nome+'. '+vOnde(p)); }
   vLendo=null; vRedesenhar(); vDuracoes(); }
 // duração de cada vídeo: lida em segundo plano, um por vez, só os metadados
 async function vDuracoes(){
   if(vDurAndando) return; vDurAndando=true; const el=document.createElement('video'); el.preload='metadata'; el.muted=true; let n=0;
-  try{ for(const c of vCat.cursos){ if(vPerm[c.pasta]!=='granted') continue;
-    for(const a of c.aulas) for(const v of a.vids){ if(v.dur>0||vDurFalhou.has(v.id)) continue; const pr=vProg(v.id); if(pr&&pr[1]){ v.dur=pr[1]; continue; }
+  try{ for(const c of vCat.cursos){ const pa=vPastaDe(c); if(vPerm[c.pasta]!=='granted'||!pa||pa.nuvem) continue;
+    fora: for(const a of c.aulas) for(const v of a.vids){ if(pa.nuvem) break fora; if(v.dur>0||vDurFalhou.has(v.id)) continue; const pr=vProg(v.id); if(pr&&pr[1]){ v.dur=pr[1]; continue; }
+      const t0=performance.now();
       try{ const f=await vArquivo(c,v.arq), u=URL.createObjectURL(f);
         v.dur=await new Promise(ok=>{ const fim=x=>{ clearTimeout(t); el.onloadedmetadata=el.onerror=null; ok(x); }, t=setTimeout(()=>fim(0),20000);
           el.onloadedmetadata=()=>fim(isFinite(el.duration)?Math.round(el.duration):0); el.onerror=()=>fim(0); el.src=u; });
         URL.revokeObjectURL(u); }catch(e){ v.dur=0; }
+      // leitura lenta = o vídeo veio da internet (Google Drive) e ocupou o disco; na segunda, a pasta para de ser varrida
+      if(performance.now()-t0>1200&&(vLentas[pa.id]=(vLentas[pa.id]||0)+1)>=2){ pa.nuvem=true; vSalvarPastas(); }
       if(!v.dur) vDurFalhou.add(v.id); // não deu para ler: tenta de novo na próxima visita ou quando o vídeo abrir
       if(++n%25===0){ vGuardarCat(); vRedesenhar(); } } } }
   finally{ el.removeAttribute('src'); vDurAndando=false; if(n){ vGuardarCat(); vRedesenhar(); } }
   // a lista pode ter sido relida no meio (outra pasta): o que ainda está sem duração entra numa nova volta
-  if(n&&vCat.cursos.some(c=>vPerm[c.pasta]==='granted'&&c.aulas.some(a=>a.vids.some(v=>!(v.dur>0)&&!vDurFalhou.has(v.id))))) setTimeout(vDuracoes,500); }
+  if(n&&vCat.cursos.some(c=>vPerm[c.pasta]==='granted'&&!(vPastaDe(c)||{}).nuvem&&c.aulas.some(a=>a.vids.some(v=>!(v.dur>0)&&!vDurFalhou.has(v.id))))) setTimeout(vDuracoes,500); }
 async function vArquivo(c,rel){ const p=vPastaDe(c); if(!p) throw new Error('sem pasta'); const partes=c.cam.concat(rel.split('/'));
   if(vSoltos[p.id]){ const f=vSoltos[p.id].get(partes.join('/')); if(!f) throw new Error('não achei'); return f; }
   if(!p.h) throw new Error('sem pasta'); let d=p.h; for(let i=0;i<partes.length-1;i++) d=await d.getDirectoryHandle(partes[i]);
@@ -4548,7 +4611,7 @@ async function vEscolher(){
   if(!p){ p={id:'p'+Date.now().toString(36),nome:h.name,h}; vPastas.push(p); await vSalvarPastas(); }
   vPerm[p.id]='granted'; vMenuP=false; await vLerPasta(p); }
 function vEscolheuSoltos(files){
-  const fs=[...files].filter(f=>VEXT.test(f.name)||/\.pdf$/i.test(f.name)||/^mapa\.txt$/i.test(f.name)); if(!fs.length){ toast('Não achei vídeos nessa pasta.'); return; }
+  const fs=[...files].filter(f=>VEXT.test(f.name)||/\.pdf$/i.test(f.name)||/^mapa\.(txt|json)$/i.test(f.name)); if(!fs.length){ toast('Não achei vídeos nessa pasta.'); return; }
   const raiz=(fs[0].webkitRelativePath||fs[0].name).split('/')[0], m=new Map();
   fs.forEach(f=>m.set((f.webkitRelativePath||f.name).split('/').slice(1).join('/'),f));
   let p=vPastas.find(x=>!x.h&&x.nome===raiz); if(!p){ p={id:'p'+Date.now().toString(36),nome:raiz,h:null}; vPastas.push(p); vSalvarPastas(); }
@@ -4574,13 +4637,13 @@ function vMatsLinks(c,mats){ return mats.length?'<span class="v-mats">'+mats.map
 function vAvisos(){ let h='';
   vPastas.forEach(p=>{
     if(vLendo&&vLendo.id===p.id&&!vCat.cursos.some(c=>c.pasta===p.id)) h+='<div class="v-aviso"><span id="v-lendo">Lendo a pasta '+esc(p.nome)+'… '+fmt(vLendo.n)+' arquivos</span></div>';
-    else if(p.off) h+='<div class="v-aviso"><span>Não achei a pasta <b>'+esc(p.nome)+'</b>. O HD está ligado?</span><button class="btn btn-s sm" type="button" data-vacao="reler" data-p="'+p.id+'">Tentar de novo</button></div>';
+    else if(p.off) h+='<div class="v-aviso"><span>Não achei a pasta <b>'+esc(p.nome)+'</b>. '+vOnde(p)+'</span><button class="btn btn-s sm" type="button" data-vacao="reler" data-p="'+p.id+'">Tentar de novo</button></div>';
     else if(vPerm[p.id]!=='granted') h+=p.h?'<div class="v-aviso"><span>Para tocar os vídeos, o navegador precisa da sua licença para abrir a pasta <b>'+esc(p.nome)+'</b> de novo. Na janela que abrir, a opção de permitir em todas as visitas evita esta pergunta.</span><button class="btn btn-p sm" type="button" data-vacao="liberar" data-p="'+p.id+'">Liberar a pasta</button></div>'
       :'<div class="v-aviso"><span>Neste navegador a pasta <b>'+esc(p.nome)+'</b> precisa ser escolhida a cada visita. No Chrome ou no Edge ela fica guardada.</span><button class="btn btn-p sm" type="button" data-vacao="escolher">Escolher a pasta</button></div>'; });
   return h; }
 function vMenuPastas(){
   if(!vPastas.length) return '';
-  const est_=p=>p.off?'HD desligado':vPerm[p.id]==='granted'?(vLendo&&vLendo.id===p.id?'lendo…':vCat.cursos.filter(c=>c.pasta===p.id).length+' cursos'):'esperando licença';
+  const est_=p=>p.off?(p.nuvem?'Drive fechado':'HD desligado'):vPerm[p.id]==='granted'?(vLendo&&vLendo.id===p.id?'lendo…':vCat.cursos.filter(c=>c.pasta===p.id).length+' cursos'+(p.nuvem?' · na nuvem: a duração aparece quando o vídeo abre':'')):'esperando licença';
   return '<div class="v-pastas"><button class="btn btn-s" type="button" data-vacao="menu-pastas" aria-expanded="'+vMenuP+'">Pastas</button>'+(vMenuP?'<div class="menu">'+
     vPastas.map(p=>'<div class="lin"><b>'+esc(p.nome)+'</b><span class="mut">'+est_(p)+'</span></div><button type="button" data-vacao="reler" data-p="'+p.id+'">Ler de novo</button><button type="button" data-vacao="tirar" data-p="'+p.id+'">Tirar da lista</button>').join('<hr>')+
     '<hr><button type="button" data-vacao="escolher">Adicionar outra pasta</button></div>':'')+'</div>'; }
@@ -4590,7 +4653,7 @@ function vVazio(){
     '<div style="margin-top:16px"><button class="btn btn-p" type="button" data-vacao="escolher">Escolher a pasta das videoaulas</button></div></div></section>'; }
 // extra: a biblioteca (5 caixas); sem extra: o curso c (4 caixas)
 function vKpis(s,extra,c){
-  const vel=vVel(), hj=((est.tempoA||{})[hoje()]||{}).vid||0, f=vFalta(s), pc=vPc(s);
+  const vel=vVel(), hj=((est.tempoA||{})[hoje()]||{}).vid||0, f=vFalta(s), pc=vPc(s), nv=!extra&&c&&(vPastaDe(c)||{}).nuvem;
   let ult='';
   if(extra){ const S=kcEstr(), n=S.viv.filter(id=>!kcEhP(S.I[id])).length, ab=kcAberto();
     ult='<div class="kpi"><p class="rot">Cadernos</p><div class="v">'+fmt(n)+'<small>'+(n===1?'caderno':'cadernos')+'</small></div><div class="rod">'+(ab?'<a href="'+kcHref(ab)+'" title="Aberto ao lado dos vídeos">'+esc(vCorta(kcTit(S.I[ab]),30))+'</a>':'<a href="#cadernos">Abrir os cadernos</a>')+'</div></div>'; }
@@ -4598,8 +4661,8 @@ function vKpis(s,extra,c){
     ult='<div class="kpi"><p class="rot">Última vez</p><div class="v">'+(lv?quandoFoi(vProg(lv.id)[3]):'—')+'</div><div class="rod">'+(lv?'<a href="#videoaulas/v/'+lv.id+'" title="'+esc(lv.t)+'">'+esc(vCorta(lv.t,34))+'</a>':'<span>nenhum vídeo visto ainda</span>')+'</div></div>'; }
   return '<section class="kpis'+(extra?'':' k4')+'" aria-label="Resumo">'+
     '<div class="kpi"><p class="rot">Vídeos vistos</p><div class="v">'+fmt(s.vis)+'<small>de '+fmt(s.n)+(s.and?' · '+s.and+' pela metade':'')+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+pc+'%"></i></div><span class="num">'+pc+'%</span></div></div>'+
-    '<div class="kpi"><p class="rot">Tempo assistido</p><div class="v">'+vMin(s.ass)+'<small>de '+vMin(s.dur)+'</small></div><div class="rod"><span>'+(s.semDur?'falta ler a duração de '+fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos'):'contando só o que foi visto')+'</span></div></div>'+
-    '<div class="kpi"><p class="rot">Falta</p><div class="v">'+(s.dur?vMin(f/vel)+(vel!==1?'<small>em '+String(vel).replace('.',',')+'x</small>':''):'—')+'</div><div class="rod"><span>'+(!s.dur?'aparece quando a duração for lida':vel!==1?vMin(f)+' em velocidade normal':'em 1,5x: '+vMin(f/1.5))+'</span></div></div>'+
+    '<div class="kpi"><p class="rot">Tempo assistido</p><div class="v">'+vMin(s.ass)+'<small>de '+vMin(s.dur)+'</small></div><div class="rod"><span>'+(s.semDur?(nv?fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos')+' sem duração: ela aparece quando o vídeo abre':'falta ler a duração de '+fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos')):'contando só o que foi visto')+'</span></div></div>'+
+    '<div class="kpi"><p class="rot">Falta</p><div class="v">'+(s.dur?vMin(f/vel)+(vel!==1?'<small>em '+String(vel).replace('.',',')+'x</small>':''):'—')+'</div><div class="rod"><span>'+(!s.dur?(nv?'aparece depois que os vídeos abrirem':'aparece quando a duração for lida'):vel!==1?vMin(f)+' em velocidade normal':'em 1,5x: '+vMin(f/1.5))+'</span></div></div>'+
     (extra?'<div class="kpi"><p class="rot">Vídeo hoje</p><div class="v">'+vMin(hj)+'</div><div class="rod"><span>entra no tempo de estudo do dia</span></div></div>':'')+ult+'</section>'; }
 function vBiblioteca(){
   const todos=Object.values(vIdx).map(x=>x.v), s=vSoma(todos), cont=vContinuarGeral(), nc=vCat.cursos.length;
