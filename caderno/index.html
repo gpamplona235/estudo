@@ -663,7 +663,7 @@ a.gb:hover{background:var(--panel3)}
 .v-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin-bottom:16px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;background:var(--panel)}
 .v-aviso>span{flex:1 1 320px;color:var(--tx2);line-height:1.5}
 .v-pastas{position:relative}
-.v-pastas .menu{top:40px;min-width:240px}
+.v-pastas .menu{top:40px;width:360px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto}
 .v-pastas .menu .lin{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 10px;font-size:var(--t1)}
 .v-pastas .menu .lin b{font-size:var(--t2);color:var(--tx)}
 .v-pastas .menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
@@ -4512,7 +4512,7 @@ function vLugar(cam,raizes){ const J=c=>c.join('/');
   if(j===0) return {curso:[],aula:mods.join(' › ')};
   return {curso:cam.slice(0,dirs[j-1]+1),aula:mods.length?mods.join(' › '):'Vídeos'}; }
 async function vMontar(p,ents){
-  const J=c=>c.join('/'), mapas=new Map(), jsons=new Map(), tgs=new Map(), raizes=new Set(), grupos=new Map();
+  const J=c=>c.join('/'), mapas=new Map(), jsons=new Map(), tgs=new Map(), raizes=new Set(), grupos=new Map(), estr=new Set();
   ents.forEach(e=>{ const nome=e.cam[e.cam.length-1], k=J(e.cam.slice(0,-1));
     if(/^mapa\.txt$/i.test(nome)){ mapas.set(k,e); raizes.add(k); }
     else if(/^mapa\.json$/i.test(nome)){ jsons.set(k,e); raizes.add(k); }
@@ -4557,12 +4557,17 @@ async function vMontar(p,ents){
     c.aulas=[...aulas.values()].sort((a,b)=>vCmp(a.ord,b.ord)); if(mj) vRotUnicos(c.aulas);
     c.aulas.forEach(A=>{ A.vids.sort((a,b)=>(a.n||0)-(b.n||0)||vCmp(a.arq,b.arq)); if(A.ed!==undefined) vArrumarTits(A); A.vids.forEach((v,i)=>{ if(!v.n) v.n=i+1; v.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)); });
       A.mats.sort((a,b)=>vMatOrd(a.t)-vMatOrd(b.t)||vCmp(a.t,b.t)); A.topo=vTopo(A); });
-    cursos.push(c); }
+    if(mj||mapa) estr.add(c); cursos.push(c); }
   // grupo (concurso): a primeira pasta depois do caminho comum a todos os cursos desta pasta
   let P=cursos.length?cursos[0].cam.slice():[];
   cursos.forEach(c=>{ let i=0; while(i<P.length&&i<c.cam.length&&P[i]===c.cam[i]) i++; P=P.slice(0,i); });
-  cursos.forEach(c=>{ c.grupo=c.cam.length>P.length+1?c.cam[P.length]:(c.cam.length>=2?c.cam[c.cam.length-2]:p.nome); });
+  cursos.forEach(c=>{ c.grupo=c.cam.length>P.length+1?c.cam[P.length]:c.cam.length>=2?c.cam[c.cam.length-2]:c.cam.length||!estr.has(c)?p.nome:vGrupoSolto(c.nome,p.nome); });
   return cursos; }
+// pasta escolhida = o próprio curso do Estratégia (um curso por vez, 19/12): o concurso sai do nome do curso —
+// a sigla depois de "para" ("Informática para PC-MG (…)", "Direito Penal para Investigador (PC-MG)") ou o texto até "(" ou "-"
+function vGrupoSolto(nome,pn){ const m=String(nome).match(/\bpara\s+(.+)$/i); if(!m) return pn;
+  const sig=m[1].match(/\b[A-Z][A-Z0-9]+(?:-[A-Z]{2})?\b/); if(sig&&sig[0].length>=3) return sig[0];
+  return m[1].split(/\s*[(\-–]\s*/)[0].trim()||pn; }
 function vIndexar(){ vIdx={}; vCur={}; vCat.cursos.sort((a,b)=>vCmp(a.grupo,b.grupo)||vCmp(a.nome,b.nome));
   vCat.cursos.forEach(c=>{ vCur[c.id]=c; c.aulas.forEach((a,ai)=>a.vids.forEach((v,i)=>{ vIdx[v.id]={c,a,v,ai,i}; })); }); }
 async function vLerPasta(p){
@@ -4590,8 +4595,9 @@ async function vDuracoes(){
         v.dur=await new Promise(ok=>{ const fim=x=>{ clearTimeout(t); el.onloadedmetadata=el.onerror=null; ok(x); }, t=setTimeout(()=>fim(0),20000);
           el.onloadedmetadata=()=>fim(isFinite(el.duration)?Math.round(el.duration):0); el.onerror=()=>fim(0); el.src=u; });
         URL.revokeObjectURL(u); }catch(e){ v.dur=0; }
-      // leitura lenta = o vídeo veio da internet (Google Drive) e ocupou o disco; na segunda, a pasta para de ser varrida
-      if(performance.now()-t0>1200&&(vLentas[pa.id]=(vLentas[pa.id]||0)+1)>=2){ pa.nuvem=true; vSalvarPastas(); }
+      // leitura lenta = o vídeo veio da internet (Google Drive) e ocupou o disco; na segunda (na primeira, se outra pasta já é
+      // da nuvem: um curso por pasta), a pasta para de ser varrida
+      if(performance.now()-t0>1200&&(vLentas[pa.id]=(vLentas[pa.id]||0)+1)>=(vPastas.some(x=>x!==pa&&x.nuvem)?1:2)){ pa.nuvem=true; vSalvarPastas(); }
       if(!v.dur) vDurFalhou.add(v.id); // não deu para ler: tenta de novo na próxima visita ou quando o vídeo abrir
       if(++n%25===0){ vGuardarCat(); vRedesenhar(); } } } }
   finally{ el.removeAttribute('src'); vDurAndando=false; if(n){ vGuardarCat(); vRedesenhar(); } }
@@ -4634,8 +4640,15 @@ function vSituacao(v){ const d=vDur(v), p=vProg(v.id);
 // na linha, "Apostila grifada" vira "Grifada" (o leitor de tela ouve o nome inteiro)
 const vMatCurto=t=>{ const m=t.match(/^apostila\s+(\S.*)$/i); return m?m[1].charAt(0).toUpperCase()+m[1].slice(1):t; };
 function vMatsLinks(c,mats){ return mats.length?'<span class="v-mats">'+mats.map(m=>'<button class="lk" type="button" data-vacao="pdf" data-c="'+c.id+'" data-arq="'+esc(m.arq)+'"'+(vMatCurto(m.t)!==m.t?' aria-label="'+esc(m.t)+'"':'')+'>'+esc(vMatCurto(m.t))+'</button>').join('')+'</span>':'<span class="mut">—</span>'; }
+// nome da pasta para ler: pasta de um curso só mostra o nome do curso
+const vNomeP=p=>{ const cs=vCat.cursos.filter(c=>c.pasta===p.id); return cs.length===1?cs[0].nome:p.nome; };
+const vLista=l=>l.length>3?l.slice(0,2).join(', ')+' e mais '+(l.length-2):l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0]||'';
 function vAvisos(){ let h='';
-  vPastas.forEach(p=>{
+  // várias pastas (um curso por pasta): um aviso só para as que esperam licença e um só para as que não foram achadas
+  const esp=vPastas.filter(p=>p.h&&!p.off&&vPerm[p.id]!=='granted'&&!(vLendo&&vLendo.id===p.id)), fora=vPastas.filter(p=>p.off);
+  if(esp.length>1) h+='<div class="v-aviso"><span>Para tocar os vídeos, o navegador precisa da sua licença para abrir de novo <b>'+esp.length+' pastas</b> ('+esc(vLista(esp.map(vNomeP)))+'). Na janela que abrir, a opção de permitir em todas as visitas evita esta pergunta.</span><button class="btn btn-p sm" type="button" data-vacao="liberar-todas">Liberar as pastas</button></div>';
+  if(fora.length>1) h+='<div class="v-aviso"><span>Não achei <b>'+fora.length+' pastas</b> ('+esc(vLista(fora.map(vNomeP)))+'). '+(fora.every(p=>p.nuvem)?'O Google Drive está aberto?':'O HD ou o Google Drive está ligado?')+'</span><button class="btn btn-s sm" type="button" data-vacao="reler-todas">Tentar de novo</button></div>';
+  vPastas.forEach(p=>{ if((esp.length>1&&esp.includes(p))||(fora.length>1&&fora.includes(p))) return;
     if(vLendo&&vLendo.id===p.id&&!vCat.cursos.some(c=>c.pasta===p.id)) h+='<div class="v-aviso"><span id="v-lendo">Lendo a pasta '+esc(p.nome)+'… '+fmt(vLendo.n)+' arquivos</span></div>';
     else if(p.off) h+='<div class="v-aviso"><span>Não achei a pasta <b>'+esc(p.nome)+'</b>. '+vOnde(p)+'</span><button class="btn btn-s sm" type="button" data-vacao="reler" data-p="'+p.id+'">Tentar de novo</button></div>';
     else if(vPerm[p.id]!=='granted') h+=p.h?'<div class="v-aviso"><span>Para tocar os vídeos, o navegador precisa da sua licença para abrir a pasta <b>'+esc(p.nome)+'</b> de novo. Na janela que abrir, a opção de permitir em todas as visitas evita esta pergunta.</span><button class="btn btn-p sm" type="button" data-vacao="liberar" data-p="'+p.id+'">Liberar a pasta</button></div>'
@@ -4645,7 +4658,7 @@ function vMenuPastas(){
   if(!vPastas.length) return '';
   const est_=p=>p.off?(p.nuvem?'Drive fechado':'HD desligado'):vPerm[p.id]==='granted'?(vLendo&&vLendo.id===p.id?'lendo…':vCat.cursos.filter(c=>c.pasta===p.id).length+' cursos'+(p.nuvem?' · na nuvem: a duração aparece quando o vídeo abre':'')):'esperando licença';
   return '<div class="v-pastas"><button class="btn btn-s" type="button" data-vacao="menu-pastas" aria-expanded="'+vMenuP+'">Pastas</button>'+(vMenuP?'<div class="menu">'+
-    vPastas.map(p=>'<div class="lin"><b>'+esc(p.nome)+'</b><span class="mut">'+est_(p)+'</span></div><button type="button" data-vacao="reler" data-p="'+p.id+'">Ler de novo</button><button type="button" data-vacao="tirar" data-p="'+p.id+'">Tirar da lista</button>').join('<hr>')+
+    vPastas.map(p=>'<div class="lin"><b>'+esc(vNomeP(p))+'</b><span class="mut">'+est_(p)+'</span></div><button type="button" data-vacao="reler" data-p="'+p.id+'">Ler de novo</button><button type="button" data-vacao="tirar" data-p="'+p.id+'">Tirar da lista</button>').join('<hr>')+
     '<hr><button type="button" data-vacao="escolher">Adicionar outra pasta</button></div>':'')+'</div>'; }
 function vVazio(){
   if(VCEL) return '<section class="card"><div class="vazio"><b>As videoaulas tocam no computador</b>Abra o Caderno no computador, no Chrome ou no Edge, com o HD ligado.'+(kcEstr().viv.length?' <a href="#cadernos">Ver os cadernos</a>':'')+'</div></section>';
@@ -4872,6 +4885,10 @@ document.addEventListener('click',e=>{
   if(ac==='escolher'){ vEscolher(); return; }
   if(ac==='menu-pastas'){ vMenuP=!vMenuP; desenhar(true); return; }
   if(ac==='liberar'&&p){ vLiberar(p).then(ok=>{ if(ok) vLerPasta(p); else desenhar(true); }); return; }
+  // o Chrome devolve de uma vez a licença de todas as pastas do site ("permitir de novo"); as que ficarem, o aviso continua
+  if(ac==='liberar-todas'){ (async()=>{ const l=vPastas.filter(x=>x.h&&!x.off&&vPerm[x.id]!=='granted'); if(!l.length) return;
+    await vLiberar(l[0]); await vChecarPerm(); for(const x of l) if(vPerm[x.id]==='granted') await vLerPasta(x); desenhar(true); })(); return; }
+  if(ac==='reler-todas'){ (async()=>{ for(const x of vPastas.filter(x=>x.off)) if(vPerm[x.id]==='granted'||vSoltos[x.id]) await vLerPasta(x); desenhar(true); })(); return; }
   if(ac==='liberar-tocar'&&p){ vLiberar(p).then(ok=>{ if(ok){ vLerPasta(p); const q=partesHash(); vAbrir(q[2],null); } }); return; }
   if(ac==='tentar'){ const q=partesHash(); vAbrir(q[2],null); return; }
   if(ac==='reler'&&p){ vMenuP=false; if(vPerm[p.id]==='granted'||vSoltos[p.id]) vLerPasta(p); else if(p.h) vLiberar(p).then(ok=>{ if(ok) vLerPasta(p); else desenhar(true); }); else vEscolher(); return; }
