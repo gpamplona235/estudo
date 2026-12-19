@@ -2737,15 +2737,14 @@ function atualizarContadores(){
 
 /* ---------- tempo de estudo: conta só com a aba visível, numa tela de estudo e com uso nos últimos 2 minutos
    (05/12: videoaula tocando também conta, no balde 'vid'; o vídeo tocando vale como uso).
-   19/12: o vídeo tocando NÃO valia como uso (o teste dos 2 minutos vinha antes): só contava o tempo em que ele mexia no
-   mouse. Agora, com vídeo tocando, conta até 90 minutos depois do último toque (dorme com a reprodução automática? para). ---------- */
+   19/12: a videoaula SAIU do relógio. Ela conta quando ele aperta Visto (duração ÷ velocidade, videoaulas.js,
+   vMarcarVisto), pedido dele: "mais fácil, prático e sem erro". ---------- */
 let ultimoUso=Date.now(), acumulado=0, acumB={};
 function baldeAgora(){ const p=partesHash(); if(p[0]==='videoaulas') return 'vid'; if(p[0]==='aula') return aulaInfo(p[1])?p[1]:'sem'; if(p[0]==='revisao') return 'rev'; if(p[0]==='treino'&&sessao){ if(sessao.modo==='rev') return 'rev'; const q=Q(sessao.ks[sessao.i]); return q?q.au:'sem'; } return 'sem'; }
 ['mousemove','keydown','scroll','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{ ultimoUso=Date.now(); },{passive:true}));
 setInterval(()=>{
-  const vid=vTocando(), parado=Date.now()-ultimoUso;
-  if(vid?parado>90*60000:(document.hidden||parado>120000)) return;
-  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)&&!(v==='videoaulas'&&vid)) return; // vídeo tocando conta (05/12)
+  if(document.hidden||Date.now()-ultimoUso>120000) return;
+  const v=(location.hash||'').slice(1).split('/')[0]; if(!['aula','treino','revisao'].includes(v)) return; // videoaula: só pelo Visto (19/12)
   acumulado+=20; const bb=baldeAgora(); acumB[bb]=(acumB[bb]||0)+20;
   if(acumulado>=60){ est.tempo=est.tempo||{}; const h=hoje(); est.tempo[h]=(est.tempo[h]||0)+acumulado; acumulado=0; const dias=Object.keys(est.tempo).sort(); while(dias.length>400) delete est.tempo[dias.shift()];
     est.tempoA=est.tempoA||{}; const ta=est.tempoA[h]=est.tempoA[h]||{}; Object.entries(acumB).forEach(([k,v])=>{ ta[k]=(ta[k]||0)+v; }); acumB={}; const da=Object.keys(est.tempoA).sort(); while(da.length>400) delete est.tempoA[da.shift()]; salvar(); }
@@ -4365,12 +4364,15 @@ if(partesHash()[0]==='cadernos') desenhar();
    - Pasta no Google Drive (modo Transmitir): ler a duração busca pedaços de cada vídeo na internet e ocupa o disco. Duas
      leituras lentas (mais de 1,2 s) marcam a pasta como "nuvem" e a duração passa a vir só quando o vídeo abre.
      No Windows, caminho com mais de 260 letras não abre: o curso do Drive entra por uma junção curta (C:\PC-MG).
-   - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms]} e vcfg {vel}. O id do vídeo é um hash de
+   - Na nuvem (salve): vprog {id:[posição s, duração s, visto 0|1, quando ms, segundos somados ao marcar Visto, dia deles]}
+     e vcfg {vel}. O id do vídeo é um hash de
      "<pasta do curso>|<caminho dentro dela>": não muda se a pasta escolhida mudar.
    - Ao lado do vídeo fica o caderno aberto (cadernos.js, 09/12): a área Cadernos é própria, em árvore, e ele mesmo cria os
      cadernos. A divisória entre o vídeo e o caderno arrasta; o painel pode sumir (o vídeo fica com a largura toda).
      As anotações por minuto da 1ª versão (vnotas) viram uma pasta do curso com um caderno da aula.
-   - Tempo de vídeo tocando conta no tempo de estudo do dia (balde 'vid' do tempoA).
+   - Tempo de estudo (19/12, pedido dele: "mais fácil, prático e sem erro"): o vídeo conta SÓ quando ele aperta Visto:
+     entra a duração ÷ velocidade, no dia de hoje (balde 'vid' do tempoA e no tempo do dia). Desmarcar devolve o que entrou.
+     Nada de visto automático (pular até o fim não marca) e o vídeo tocando não conta mais no relógio.
    ========================================================= */
 const VEXT=/\.(mp4|m4v|webm|mkv|mov|ogv)$/i, VPASTA=/^(v[ií]deos?|v[ií]deo ?aulas?|video_files|pdfs?|materia(l|is))$/i, VTG=/^messages\d*\.html$/i;
 const VMOD=/^(\d|aula|m[oó]d|cap[ií]t|semana|parte|unidade|se[cç][aã]o|bloco|li[cç][aã]o|t[oó]pico|module|lesson|section|part|week|chapter)/i;
@@ -4679,7 +4681,7 @@ function vKpis(s,extra,c){
     '<div class="kpi"><p class="rot">Vídeos vistos</p><div class="v">'+fmt(s.vis)+'<small>de '+fmt(s.n)+(s.and?' · '+s.and+' pela metade':'')+'</small></div><div class="rod"><div class="barra" style="flex:1"><i style="width:'+pc+'%"></i></div><span class="num">'+pc+'%</span></div></div>'+
     '<div class="kpi"><p class="rot">Tempo assistido</p><div class="v">'+vMin(s.ass)+'<small>de '+vMin(s.dur)+'</small></div><div class="rod"><span>'+(s.semDur?(nv?fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos')+' sem duração: ela aparece quando o vídeo abre':'falta ler a duração de '+fmt(s.semDur)+(s.semDur===1?' vídeo':' vídeos')):'contando só o que foi visto')+'</span></div></div>'+
     '<div class="kpi"><p class="rot">Falta</p><div class="v">'+(s.dur?vMin(f/vel)+(vel!==1?'<small>em '+String(vel).replace('.',',')+'x</small>':''):'—')+'</div><div class="rod"><span>'+(!s.dur?(nv?'aparece depois que os vídeos abrirem':'aparece quando a duração for lida'):vel!==1?vMin(f)+' em velocidade normal':'em 1,5x: '+vMin(f/1.5))+'</span></div></div>'+
-    (extra?'<div class="kpi"><p class="rot">Vídeo hoje</p><div class="v">'+vMin(hj)+'</div><div class="rod"><span>entra no tempo de estudo do dia</span></div></div>':'')+ult+'</section>'; }
+    (extra?'<div class="kpi"><p class="rot">Vídeo hoje</p><div class="v">'+vMin(hj)+'</div><div class="rod"><span>conta quando você marca Visto</span></div></div>':'')+ult+'</section>'; }
 function vBiblioteca(){
   const todos=Object.values(vIdx).map(x=>x.v), s=vSoma(todos), cont=vContinuarGeral(), nc=vCat.cursos.length;
   let h='<input type="file" id="v-input" webkitdirectory multiple hidden><div class="cab"><div><h1>Videoaulas</h1><p>'+(nc?nc+(nc===1?' curso':' cursos')+' · '+fmt(s.n)+' vídeos'+(s.dur?' · '+vMin(s.dur)+' de aula':'')+(vLendo?' · atualizando a lista…':''):'Os vídeos tocam direto do HD; aqui ficam o progresso e as anotações.')+'</p></div><div class="acoes">'+
@@ -4795,20 +4797,33 @@ async function vAbrir(id,s){
   el.src=a.u; }
 function vSalvarPos(a,forcar){ if(!a||!a.el||!vPodeGravar()) return;
   const el=a.el, d=el.duration; if(!d||!isFinite(d)) return; const agora=Date.now(); if(!forcar&&agora-a.ult<15000) return; a.ult=agora;
-  const P=est.vprog=est.vprog||{}, old=P[a.id]||[0,0,0,0], pos=Math.floor(el.currentTime||0), dur=Math.round(d), visto=old[2]||(pos>=dur*0.92?1:0);
-  if(old[0]===pos&&old[1]===dur&&old[2]===visto) return;
-  P[a.id]=[pos,dur,visto,agora]; salvar(); if(visto&&!old[2]) vMudouVisto(a.id); }
+  const P=est.vprog=est.vprog||{}, old=P[a.id]||[0,0,0,0], pos=Math.floor(el.currentTime||0), dur=Math.round(d);
+  if(old[0]===pos&&old[1]===dur) return;
+  // o visto só muda no botão (19/12); o que a marcação somou ao tempo (old[4], old[5]) continua guardado
+  const nv=old.slice(0,6); nv[0]=pos; nv[1]=dur; nv[2]=old[2]?1:0; nv[3]=agora; P[a.id]=nv; salvar(); }
+// Visto: marca e soma a duração do vídeo (÷ velocidade) ao tempo de estudo de hoje; desmarcar tira o que tinha somado
+function vSomarTempo(dia,seg){ est.tempo=est.tempo||{}; est.tempo[dia]=Math.max(0,(est.tempo[dia]||0)+seg);
+  est.tempoA=est.tempoA||{}; const ta=est.tempoA[dia]=est.tempoA[dia]||{}; ta.vid=Math.max(0,(ta.vid||0)+seg); }
+function vMarcarVisto(a){ if(!vPodeGravar()){ toast('Espere o salvamento carregar e tente de novo.'); return; }
+  const P=est.vprog=est.vprog||{}, dEl=isFinite(a.el.duration)?Math.round(a.el.duration||0):0;
+  const old=P[a.id]||[Math.floor(a.el.currentTime||0),dEl,0,0], agora=Date.now();
+  if(old[2]){ const seg=+old[4]||0; if(seg>0&&old[5]) vSomarTempo(old[5],-seg); P[a.id]=[old[0],old[1],0,agora,0,''];
+    salvar(); vMudouVisto(a.id); atualizarContadores(); toast(seg>0?'Desmarcado: '+fmin(Math.round(seg/60))+' a menos no tempo de estudo.':'Desmarcado.'); return; }
+  const dur=old[1]||dEl, seg=Math.round(dur/vVel()), dia=hoje(); if(seg>0) vSomarTempo(dia,seg);
+  P[a.id]=[old[0],dur,1,agora,seg,dia]; salvar(); vMudouVisto(a.id); atualizarContadores();
+  toast(seg>0?'Visto: +'+fmin(Math.round(seg/60))+' no tempo de estudo de hoje'+(vVel()!==1?' (vídeo em '+String(vVel()).replace('.',',')+'x)':'')+'.':'Visto.'); }
 // solta o vídeo que estava tocando. Um erro ao gravar a posição nunca pode impedir o próximo vídeo de abrir
 // (05/12: um erro aqui deixava o 2º vídeo preto, parado em 0:00)
 function vSoltar(){ const a=vAtual; if(!a) return; vAtual=null; clearInterval(a.auto); try{ vSalvarPos(a,true); }catch(e){ console.error(e); }
   try{ a.el.pause(); a.el.removeAttribute('src'); a.el.load(); }catch(e){} if(a.u) URL.revokeObjectURL(a.u); }
-function vFim(a){ vSalvarPos(a,true); const nx=vVizinho(a.id,1);
-  if(!nx){ vSobre('Você chegou ao último vídeo deste curso.','<a class="btn btn-s sm" href="#videoaulas/c/'+a.x.c.id+'">Ver o curso</a>'); return; }
-  let n=5; const passo=()=>{ if(vAtual!==a){ clearInterval(a.auto); return; }
-    vSobre('Próximo vídeo em '+n+' s: '+esc(nx.v.t),'<a class="btn btn-p sm" href="#videoaulas/v/'+nx.v.id+'">Assistir agora</a><button class="btn btn-s sm" type="button" data-vacao="cancelar-auto">Cancelar</button>');
+// fim do vídeo: se ainda não foi marcado, o aviso traz "Marcar como visto" (o tempo só conta pelo Visto) e espera 10 s
+function vFim(a){ vSalvarPos(a,true); const nx=vVizinho(a.id,1), bv=()=>vVisto(a.x.v)?'':'<button class="btn btn-s sm" type="button" data-vacao="visto">Marcar como visto</button>';
+  if(!nx){ vSobre('Você chegou ao último vídeo deste curso.',bv()+'<a class="btn btn-s sm" href="#videoaulas/c/'+a.x.c.id+'">Ver o curso</a>'); return; }
+  let n=vVisto(a.x.v)?5:10; const passo=()=>{ if(vAtual!==a){ clearInterval(a.auto); return; }
+    vSobre('Próximo vídeo em '+n+' s: '+esc(nx.v.t),bv()+'<a class="btn btn-p sm" href="#videoaulas/v/'+nx.v.id+'">Assistir agora</a><button class="btn btn-s sm" type="button" data-vacao="cancelar-auto">Cancelar</button>');
     if(n--<=0){ clearInterval(a.auto); location.hash='#videoaulas/v/'+nx.v.id; } };
   passo(); a.auto=setInterval(passo,1000); }
-function vMudouVisto(id){ const b=$('[data-vacao="visto"]'), vis=vVisto(vIdx[id].v); if(b){ b.setAttribute('aria-pressed',String(vis)); b.textContent=vis?'Visto':'Marcar como visto'; } vAtualizarLista(); }
+function vMudouVisto(id){ const b=$('.v-visto'), vis=vVisto(vIdx[id].v); if(b){ b.setAttribute('aria-pressed',String(vis)); b.textContent=vis?'Visto':'Marcar como visto'; } vAtualizarLista(); }
 function vAtualizarLista(){ const a=vAtual, sl=$('#vc-aula'), l=$('#vc-lista'); if(!a||!sl||!l) return; const c=a.x.c, au=c.aulas[+sl.value]||a.x.a; l.innerHTML=vListaAula(au,a.id);
   [...sl.options].forEach((o,i)=>{ const sa=vSoma(c.aulas[i].vids); o.textContent=c.aulas[i].rot+' · '+sa.vis+' de '+sa.n+' vistos'; }); }
 function vVelMudar(d){ const a=vAtual; if(!a) return; const vs=[0.75,1,1.25,1.5,1.75,2,2.5]; let i=vs.indexOf(vVel()); if(i<0) i=1; const v=vs[Math.max(0,Math.min(vs.length-1,i+d))]; vVelPor(v); toast('Velocidade '+String(v).replace('.',',')+'x'); }
@@ -4902,7 +4917,7 @@ document.addEventListener('click',e=>{
   if(ac==='mats'){ const m=$('#vid-mats-menu'); if(m){ m.hidden=!m.hidden; b.setAttribute('aria-expanded',String(!m.hidden)); } return; }
   if(ac==='painel'){ vPainelMostrar(vSemPainel); return; }
   const a=vAtual; if(!a) return;
-  if(ac==='visto'){ const P=est.vprog=est.vprog||{}, old=P[a.id]||[Math.floor(a.el.currentTime||0),Math.round(a.el.duration||0)||0,0,0]; P[a.id]=[old[0],old[1],old[2]?0:1,Date.now()]; salvar(); vMudouVisto(a.id); return; }
+  if(ac==='visto'){ vMarcarVisto(a); if(b.closest('#vid-sobre')) b.remove(); return; }
   if(ac==='cancelar-auto'){ clearInterval(a.auto); vSobre(null); return; }
 });
 const vReFiltro=(id,v)=>{ desenhar(true); const i=$('#'+id); if(i){ i.focus(); i.setSelectionRange(v.length,v.length); } };
